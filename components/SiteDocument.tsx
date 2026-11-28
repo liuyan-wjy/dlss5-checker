@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
 };
 
-export type DocumentLocale = "en" | "pt-BR" | "de" | "ko" | "fr";
+export type DocumentLocale = "en" | "pt-BR" | "de" | "ko" | "fr" | "es";
 
 export default function SiteDocument({
   children,
@@ -51,6 +51,7 @@ export default function SiteDocument({
           content="7467f4c5-9b5a-4c85-8bbb-4907d2b8df1a"
           {...({ value: "7467f4c5-9b5a-4c85-8bbb-4907d2b8df1a" } as Record<string, string>)}
         />
+        <script defer src="https://www.pvuv.ai/f.js" data-site="kBJvJmHJ" data-api="https://in.pvuv.ai" />
       </head>
       <body className="antialiased bg-background text-foreground">
         <SiteHeader locale={navLocale} />

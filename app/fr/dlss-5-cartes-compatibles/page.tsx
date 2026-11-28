@@ -33,6 +33,7 @@ export const metadata: Metadata = {
       de: "https://www.dlss5.net/de/dlss-5-grafikkarten",
       ko: "https://www.dlss5.net/ko/dlss-5-supported-cards",
       fr: PAGE_URL,
+      es: "https://www.dlss5.net/es/dlss-5-tarjetas-graficas",
       "x-default": "https://www.dlss5.net/dlss-5-supported-cards",
     },
   },
@@ -216,6 +217,7 @@ export default function FrenchSupportedCardsPage() {
           <Link href="/pt/dlss-5-quais-placas" hrefLang="pt-BR" lang="pt-BR" className="hover:text-foreground">Português</Link>
           <Link href="/de/dlss-5-grafikkarten" hrefLang="de" lang="de" className="hover:text-foreground">Deutsch</Link>
           <Link href="/ko/dlss-5-supported-cards" hrefLang="ko" lang="ko" className="hover:text-foreground">한국어</Link>
+          <Link href="/es/dlss-5-tarjetas-graficas" hrefLang="es" lang="es" className="hover:text-foreground">Español</Link>
         </nav>
 
         <article id="guide-fr" className="space-y-12">

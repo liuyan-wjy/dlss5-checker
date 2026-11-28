@@ -137,6 +137,35 @@ export default function Home() {
               <Link href="/dlss-5-download" className="inline-flex min-h-11 items-center rounded-full border border-border px-3 py-2 hover:border-blue-400 hover:text-blue-400">DLSS 5 download &amp; setup</Link>
               <Link href="/dlss-5-amd" className="inline-flex min-h-11 items-center rounded-full border border-border px-3 py-2 hover:border-blue-400 hover:text-blue-400">DLSS 5 on AMD</Link>
             </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
+              <span className="text-muted-foreground">Most searched cards:</span>
+              {[
+                { href: "/dlss-5-supported-cards#rtx-3060", label: "RTX 3060" },
+                { href: "/dlss-5-supported-cards#rtx-3070", label: "RTX 3070 / 3080" },
+                { href: "/dlss-5-supported-cards#rtx-4060", label: "RTX 4060" },
+                { href: "/dlss-5-supported-cards#rtx-4070", label: "RTX 4070" },
+                { href: "/dlss-5-supported-cards#rtx-4090", label: "RTX 4090" },
+                { href: "/dlss-5-supported-cards#rtx-5070", label: "RTX 5070" },
+              ].map((card) => (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className="inline-flex min-h-11 items-center rounded-full border border-border px-3 py-2 hover:border-blue-400 hover:text-blue-400"
+                >
+                  {card.label}
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 text-sm text-muted-foreground">
+              <span>Also in:</span>
+              <Link href="/pt/dlss-5-quais-placas" hrefLang="pt-BR" lang="pt-BR" className="inline-flex min-h-11 items-center hover:text-foreground">Português</Link>
+              <Link href="/es/dlss-5-tarjetas-graficas" hrefLang="es" lang="es" className="inline-flex min-h-11 items-center hover:text-foreground">Español</Link>
+              <Link href="/de/dlss-5-grafikkarten" hrefLang="de" lang="de" className="inline-flex min-h-11 items-center hover:text-foreground">Deutsch</Link>
+              <Link href="/fr/dlss-5-cartes-compatibles" hrefLang="fr" lang="fr" className="inline-flex min-h-11 items-center hover:text-foreground">Français</Link>
+              <Link href="/ko/dlss-5-supported-cards" hrefLang="ko" lang="ko" className="inline-flex min-h-11 items-center hover:text-foreground">한국어</Link>
+            </p>
           </div>
         </section>
 

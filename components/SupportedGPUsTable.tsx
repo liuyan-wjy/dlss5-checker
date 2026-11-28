@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { ALL_GPUS, type DlssSupport } from "@/lib/gpu-search";
 
@@ -62,6 +63,14 @@ const tableCopy = {
 
 interface SupportedGPUsTableProps {
   locale?: SupportedLocale;
+}
+
+// English model pages with a per-card anchor, so model searches land on the answer.
+function getModelHref(gpu: { id: string; series: string }, locale: SupportedLocale) {
+  if (locale !== "en") return undefined;
+  if (gpu.series === "RTX 40") return `/dlss-5-rtx-40-series#${gpu.id}`;
+  if (gpu.series === "RTX 30" || gpu.series === "RTX 20") return `/dlss-5-rtx-30-series#${gpu.id}`;
+  return undefined;
 }
 
 function getSeriesLabel(series: string, locale: SupportedLocale) {
@@ -176,7 +185,13 @@ export default function SupportedGPUsTable({
                   className={`border-b border-border/50 ${i % 2 === 0 ? "" : "bg-muted/20"} hover:bg-muted/40 transition-colors`}
                 >
                   <td className="px-4 py-3 font-medium">
-                    {gpu.name}
+                    {getModelHref(gpu, locale) ? (
+                      <Link href={getModelHref(gpu, locale)!} className="text-blue-400 hover:underline">
+                        {gpu.name}
+                      </Link>
+                    ) : (
+                      gpu.name
+                    )}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">{gpu.series}</td>
                   <td className="px-4 py-3 text-muted-foreground">{gpu.vram}</td>

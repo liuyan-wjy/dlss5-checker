@@ -51,6 +51,7 @@
 - [DLSS 5 aktivieren (Deutsch)](https://www.dlss5.net/de/dlss-5-aktivieren): German driver, game-menu setup, and troubleshooting guide.
 - [DLSS 5 지원 그래픽카드 (한국어)](https://www.dlss5.net/ko/dlss-5-supported-cards): Korean GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel.
 - [DLSS 5 cartes compatibles (Français)](https://www.dlss5.net/fr/dlss-5-cartes-compatibles): French GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel.
+- [DLSS 5 tarjetas gráficas compatibles (Español)](https://www.dlss5.net/es/dlss-5-tarjetas-graficas): Spanish GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel, plus the four live games.
 
 ## Portuguese Pages
 

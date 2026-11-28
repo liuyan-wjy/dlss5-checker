@@ -38,7 +38,17 @@ const faqItems = [
   {
     question: "Will DLSS 5 be on RTX 40 series?",
     answer:
-      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of October 18, 2026 it is not available and has no public release date. The October model update and the Hogwarts Legacy update that went live on November 5 list RTX 50, RTX Spark, and GeForce NOW only. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
+      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of November 28, 2026 it is not available and has no public release date. All four live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) list RTX 50, RTX Spark, and GeForce NOW only. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
+  },
+  {
+    question: "Does RTX 4090 support DLSS 5?",
+    answer:
+      "Not yet. The RTX 4090 is in the planned RTX 40 group with no public date. Raw performance is not the blocker; NVIDIA has not released the RTX 40 version. Today it supports Frame Generation (2X), Super Resolution, Ray Reconstruction, and DLAA.",
+  },
+  {
+    question: "Does RTX 4080 or RTX 4080 SUPER support DLSS 5?",
+    answer:
+      "Not yet. Both are in the planned RTX 40 group without a date, and the SUPER variant does not get it earlier. They keep Frame Generation (2X), Super Resolution, Ray Reconstruction, and DLAA in supported games.",
   },
   {
     question: "Does RTX 4070 support DLSS 5?",
@@ -113,7 +123,7 @@ export default function Dlss5Rtx40SeriesPage() {
     name: "DLSS 5 on RTX 40 Series",
     url: PAGE_URL,
     inLanguage: "en",
-    dateModified: "2026-10-18",
+    dateModified: "2026-11-28",
     isPartOf: {
       "@type": "WebSite",
       name: "DLSS 5 Checker",
@@ -152,15 +162,16 @@ export default function Dlss5Rtx40SeriesPage() {
         </nav>
 
         <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked October 18, 2026</p>
+          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked November 28, 2026</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 on RTX 40 Series: Planned, Not Available Yet
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             The honest answer is: planned, but not available yet. RTX 40 cards are
             excellent current DLSS cards, but DLSS 5 Neural Rendering is only live for
-            RTX 50 desktop and laptop GPUs in NBA 2K27 today. NVIDIA&apos;s October 2026
-            update made DLSS 5 faster, but it still did not add RTX 40.
+            RTX 50 desktop and laptop GPUs and RTX Spark, in NBA 2K27, Hogwarts Legacy,
+            War Thunder and Where Winds Meet. None of NVIDIA&apos;s updates so far, including
+            the faster October model, added RTX 40.
           </p>
         </header>
 
@@ -197,8 +208,8 @@ export default function Dlss5Rtx40SeriesPage() {
             says it needs about half the GPU time of the September model, is about 24%
             smaller (around 118 million parameters), and uses about 20% less VRAM at 4K. The
             update went to RTX 50 GPUs, RTX Spark laptops, and GeForce NOW. Hogwarts Legacy,
-            which went live on November 5, War Thunder (November 12), and the next dated
-            game, Where Winds Meet (November 23), use the same hardware list.
+            which went live on November 5, War Thunder (November 12), and Where Winds Meet
+            (November 23) use the same hardware list.
             RTX 40 is not on it.
           </p>
           <p>
@@ -238,7 +249,8 @@ export default function Dlss5Rtx40SeriesPage() {
                 {rtx40Cards.map((gpu, index) => (
                   <tr
                     key={gpu.id}
-                    className={`border-b border-border/50 ${index % 2 ? "bg-muted/15" : ""}`}
+                    id={gpu.id}
+                    className={`scroll-mt-24 border-b border-border/50 ${index % 2 ? "bg-muted/15" : ""}`}
                   >
                     <td className="px-4 py-3 font-medium">
                       <CardName gpu={gpu} />

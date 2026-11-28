@@ -24,6 +24,7 @@ const newRoutes = [
   "de/dlss-5-aktivieren",
   "ko/dlss-5-supported-cards",
   "fr/dlss-5-cartes-compatibles",
+  "es/dlss-5-tarjetas-graficas",
   "games/hogwarts-legacy-dlss-5",
   "games/where-winds-meet-dlss-5",
   "dlss-5-rtx-30-series",
@@ -240,7 +241,9 @@ for (const html of generatedPages) {
         ? "ko"
         : /^\/fr(?:\/|$)/.test(route)
           ? "fr"
-          : "en";
+          : /^\/es(?:\/|$)/.test(route)
+            ? "es"
+            : "en";
   assert.match(html, new RegExp(`<html[^>]*lang="${language}"`), `${route || "/"} must declare its language in the exported HTML`);
   if (language === "pt-BR") {
     assert.match(html, /aria-label="Navegação principal"/);
@@ -307,7 +310,9 @@ for (const route of [...new Set([...newRoutes, ...refreshedRoutes, ...compatibil
           ? "ko"
           : route.startsWith("fr/")
             ? "fr"
-            : "en";
+            : route.startsWith("es/")
+              ? "es"
+              : "en";
   assert.match(html, new RegExp(`<html[^>]*lang="${language}"`), `${route} exported language`);
   const title = metadataValue(html, /<title>([^<]+)<\/title>/, `${route} title`);
   const canonical = metadataValue(
@@ -449,6 +454,7 @@ for (const [language, target] of [
   ["de", germanRoute],
   ["ko", "ko/dlss-5-supported-cards"],
   ["fr", "fr/dlss-5-cartes-compatibles"],
+  ["es", "es/dlss-5-tarjetas-graficas"],
   ["x-default", "dlss-5-supported-cards"],
 ]) {
   for (const route of [
@@ -457,6 +463,7 @@ for (const [language, target] of [
     germanRoute,
     "ko/dlss-5-supported-cards",
     "fr/dlss-5-cartes-compatibles",
+    "es/dlss-5-tarjetas-graficas",
   ]) {
     assert.ok(readRoute(route).includes(`hrefLang="${language}" href="https://www.dlss5.net/${target}"`), `${route} must reciprocate ${language} hreflang`);
     if (route !== target && language !== "x-default") {
@@ -582,6 +589,18 @@ for (const game of ["NBA 2K27", "Hogwarts Legacy", "War Thunder", "Where Winds M
   assert.ok(gamesHtml.includes(`"name":"${game}"`), `live games list must include ${game}`);
 }
 assert.match(visibleText(gamesHtml), /War Thunder \(since November 12\)/);
+// Model searches and other languages get a direct path from the homepage.
+const homeHtml = readRoute("index");
+for (const anchor of ["rtx-3060", "rtx-4070", "rtx-4090", "rtx-5070"]) {
+  assert.ok(homeHtml.includes(`href="/dlss-5-supported-cards#${anchor}"`), `home must link the ${anchor} quick answer`);
+}
+for (const [lang, href] of [["pt-BR", "/pt/dlss-5-quais-placas"], ["es", "/es/dlss-5-tarjetas-graficas"], ["de", "/de/dlss-5-grafikkarten"], ["fr", "/fr/dlss-5-cartes-compatibles"], ["ko", "/ko/dlss-5-supported-cards"]]) {
+  assert.ok(homeHtml.includes(`hrefLang="${lang}"`) && homeHtml.includes(`href="${href}"`), `home must link the ${lang} page`);
+}
+assert.ok(homeHtml.includes('href="/dlss-5-rtx-40-series#rtx-4090"'), "GPU table must link RTX 40 models to their anchors");
+assert.ok(homeHtml.includes('href="/dlss-5-rtx-30-series#rtx-3060"'), "GPU table must link RTX 30 models to their anchors");
+assert.match(readRoute("dlss-5-rtx-40-series"), /<tr[^>]*id="rtx-4090"/, "RTX 40 page must expose per-model anchors");
+assert.match(homeHtml, /data-site="kBJvJmHJ"/, "pvuv.ai snippet must load on every page");
 const rtx40Text = visibleText(readRoute("dlss-5-rtx-40-series"));
 assert.match(rtx40Text, /planned|plans to|plan to/i);
 assert.match(rtx40Text, /not available|not yet available|not live|no (?:release |availability |support )?date|not currently/i);
@@ -620,7 +639,9 @@ for (const [route, html] of generatedPages.map((html, i) => [i, html])) {
         ? "ko"
         : /<html[^>]*lang="fr"/.test(html)
           ? "fr"
-          : "en";
+          : /<html[^>]*lang="es"/.test(html)
+            ? "es"
+            : "en";
   const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png"];
   assert.ok(
     html.includes(`<meta property="og:image" content="https://www.dlss5.net/og/dlss5-checker-${imageLanguage}.png"`) ||
@@ -754,6 +775,7 @@ for (const [pngName, expectedW, expectedH] of [
   ["where-winds-meet-dlss-5.png", 1200, 630],
   ["dlss5-checker-ko.png", 1200, 630],
   ["dlss5-checker-fr.png", 1200, 630],
+  ["dlss5-checker-es.png", 1200, 630],
 ]) {
   const buf = fs.readFileSync(path.join(appOutput, "og", pngName));
   assert.equal(buf.subarray(1, 4).toString(), "PNG", `${pngName} must be a PNG`);
@@ -766,6 +788,7 @@ for (const [route, locale, navAria] of [
   ["de/dlss-5-aktivieren", "de_DE", "Hauptnavigation"],
   ["ko/dlss-5-supported-cards", "ko_KR", "주요 메뉴"],
   ["fr/dlss-5-cartes-compatibles", "fr_FR", "Navigation principale"],
+  ["es/dlss-5-tarjetas-graficas", "es_ES", "Navegación principal"],
 ]) {
   const html = readRoute(route);
   assert.match(html, new RegExp(`<meta property="og:locale" content="${locale}"`), `${route} og:locale`);
@@ -773,7 +796,7 @@ for (const [route, locale, navAria] of [
   assert.doesNotMatch(html, /<iframe/, `${route} must not preload YouTube iframes`);
   checkFaq(html, route);
 }
-for (const route of ["ko/dlss-5-supported-cards", "fr/dlss-5-cartes-compatibles"]) {
+for (const route of ["ko/dlss-5-supported-cards", "fr/dlss-5-cartes-compatibles", "es/dlss-5-tarjetas-graficas"]) {
   const html = readRoute(route);
   assert.equal((html.match(/data-gpu-id=/g) || []).length, germanGpuData.length, `${route} must render all GPUs once`);
 }

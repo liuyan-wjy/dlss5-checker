@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SupportLink from "@/components/SupportLink";
 
-export type NavLocale = "en" | "pt" | "de" | "ko" | "fr";
+export type NavLocale = "en" | "pt" | "de" | "ko" | "fr" | "es";
 
 const primaryLinks = [
   { href: "/", label: "Home" },
@@ -38,6 +38,13 @@ const frenchLinks = [
   { href: "/dlss-5-games", label: "Jeux (anglais)" },
   { href: "/dlss-5-download", label: "Installation (anglais)" },
   { href: "/guides", label: "Guides (anglais)" },
+];
+
+const spanishLinks = [
+  { href: "/es/dlss-5-tarjetas-graficas", label: "Tarjetas compatibles" },
+  { href: "/dlss-5-games", label: "Juegos (inglés)" },
+  { href: "/dlss-5-download", label: "Instalación (inglés)" },
+  { href: "/guides", label: "Guías (inglés)" },
 ];
 
 const LOCALE_CONFIG: Record<
@@ -167,6 +174,28 @@ const LOCALE_CONFIG: Record<
       "/contact": "Contact (anglais)",
       "/privacy": "Confidentialité (anglais)",
       "/editorial-policy": "Politique éditoriale (anglais)",
+    },
+  },
+  es: {
+    htmlLang: "es",
+    homeHref: "/es/dlss-5-tarjetas-graficas",
+    navAria: "Navegación principal",
+    links: spanishLinks,
+    switchHref: "/dlss-5-supported-cards",
+    switchLang: "en",
+    switchLabel: "English",
+    byPrefix: "Por ",
+    authorTitle: "Sobre el autor liuyan-wjy (inglés)",
+    footerDesc:
+      "Guía independiente sobre la compatibilidad y disponibilidad de DLSS. Sin relación con NVIDIA. Separamos claramente lo que ya está disponible de lo que solo está previsto.",
+    footerAria: "Información del sitio",
+    coffeeLabel: "Invítame a un café ☕",
+    sitemapLabel: "Mapa del sitio",
+    trustLabels: {
+      "/about": "Acerca de (inglés)",
+      "/contact": "Contacto (inglés)",
+      "/privacy": "Privacidad (inglés)",
+      "/editorial-policy": "Política editorial (inglés)",
     },
   },
 };

@@ -58,6 +58,7 @@ const pages: SitemapPage[] = [
   { path: "/de/dlss-5-aktivieren", changeFrequency: "weekly", priority: 0.82 },
   { path: "/ko/dlss-5-supported-cards", changeFrequency: "weekly", priority: 0.85 },
   { path: "/fr/dlss-5-cartes-compatibles", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/es/dlss-5-tarjetas-graficas", changeFrequency: "weekly", priority: 0.85 },
   { path: "/pt/dlss-4-5-quais-placas", changeFrequency: "weekly", priority: 0.84 },
   { path: "/pt/dlss-5-requisitos", changeFrequency: "weekly", priority: 0.8 },
   { path: "/pt/dlss-5-jogos", changeFrequency: "weekly", priority: 0.8 },

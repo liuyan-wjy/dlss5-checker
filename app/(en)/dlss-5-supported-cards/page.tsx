@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       de: "https://www.dlss5.net/de/dlss-5-grafikkarten",
       ko: "https://www.dlss5.net/ko/dlss-5-supported-cards",
       fr: "https://www.dlss5.net/fr/dlss-5-cartes-compatibles",
+      es: "https://www.dlss5.net/es/dlss-5-tarjetas-graficas",
       "x-default": "https://www.dlss5.net/dlss-5-supported-cards",
     },
   },
@@ -555,6 +556,10 @@ export default function Dlss5SupportedCardsPage() {
             <Link href="/fr/dlss-5-cartes-compatibles" hrefLang="fr" className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors">
               <div className="font-semibold mb-1">French card list</div>
               <p lang="fr" className="text-sm text-muted-foreground">DLSS 5 : quelles cartes graphiques sont compatibles ?</p>
+            </Link>
+            <Link href="/es/dlss-5-tarjetas-graficas" hrefLang="es" className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors">
+              <div className="font-semibold mb-1">Spanish card list</div>
+              <p lang="es" className="text-sm text-muted-foreground">DLSS 5: ¿qué tarjetas gráficas son compatibles?</p>
             </Link>
           </div>
         </section>

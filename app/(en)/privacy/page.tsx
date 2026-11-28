@@ -66,6 +66,15 @@ export default function PrivacyPage() {
             advertising profiles. Google Analytics code is not currently loaded on this site.
           </p>
           <p className="mt-3">
+            We also use pvuv.ai analytics for the same purpose. Its script records page
+            views, time on page, scroll depth, outbound link clicks, page performance and
+            JavaScript errors, together with the page URL, referrer, and browser and device
+            details. We do not send names, email addresses or other personal details to it.
+            Our server also reports when known search engine and AI assistant crawlers (for
+            example Googlebot, Bingbot or ChatGPT) fetch a page, including the crawler&apos;s
+            user agent and IP address so pvuv.ai can verify it is the real crawler.
+          </p>
+          <p className="mt-3">
             Cloudflare Web Analytics also collects aggregate traffic and real-user
             monitoring (RUM) measurements through a browser beacon. These reports help
             us identify slow loading, delayed interactions, and layout shifts. They can

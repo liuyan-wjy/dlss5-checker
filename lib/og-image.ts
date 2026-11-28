@@ -29,6 +29,13 @@ export const OG_IMAGE_KO = {
   alt: "DLSS 5 Checker: RTX 50 및 RTX Spark 공식 지원, RTX 40 지원 예정(일정 미정), RTX 30 및 RTX 20 미지원, GTX·AMD·Intel 로컬 DLSS 미지원.",
 };
 
+export const OG_IMAGE_ES = {
+  url: "/og/dlss5-checker-es.png",
+  width: 1200,
+  height: 630,
+  alt: "DLSS 5 Checker: RTX 50 y RTX Spark compatibles ya, RTX 40 prevista sin fecha, RTX 30 y RTX 20 sin DLSS 5, GTX, AMD e Intel sin DLSS.",
+};
+
 export const OG_IMAGE_FR = {
   url: "/og/dlss5-checker-fr.png",
   width: 1200,
