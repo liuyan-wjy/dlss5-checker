@@ -7,7 +7,11 @@ import FAQSection, { faqs } from "@/components/FAQSection";
 import AdSlot from "@/components/AdSlot";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
+const HOME_DESCRIPTION =
+  "Check if your GPU supports DLSS 5. RTX 50 and RTX Spark work now in 4 games; RTX 40 is planned with no date; RTX 30, RTX 20, GTX, AMD and Intel are not supported.";
+
 export const metadata: Metadata = {
+  description: HOME_DESCRIPTION,
   openGraph: {
     images: [OG_IMAGE_EN],
     title: "DLSS 5 GPU Compatibility Checker",

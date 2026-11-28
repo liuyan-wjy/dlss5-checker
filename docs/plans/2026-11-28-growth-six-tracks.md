@@ -62,3 +62,10 @@ Google Ads 月均搜索量（2026 年数据）：
 - 所有页面 `<head>` 加入 PVUV 脚本；隐私政策补充说明。
 - 新增 `functions/_middleware.ts`：把 Googlebot、Bingbot、ChatGPT、Perplexity、Claude 等爬虫的抓取上报给 PVUV，**在设置环境变量前不会生效**。`public/_routes.json` 排除静态资源，避免每个图片和 JS 请求都触发 Pages Functions。
 - **需要站长做的**：在 PVUV 后台创建一个"Crawler sync"用途的 ingest token，然后在 Cloudflare Pages 项目 → Settings → Environment variables（Production）里加 `PVUV_SITE=kBJvJmHJ` 和 `PVUV_INGEST_TOKEN=<token>`（设为加密），再重新部署一次。
+
+## 已批准并改动（2026-11-28）
+
+- `/dlss-5-amd` 标题改回 "DLSS 5 on AMD: Official Support, Cloud Access and Mod Status"（description 不变）。基线：11/20–26 点击 26、展示 2,782、点击率 0.93%、排名 6.3。
+- 首页 description 改为 "Check if your GPU supports DLSS 5. RTX 50 and RTX Spark work now in 4 games; RTX 40 is planned with no date; RTX 30, RTX 20, GTX, AMD and Intel are not supported."（标题不变）。基线：11/20–26 点击 1,838、展示 98,127、点击率 1.87%、排名 5.37。
+- 上线两周后用同样 7 天窗口复盘；变差就改回。
+- 日语页：等西语试点跑 4–6 周、看完数据再决定。

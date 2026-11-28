@@ -725,7 +725,7 @@ assert.match(visibleText(amdHtml), /DLSS 5 vs FSR 4 and FSR Redstone/);
 assert.match(visibleText(amdHtml), /RX 9070/);
 checkFaq(amdHtml, "dlss-5-amd");
 assert.match(visibleText(readRoute("dlss-5-mods")), /What is DLSS 5 Swapper\?[\s\S]*What is DLSS 5 Manager\?/);
-assert.equal(metadataValue(amdHtml, /<title>([^<]+)<\/title>/, "AMD title"), "DLSS 5 on AMD: Not Supported — FSR 4 vs DLSS 5 &amp; Cloud Option");
+assert.equal(metadataValue(amdHtml, /<title>([^<]+)<\/title>/, "AMD title"), "DLSS 5 on AMD: Official Support, Cloud Access and Mod Status");
 assert.equal(metadataValue(amdHtml, /<h1[^>]*>([^<]+)<\/h1>/, "AMD H1"), "Can you use DLSS 5 on AMD?");
 const releaseHtml = readRoute("dlss-5-release-date");
 assert.match(releaseHtml, /id="by-game"/);
