@@ -5,11 +5,11 @@ import Link from "next/link";
 import { Bell, CheckCircle2, Loader2 } from "lucide-react";
 
 export type AlertTopic = "rtx40" | "games";
-export type AlertLocale = "en" | "pt" | "de" | "ko" | "fr";
+export type AlertLocale = "en" | "pt" | "de" | "ko" | "fr" | "es";
 
 /** Optional Cloudflare Turnstile site key. When unset, the form relies on server-side rate limits. */
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-const TURNSTILE_LANG: Record<AlertLocale, string> = { en: "en", pt: "pt-br", de: "de", ko: "ko", fr: "fr" };
+const TURNSTILE_LANG: Record<AlertLocale, string> = { en: "en", pt: "pt-br", de: "de", ko: "ko", fr: "fr", es: "es" };
 
 interface TurnstileApi {
   render(
@@ -190,6 +190,26 @@ const COPY: Record<
     successTitle: "Vérifiez votre boîte de réception",
     successBody:
       "Nous avons envoyé un lien de confirmation depuis alerts@dlss5.net. Cliquez dessus une fois pour activer vos alertes.",
+  },
+  es: {
+    heading: "Recibe avisos oficiales de DLSS 5",
+    description:
+      "Un correo breve solo cuando NVIDIA confirme el lanzamiento en RTX 40 o un nuevo juego reciba su parche oficial de DLSS 5. Doble confirmación, cero spam y baja en un clic.",
+    rtx40Label: "Lanzamiento oficial en RTX 40",
+    gamesLabel: "Nuevos juegos con parche DLSS 5",
+    placeholder: "tu@ejemplo.com",
+    button: "Avisarme",
+    submitting: "Enviando confirmación...",
+    privacyNote: "Enviado mediante Cloudflare Email Service desde dlss5.net. Ver ",
+    privacyLink: "Política de privacidad (en inglés)",
+    topicError: "Selecciona al menos un tema de aviso.",
+    emailError: "Introduce una dirección de correo válida.",
+    genericError: "No se pudo guardar tu aviso ahora mismo. Inténtalo de nuevo en unos minutos.",
+    rateLimitError: "Demasiados intentos. Espera un poco y vuelve a intentarlo.",
+    captchaError: "La verificación ha fallado. Complétala e inténtalo de nuevo.",
+    successTitle: "Revisa tu correo para confirmar",
+    successBody:
+      "Hemos enviado un enlace de confirmación desde alerts@dlss5.net. Haz clic una vez para activar tus avisos.",
   },
 };
 

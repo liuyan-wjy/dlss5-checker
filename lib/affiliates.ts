@@ -1,6 +1,6 @@
 import type { GPU } from "@/lib/gpu-search";
 
-export type RetailerLocale = "en" | "de" | "fr" | "pt" | "ko";
+export type RetailerLocale = "en" | "de" | "fr" | "pt" | "ko" | "es";
 
 export interface RetailerLink {
   id: string;
@@ -16,6 +16,10 @@ const AMAZON_HOSTS: Record<RetailerLocale, { host: string; tag: string | undefin
   fr: { host: "www.amazon.fr", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_FR, region: "Amazon.fr" },
   pt: { host: "www.amazon.com.br", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_BR, region: "Amazon.com.br" },
   ko: { host: "www.amazon.com", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_US, region: "Amazon" },
+  // Use Amazon.es when a dedicated ES store tag is set; otherwise fall back to Amazon.com + US tag so OneLink credits Spain clicks.
+  es: process.env.NEXT_PUBLIC_AMAZON_TAG_ES
+    ? { host: "www.amazon.es", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_ES, region: "Amazon.es" }
+    : { host: "www.amazon.com", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_US, region: "Amazon" },
 };
 
 const NEWEGG_AFF_PREFIX = process.env.NEXT_PUBLIC_NEWEGG_AFF_URL;
@@ -57,7 +61,9 @@ export function getGpuRetailerLinks(gpu: Pick<GPU, "id" | "name">, locale: Retai
       ? `${shortName} bei ${amazon.region} ansehen`
       : locale === "fr"
         ? `Voir la ${shortName} sur ${amazon.region}`
-        : `Check ${shortName} on ${amazon.region}`;
+        : locale === "es"
+          ? `Ver ${shortName} en ${amazon.region}`
+          : `Check ${shortName} on ${amazon.region}`;
   const links: RetailerLink[] = [
     {
       id: `amazon-${gpu.id}`,
@@ -86,13 +92,17 @@ export function getGeForceNowLink(locale: RetailerLocale = "en"): RetailerLink {
       ? "https://www.nvidia.com/de-de/geforce-now/memberships/"
       : locale === "fr"
         ? "https://www.nvidia.com/fr-fr/geforce-now/memberships/"
-        : "https://www.nvidia.com/en-us/geforce-now/memberships/";
+        : locale === "es"
+          ? "https://www.nvidia.com/es-es/geforce-now/memberships/"
+          : "https://www.nvidia.com/en-us/geforce-now/memberships/";
   const label =
     locale === "de"
       ? "GeForce NOW Ultimate-Tarife ansehen"
       : locale === "fr"
         ? "Voir les offres GeForce NOW Ultimate"
-        : "Check GeForce NOW Ultimate plans";
+        : locale === "es"
+          ? "Ver planes de GeForce NOW Ultimate"
+          : "Check GeForce NOW Ultimate plans";
   return {
     id: "geforce-now-ultimate",
     label,

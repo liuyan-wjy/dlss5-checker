@@ -16,7 +16,7 @@ interface MiddlewareContext {
 }
 
 const CRAWLERS =
-  /chatgpt-user|oai-searchbot|gptbot|perplexity-user|perplexitybot|claude-user|claude-searchbot|claudebot|bingbot|googlebot|applebot|duckduckbot|duckassistbot|yandexbot|meta-externalagent|bytespider/i;
+  /chatgpt-user|oai-searchbot|gptbot|perplexity-user|perplexitybot|claude-user|claude-searchbot|claudebot|bingbot|googlebot|google-extended|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|meta-externalagent|bytespider/i;
 const ASSET = /\.(?!(?:html?|txt|xml|md)$)[a-z0-9]{1,8}$/i;
 
 export const onRequest = async (ctx: MiddlewareContext): Promise<Response> => {
@@ -40,6 +40,7 @@ export const onRequest = async (ctx: MiddlewareContext): Promise<Response> => {
         body: JSON.stringify({
           hits: [{ ua, path, ip: request.headers.get("cf-connecting-ip"), status: response.status, ts: Date.now() }],
         }),
+        signal: AbortSignal.timeout(3000),
       }).catch(() => {}),
     );
   }

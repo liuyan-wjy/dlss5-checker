@@ -815,6 +815,13 @@ assert.match(readRoute("dlss-5-rtx-40-series"), /placeholder="you@example\.com"/
 assert.match(readRoute("dlss-5-games"), /placeholder="you@example\.com"/, "Games page must render the alert form");
 assert.match(compareSection, /Check RTX 5070 on Amazon/, "GPU comparer must render upgrade retailer options");
 
+const esHtml = readRoute("es/dlss-5-tarjetas-graficas");
+const esDesc = decodeHtml(metadataValue(esHtml, /<meta name="description" content="([^"]+)"/, "Spanish description"));
+assert.ok(esDesc.length >= 120 && esDesc.length <= 160, `Spanish description must stay 120-160 chars (got ${esDesc.length})`);
+assert.match(esHtml, /"@type":"BreadcrumbList"/, "Spanish page must include BreadcrumbList JSON-LD");
+assert.match(esHtml, /Ver RTX 5070 en Amazon/, "Spanish page must render upgrade retailer options");
+assert.match(esHtml, /placeholder="tu@ejemplo\.com"/, "Spanish page must render the localized alert form");
+
 // Official press comparison sliders (Option B): verify slider semantics, attribution, and <=200 KB WebP budget.
 for (const [route, expectedPrefix, expectedCopyright] of [
   [

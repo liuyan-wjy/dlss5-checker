@@ -27,7 +27,7 @@ RTX 40 支持是接下来流量最大的事件：GSC 近 28 天 RTX 40 型号词
 
 - 英文：首页（徽标、What is DLSS 5、FAQ）、`dlss-5-supported-cards`、`dlss-5-rtx-40-series`（状态卡、型号表、FAQ、升级建议）、`dlss-5-games`（硬件表 RTX 40 列改 ✓）、`dlss-5-release-date`（时间线 + 按显卡表）、`dlss-5-download`、`dlss-5-system-requirements`、`dlss-5-vs-dlss-4-5`、`dlss-5-amd`、`dlss-5-mods`、`dlss-5-evidence-tracker`、`dlss-5-rtx-30-series`（升级建议）、`dlss-supported-cards`、游戏指南（`components/Dlss5GameGuide.tsx` 的 RTX 40 段落和 FAQ）。
 - 组件：`components/FAQSection.tsx`、`components/CompatibilityResult.tsx`、`components/GpuNextSteps.tsx`（RTX 40 的"下一步"改成开启教程）、`components/SiteDocument.tsx`（默认描述）。
-- 多语言：`app/pt/*`、`app/de/*`、`app/fr/*`、`app/ko/*`。
+- 多语言：`app/pt/*`、`app/de/*`、`app/fr/*`、`app/ko/*`、`app/es/*`。
 - 其他：`public/llms.txt`、`lib/og-image.ts` 的 alt 文本，以及 `public/og/*.png` 分享图里 "RTX 40 planned" 那一行（用分享图脚本重新生成）。
 
 ## 4. 通知订阅用户

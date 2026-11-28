@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ALL_GPUS, type DlssSupport, type GPU } from "@/lib/gpu-search";
+import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_ES } from "@/lib/og-image";
 
 const PAGE_URL = "https://www.dlss5.net/es/dlss-5-tarjetas-graficas";
 const TITLE = "DLSS 5: ¿qué tarjetas gráficas son compatibles? [2026]";
 const DESCRIPTION =
-  "Lista completa de tarjetas compatibles con DLSS 5: RTX 50 y RTX Spark confirmadas, RTX 40 prevista sin fecha, RTX 30 y 20 sin soporte. Juegos, driver y fuentes oficiales de NVIDIA.";
+  "Tarjetas compatibles con DLSS 5: RTX 50 y RTX Spark confirmadas, RTX 40 prevista sin fecha, RTX 30/20 sin soporte. Juegos, driver y fuentes NVIDIA.";
 const CHECKED = "2026-11-28";
 const CHECKED_LABEL = "28 de noviembre de 2026";
 
@@ -188,6 +190,14 @@ export default function SpanishSupportedCardsPage() {
     },
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "DLSS 5 Checker", item: "https://www.dlss5.net" },
+        { "@type": "ListItem", position: 2, name: "Tarjetas compatibles con DLSS 5", item: PAGE_URL },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faqs.map((item) => ({
         "@type": "Question",
@@ -310,6 +320,18 @@ export default function SpanishSupportedCardsPage() {
               recomienda al menos 25 Mbps para 1080p a 60 FPS y necesitas tener el juego en PC.
             </p>
           </section>
+
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement="es-cards-guide"
+            locale="es"
+          />
+
+          <UpdateAlertForm
+            locale="es"
+            defaultTopics={["rtx40", "games"]}
+            sourcePage="/es/dlss-5-tarjetas-graficas"
+          />
 
           <section className="space-y-8">
             <h2 className="text-2xl font-bold">Estado de las {ALL_GPUS.length} tarjetas que seguimos</h2>

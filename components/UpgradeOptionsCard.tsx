@@ -46,27 +46,35 @@ export default function UpgradeOptionsCard({
         ? isConfirmed
           ? `Prix et disponibilité actuels pour la ${shortName}`
           : "Profiter du DLSS 5 : GeForce NOW Ultimate ou cartes RTX 50"
-        : isConfirmed
-          ? `Check ${shortName} pricing & availability`
-          : "Want DLSS 5 without guessing? Cloud or RTX 50 options");
+        : locale === "es"
+          ? isConfirmed
+            ? `Precios y disponibilidad actuales de ${shortName}`
+            : "Cómo probar DLSS 5: GeForce NOW Ultimate o precios de RTX 50"
+          : isConfirmed
+            ? `Check ${shortName} pricing & availability`
+            : "Want DLSS 5 without guessing? Cloud or RTX 50 options");
 
   const cardBody =
     locale === "de"
       ? "Vergleiche vor einem Kauf aktuelle Angebote, VRAM-Ausstattung und bei Notebooks die genaue GPU-TGP. Alternativ läuft DLSS 5 ohne Hardware-Upgrade über GeForce NOW Ultimate."
       : locale === "fr"
         ? "Comparez les offres actuelles, la capacité de VRAM et le TGP sur PC portable avant d'acheter. Sinon, GeForce NOW Ultimate permet d'essayer DLSS 5 en streaming sans changer de carte."
-        : isConfirmed
-          ? "Compare current listings before buying. Check exact VRAM capacity, laptop TGP, and return policies on the retailer page."
-          : gpu.dlss5_support === "planned"
-            ? "You do not need to replace an RTX 40 card today. If you want to try DLSS 5 right away, GeForce NOW Ultimate streams live DLSS 5 games without new local hardware; otherwise compare RTX 50 pricing below."
-            : "Your current GPU does not run DLSS 5 locally. You can stream supported titles on GeForce NOW Ultimate or compare RTX 50 series pricing if you are already planning an upgrade.";
+        : locale === "es"
+          ? "Antes de comprar, compara precios actuales, capacidad de VRAM y el TGP exacto si buscas portátil. Si prefieres no cambiar de gráfica, GeForce NOW Ultimate permite probar DLSS 5 en la nube."
+          : isConfirmed
+            ? "Compare current listings before buying. Check exact VRAM capacity, laptop TGP, and return policies on the retailer page."
+            : gpu.dlss5_support === "planned"
+              ? "You do not need to replace an RTX 40 card today. If you want to try DLSS 5 right away, GeForce NOW Ultimate streams live DLSS 5 games without new local hardware; otherwise compare RTX 50 pricing below."
+              : "Your current GPU does not run DLSS 5 locally. You can stream supported titles on GeForce NOW Ultimate or compare RTX 50 series pricing if you are already planning an upgrade.";
 
   const disclosureText =
     locale === "de"
       ? "Hinweis (Werbung / Affiliate-Links): Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich entstehen keine Mehrkosten. Kompatibilitätsangaben beruhen ausschließlich auf offiziellen NVIDIA- und Publisher-Quellen."
       : locale === "fr"
         ? "Transparence (liens affiliés) : En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous. Les statuts de compatibilité reposent uniquement sur les sources officielles NVIDIA et éditeurs."
-        : "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some retailer links may earn a commission at no extra cost to you. Compatibility labels are strictly based on official NVIDIA and publisher sources and are never influenced by commercial links.";
+        : locale === "es"
+          ? "Aviso (enlaces de afiliado): En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti. Los estados de compatibilidad se basan únicamente en fuentes oficiales de NVIDIA y los estudios."
+          : "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some retailer links may earn a commission at no extra cost to you. Compatibility labels are strictly based on official NVIDIA and publisher sources and are never influenced by commercial links.";
 
   return (
     <aside

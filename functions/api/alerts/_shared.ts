@@ -2,7 +2,7 @@ import type { AlertLocale, AlertsEnv, AlertTopic } from "./_types";
 import { ALERT_COPY } from "./_i18n";
 
 export const VALID_TOPICS: ReadonlySet<AlertTopic> = new Set(["rtx40", "games"]);
-export const VALID_LOCALES: ReadonlySet<AlertLocale> = new Set(["en", "pt", "de", "ko", "fr"]);
+export const VALID_LOCALES: ReadonlySet<AlertLocale> = new Set(["en", "pt", "de", "ko", "fr", "es"]);
 
 export function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {

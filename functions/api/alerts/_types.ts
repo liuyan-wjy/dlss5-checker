@@ -63,4 +63,4 @@ export interface PagesContext<Env = AlertsEnv> {
 }
 
 export type AlertTopic = "rtx40" | "games";
-export type AlertLocale = "en" | "pt" | "de" | "ko" | "fr";
+export type AlertLocale = "en" | "pt" | "de" | "ko" | "fr" | "es";

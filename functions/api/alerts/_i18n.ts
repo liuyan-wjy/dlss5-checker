@@ -405,6 +405,79 @@ export const ALERT_COPY: Record<AlertLocale, AlertCopy> = {
       },
     },
   },
+  es: {
+    htmlLang: "es",
+    homePath: "/es/dlss-5-tarjetas-graficas",
+    backLink: "Volver a DLSS 5 Checker",
+    topics: {
+      rtx40: "Soporte oficial de DLSS 5 en RTX 40",
+      games: "Nuevos juegos con parche de DLSS 5",
+    },
+    topicJoiner: " y ",
+    confirmEmail: {
+      subject: "Confirma tus avisos de DLSS 5 (dlss5.net)",
+      heading: "Confirma tus avisos de DLSS 5",
+      intro:
+        "Has pedido a DLSS 5 Checker (dlss5.net) recibir un correo cuando haya una actualización oficial sobre:",
+      updateSubject: "Confirma tus nuevas preferencias de aviso de DLSS 5 (dlss5.net)",
+      updateHeading: "Confirma tus nuevas preferencias",
+      updateIntro:
+        "Se ha solicitado cambiar los avisos de DLSS 5 Checker (dlss5.net) para esta dirección a:",
+      button: "Confirmar mis avisos",
+      note: "Solo enviamos avisos breves cuando NVIDIA o un estudio publica una actualización oficial — nunca rumores ni boletines comerciales. Este enlace caduca en 72 horas.",
+      ignorePrefix: "¿No lo has solicitado? Ignora este mensaje o",
+      ignoreLink: "date de baja de inmediato",
+      textConfirm: "Confirmar (el enlace caduca en 72 horas):",
+      textTopics: "Temas seleccionados:",
+      textIgnore: "Si no lo has solicitado, ignora este correo o date de baja:",
+    },
+    broadcast: {
+      readMore: "Ver detalles verificados en dlss5.net",
+      footer: "Has solicitado avisos oficiales de estado de DLSS 5 en dlss5.net.",
+      unsubscribeLink: "Darse de baja en un clic",
+      textDetails: "Detalles verificados:",
+      textUnsubscribe: "Darse de baja:",
+    },
+    pages: {
+      confirmPrompt: {
+        title: "Confirmar avisos",
+        heading: "Confirma tus avisos de DLSS 5",
+        body: "Pulsa el botón de abajo para activar los avisos oficiales de DLSS 5 en tu dirección de correo.",
+        button: "Confirmar mis avisos",
+      },
+      confirmed: {
+        title: "Avisos confirmados",
+        heading: "Tus avisos oficiales de DLSS 5 están activos",
+        body: "Solo te escribiremos cuando NVIDIA anuncie el soporte oficial en RTX 40 o un nuevo juego publique un parche verificado de DLSS 5. Cada correo incluye un enlace de baja en un clic.",
+      },
+      confirmInvalid: {
+        title: "Enlace no válido",
+        heading: "No se ha encontrado el enlace de confirmación",
+        body: "Este enlace de confirmación no es válido o ya se ha utilizado. Puedes volver a introducir tu correo en dlss5.net en cualquier momento.",
+      },
+      confirmExpired: {
+        title: "Enlace caducado",
+        heading: "Este enlace de confirmación ha caducado",
+        body: "Los enlaces de confirmación caducan a las 72 horas. Vuelve a introducir tu correo en dlss5.net para recibir uno nuevo.",
+      },
+      unsubscribePrompt: {
+        title: "Darse de baja",
+        heading: "¿Darse de baja de los avisos de DLSS 5?",
+        body: "Pulsa el botón de abajo y esta dirección dejará de recibir avisos de estado de DLSS 5 de dlss5.net.",
+        button: "Darme de baja",
+      },
+      unsubscribed: {
+        title: "Baja confirmada",
+        heading: "Te has dado de baja",
+        body: "Tu dirección de correo ya no recibirá avisos de estado de DLSS 5 de dlss5.net.",
+      },
+      unsubscribeInvalid: {
+        title: "Enlace no válido",
+        heading: "No se ha encontrado el enlace de baja",
+        body: "Este enlace de baja no es válido. Si sigues recibiendo avisos, utiliza el enlace del correo más reciente.",
+      },
+    },
+  },
 };
 
 export function topicText(locale: AlertLocale, topics: readonly AlertTopic[]): string {
