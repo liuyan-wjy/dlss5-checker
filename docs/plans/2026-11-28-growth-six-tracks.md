@@ -66,6 +66,6 @@ Google Ads 月均搜索量（2026 年数据）：
 ## 已批准并改动（2026-11-28）
 
 - `/dlss-5-amd` 标题改回 "DLSS 5 on AMD: Official Support, Cloud Access and Mod Status"（description 不变）。基线：11/20–26 点击 26、展示 2,782、点击率 0.93%、排名 6.3。
-- 首页 description 改为 "Check if your GPU supports DLSS 5. RTX 50 and RTX Spark work now in 4 games; RTX 40 is planned with no date; RTX 30, RTX 20, GTX, AMD and Intel are not supported."（标题不变）。基线：11/20–26 点击 1,838、展示 98,127、点击率 1.87%、排名 5.37。
+- 首页 description：站长决定先不改（2026-11-28 撤回），等 AMD 页两周复盘结果再说。标题、H1、description 都保持原样。
 - 上线两周后用同样 7 天窗口复盘；变差就改回。
 - 日语页：等西语试点跑 4–6 周、看完数据再决定。
