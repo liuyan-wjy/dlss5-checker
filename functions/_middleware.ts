@@ -31,6 +31,7 @@ export const onRequest = async (ctx: MiddlewareContext): Promise<Response> => {
     CRAWLERS.test(ua) &&
     !path.startsWith("/api/") &&
     !path.startsWith("/_") &&
+    !path.includes("/__next.") &&
     !ASSET.test(path)
   ) {
     ctx.waitUntil(
