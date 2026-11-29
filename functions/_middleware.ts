@@ -18,12 +18,21 @@ interface MiddlewareContext {
 const CRAWLERS =
   /chatgpt-user|oai-searchbot|gptbot|perplexity-user|perplexitybot|claude-user|claude-searchbot|claudebot|bingbot|googlebot|google-extended|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|meta-externalagent|bytespider/i;
 const ASSET = /\.(?!(?:html?|txt|xml|md)$)[a-z0-9]{1,8}$/i;
+// Next.js static export writes an RSC payload `.txt` next to every page
+// (`/privacy.txt`, `/foo/__next.*.txt`). Only these `.txt` files are real pages.
+const TEXT_PAGES = new Set(["/robots.txt", "/llms.txt", "/ads.txt"]);
+
+function isRscPayload(request: Request, url: URL): boolean {
+  if (url.searchParams.has("_rsc") || request.headers.get("rsc") === "1") return true;
+  return url.pathname.endsWith(".txt") && !TEXT_PAGES.has(url.pathname);
+}
 
 export const onRequest = async (ctx: MiddlewareContext): Promise<Response> => {
   const response = await ctx.next();
   const { request, env } = ctx;
   const ua = request.headers.get("user-agent") ?? "";
-  const path = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const path = url.pathname;
   if (
     env.PVUV_SITE &&
     env.PVUV_INGEST_TOKEN &&
@@ -31,7 +40,7 @@ export const onRequest = async (ctx: MiddlewareContext): Promise<Response> => {
     CRAWLERS.test(ua) &&
     !path.startsWith("/api/") &&
     !path.startsWith("/_") &&
-    !path.includes("/__next.") &&
+    !isRscPayload(request, url) &&
     !ASSET.test(path)
   ) {
     ctx.waitUntil(
