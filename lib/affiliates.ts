@@ -14,7 +14,10 @@ const AMAZON_HOSTS: Record<RetailerLocale, { host: string; tag: string | undefin
   en: { host: "www.amazon.com", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_US, region: "Amazon" },
   de: { host: "www.amazon.de", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_DE, region: "Amazon.de" },
   fr: { host: "www.amazon.fr", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_FR, region: "Amazon.fr" },
-  pt: { host: "www.amazon.com.br", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_BR, region: "Amazon.com.br" },
+  // Use Amazon.com.br when a dedicated BR store tag is set; otherwise fall back to Amazon.com + US tag so OneLink credits PT/BR clicks.
+  pt: process.env.NEXT_PUBLIC_AMAZON_TAG_BR
+    ? { host: "www.amazon.com.br", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_BR, region: "Amazon.com.br" }
+    : { host: "www.amazon.com", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_US, region: "Amazon" },
   ko: { host: "www.amazon.com", tag: process.env.NEXT_PUBLIC_AMAZON_TAG_US, region: "Amazon" },
   // Use Amazon.es when a dedicated ES store tag is set; otherwise fall back to Amazon.com + US tag so OneLink credits Spain clicks.
   es: process.env.NEXT_PUBLIC_AMAZON_TAG_ES
@@ -63,7 +66,9 @@ export function getGpuRetailerLinks(gpu: Pick<GPU, "id" | "name">, locale: Retai
         ? `Voir la ${shortName} sur ${amazon.region}`
         : locale === "es"
           ? `Ver ${shortName} en ${amazon.region}`
-          : `Check ${shortName} on ${amazon.region}`;
+          : locale === "pt"
+            ? `Ver ${shortName} na ${amazon.region}`
+            : `Check ${shortName} on ${amazon.region}`;
   const links: RetailerLink[] = [
     {
       id: `amazon-${gpu.id}`,
@@ -102,7 +107,9 @@ export function getGeForceNowLink(locale: RetailerLocale = "en"): RetailerLink {
         ? "Voir les offres GeForce NOW Ultimate"
         : locale === "es"
           ? "Ver planes de GeForce NOW Ultimate"
-          : "Check GeForce NOW Ultimate plans";
+          : locale === "pt"
+            ? "Ver planos do GeForce NOW Ultimate"
+            : "Check GeForce NOW Ultimate plans";
   return {
     id: "geforce-now-ultimate",
     label,

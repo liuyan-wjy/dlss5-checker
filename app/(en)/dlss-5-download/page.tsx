@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import VideoEmbed from "@/components/VideoEmbed";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
@@ -294,6 +295,12 @@ export default function Dlss5DownloadPage() {
           For the difference between Neural Rendering and the 4.5 performance features, read{" "}
           <Link href="/dlss-5-vs-dlss-4-5" className="text-blue-400 hover:underline">DLSS 5 vs DLSS 4.5</Link>.
         </p>
+        <UpgradeOptionsCard
+          gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+          placement="en-download-guide"
+          locale="en"
+          heading="No local RTX 50 GPU? Stream DLSS 5 on GeForce NOW or compare RTX 50 cards"
+        />
       </section>
 
       <section className="mb-10 space-y-4 leading-relaxed text-foreground/80">

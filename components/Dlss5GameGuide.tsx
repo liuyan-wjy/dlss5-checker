@@ -3,6 +3,7 @@ import Link from "next/link";
 import ComparisonSlider, { type ComparisonSliderProps } from "@/components/ComparisonSlider";
 import VideoEmbed from "@/components/VideoEmbed";
 import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_EN, OG_IMAGE_HOGWARTS, OG_IMAGE_WHERE_WINDS_MEET } from "@/lib/og-image";
 
 export type Dlss5GameGuideKey = "nba-2k27" | "hogwarts-legacy" | "where-winds-meet";
@@ -1132,6 +1133,12 @@ export default function Dlss5GameGuide({ gameKey }: { gameKey: Dlss5GameGuideKey
             ray-tracing workload, and the DLSS features that are already verified for your
             GPU.
           </p>
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement={`game-guide-${gameKey}`}
+            locale="en"
+            heading={`Hardware for ${guide.name} with DLSS 5: RTX 50 pricing or GeForce NOW Ultimate`}
+          />
         </section>
 
         <UpdateAlertForm

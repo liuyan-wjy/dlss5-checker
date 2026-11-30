@@ -50,9 +50,13 @@ export default function UpgradeOptionsCard({
           ? isConfirmed
             ? `Precios y disponibilidad actuales de ${shortName}`
             : "Cómo probar DLSS 5: GeForce NOW Ultimate o precios de RTX 50"
-          : isConfirmed
-            ? `Check ${shortName} pricing & availability`
-            : "Want DLSS 5 without guessing? Cloud or RTX 50 options");
+          : locale === "pt"
+            ? isConfirmed
+              ? `Preços e disponibilidade atuais da ${shortName}`
+              : "Como testar o DLSS 5: GeForce NOW Ultimate ou placas RTX 50"
+            : isConfirmed
+              ? `Check ${shortName} pricing & availability`
+              : "Want DLSS 5 without guessing? Cloud or RTX 50 options");
 
   const cardBody =
     locale === "de"
@@ -61,11 +65,13 @@ export default function UpgradeOptionsCard({
         ? "Comparez les offres actuelles, la capacité de VRAM et le TGP sur PC portable avant d'acheter. Sinon, GeForce NOW Ultimate permet d'essayer DLSS 5 en streaming sans changer de carte."
         : locale === "es"
           ? "Antes de comprar, compara precios actuales, capacidad de VRAM y el TGP exacto si buscas portátil. Si prefieres no cambiar de gráfica, GeForce NOW Ultimate permite probar DLSS 5 en la nube."
-          : isConfirmed
-            ? "Compare current listings before buying. Check exact VRAM capacity, laptop TGP, and return policies on the retailer page."
-            : gpu.dlss5_support === "planned"
-              ? "You do not need to replace an RTX 40 card today. If you want to try DLSS 5 right away, GeForce NOW Ultimate streams live DLSS 5 games without new local hardware; otherwise compare RTX 50 pricing below."
-              : "Your current GPU does not run DLSS 5 locally. You can stream supported titles on GeForce NOW Ultimate or compare RTX 50 series pricing if you are already planning an upgrade.";
+          : locale === "pt"
+            ? "Antes de comprar, compare preços atuais, capacidade de VRAM e o TGP exato em notebooks. Se preferir não trocar de placa agora, o GeForce NOW Ultimate permite testar o DLSS 5 na nuvem."
+            : isConfirmed
+              ? "Compare current listings before buying. Check exact VRAM capacity, laptop TGP, and return policies on the retailer page."
+              : gpu.dlss5_support === "planned"
+                ? "You do not need to replace an RTX 40 card today. If you want to try DLSS 5 right away, GeForce NOW Ultimate streams live DLSS 5 games without new local hardware; otherwise compare RTX 50 pricing below."
+                : "Your current GPU does not run DLSS 5 locally. You can stream supported titles on GeForce NOW Ultimate or compare RTX 50 series pricing if you are already planning an upgrade.";
 
   const disclosureText =
     locale === "de"
@@ -74,7 +80,9 @@ export default function UpgradeOptionsCard({
         ? "Transparence (liens affiliés) : En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour vous. Les statuts de compatibilité reposent uniquement sur les sources officielles NVIDIA et éditeurs."
         : locale === "es"
           ? "Aviso (enlaces de afiliado): En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti. Los estados de compatibilidad se basan únicamente en fuentes oficiales de NVIDIA y los estudios."
-          : "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some retailer links may earn a commission at no extra cost to you. Compatibility labels are strictly based on official NVIDIA and publisher sources and are never influenced by commercial links.";
+          : locale === "pt"
+            ? "Transparência (links de afiliado): Como Associado da Amazon, recebo comissão por compras qualificadas, sem custo adicional para você. Os status de compatibilidade seguem exclusivamente fontes oficiais da NVIDIA e dos estúdios."
+            : "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some retailer links may earn a commission at no extra cost to you. Compatibility labels are strictly based on official NVIDIA and publisher sources and are never influenced by commercial links.";
 
   return (
     <aside

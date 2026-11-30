@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { ALL_GPUS, type DlssSupport, type GPU } from "@/lib/gpu-search";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
@@ -329,6 +331,14 @@ export default function PtDlss5QuaisPlacasPage() {
           </div>
         </section>
 
+        <div className="mb-10">
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement="pt-cards-guide"
+            locale="pt"
+          />
+        </div>
+
         <StatusSection status="confirmed" />
         <StatusSection status="planned" />
         <StatusSection status="unsupported" />
@@ -477,6 +487,12 @@ export default function PtDlss5QuaisPlacasPage() {
             </Link>
           </div>
         </section>
+
+        <UpdateAlertForm
+          locale="pt"
+          defaultTopics={["rtx40", "games"]}
+          sourcePage="/pt/dlss-5-quais-placas"
+        />
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">Perguntas frequentes</h2>

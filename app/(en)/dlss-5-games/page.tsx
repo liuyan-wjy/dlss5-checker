@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
 import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
 export const metadata: Metadata = {
@@ -526,6 +527,15 @@ export default function Dlss5GamesPage() {
             <a href="https://en.gamegpu.com/test-gpu/action-fps-tps/where-winds-meet-benchmarki-videokart-geforce-rtx-50-s-dlss-5" className="text-blue-400 hover:underline">GameGPU benchmarks</a>.
           </p>
         </section>
+
+        <div className="mb-10">
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement="en-games-tracker"
+            locale="en"
+            heading="Ready to play DLSS 5 games? Compare RTX 50 cards or GeForce NOW Ultimate"
+          />
+        </div>
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-4">Announced DLSS 5 games so far</h2>

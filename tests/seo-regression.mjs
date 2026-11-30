@@ -822,6 +822,16 @@ assert.match(esHtml, /"@type":"BreadcrumbList"/, "Spanish page must include Brea
 assert.match(esHtml, /Ver RTX 5070 en Amazon/, "Spanish page must render upgrade retailer options");
 assert.match(esHtml, /placeholder="tu@ejemplo\.com"/, "Spanish page must render the localized alert form");
 
+// Stage 1 conversion cards rollout: high-traffic EN pages, game guides, and PT cluster.
+for (const route of ["dlss-5-games", "dlss-5-download", "dlss-5-amd", "games/hogwarts-legacy-dlss-5", "games/where-winds-meet-dlss-5", "games/nba-2k27-dlss-5"]) {
+  assert.match(readRoute(route), /Check RTX 5070 on Amazon/, `${route} must render upgrade retailer options`);
+}
+for (const route of ["pt", "pt/dlss-5-quais-placas"]) {
+  const ptHtml = readRoute(route);
+  assert.match(ptHtml, /Ver RTX 5070 na Amazon/, `${route} must render Portuguese upgrade retailer options`);
+  assert.match(ptHtml, /placeholder="voce@exemplo\.com"/, `${route} must render the Portuguese alert form`);
+}
+
 // Official press comparison sliders (Option B): verify slider semantics, attribution, and <=200 KB WebP budget.
 for (const [route, expectedPrefix, expectedCopyright] of [
   [

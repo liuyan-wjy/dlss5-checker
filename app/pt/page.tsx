@@ -4,6 +4,8 @@ import GPUChecker from "@/components/GPUChecker";
 import SupportedGPUsTable from "@/components/SupportedGPUsTable";
 import ComparisonTable from "@/components/ComparisonTable";
 import AdSlot from "@/components/AdSlot";
+import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
 export const metadata: Metadata = {
@@ -211,6 +213,16 @@ export default function PtHome() {
               mostrados para referência.
             </p>
             <SupportedGPUsTable locale="pt" />
+            <UpgradeOptionsCard
+              gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+              placement="pt-home"
+              locale="pt"
+            />
+            <UpdateAlertForm
+              locale="pt"
+              defaultTopics={["rtx40", "games"]}
+              sourcePage="/pt"
+            />
           </section>
 
           {/* Comparação DLSS */}
