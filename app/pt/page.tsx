@@ -218,12 +218,13 @@ export default function PtHome() {
               placement="pt-home"
               locale="pt"
             />
-            <UpdateAlertForm
-              locale="pt"
-              defaultTopics={["rtx40", "games"]}
-              sourcePage="/pt"
-            />
           </section>
+
+          <UpdateAlertForm
+            locale="pt"
+            defaultTopics={["rtx40", "games"]}
+            sourcePage="/pt"
+          />
 
           {/* Comparação DLSS */}
           <section id="comparacao-dlss">

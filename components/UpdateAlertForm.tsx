@@ -430,7 +430,11 @@ export default function UpdateAlertForm({
 
               <p className="text-xs text-muted-foreground">
                 {t.privacyNote}
-                <Link href="/privacy" className="text-blue-400 hover:underline">
+                <Link
+                  href="/privacy"
+                  lang={locale !== "en" ? "en" : undefined}
+                  className="text-blue-400 hover:underline"
+                >
                   {t.privacyLink}
                 </Link>
                 .
