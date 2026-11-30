@@ -823,13 +823,16 @@ assert.match(esHtml, /Ver RTX 5070 en Amazon/, "Spanish page must render upgrade
 assert.match(esHtml, /placeholder="tu@ejemplo\.com"/, "Spanish page must render the localized alert form");
 
 // Stage 1 conversion cards rollout: high-traffic EN pages, game guides, and PT cluster.
-for (const route of ["dlss-5-games", "dlss-5-download", "dlss-5-amd", "games/hogwarts-legacy-dlss-5", "games/where-winds-meet-dlss-5", "games/nba-2k27-dlss-5"]) {
+for (const route of ["dlss-5-games", "dlss-5-download", "dlss-5-amd", "dlss-5-mods", "games/hogwarts-legacy-dlss-5", "games/where-winds-meet-dlss-5", "games/nba-2k27-dlss-5"]) {
   assert.match(readRoute(route), /Check RTX 5070 on Amazon/, `${route} must render upgrade retailer options`);
 }
+assert.match(readRoute("dlss-5-download"), /href="\/dlss-5-mods#tool-forall"/, "Download guide must link to DLSS 5 for All mod risks");
+assert.match(readRoute("dlss-5-mods"), /id="tool-forall"[\s\S]*id="tool-swapper"/, "Mods guide must place DLSS 5 for All first in tools");
 for (const route of ["pt", "pt/dlss-5-quais-placas"]) {
   const ptHtml = readRoute(route);
   assert.match(ptHtml, /Ver RTX 5070 na Amazon/, `${route} must render Portuguese upgrade retailer options`);
   assert.match(ptHtml, /placeholder="voce@exemplo\.com"/, `${route} must render the Portuguese alert form`);
+  assert.match(visibleText(ptHtml), /Where Winds Meet/, `${route} must reflect all four live DLSS 5 games`);
 }
 
 // Official press comparison sliders (Option B): verify slider semantics, attribution, and <=200 KB WebP budget.

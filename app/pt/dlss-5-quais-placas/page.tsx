@@ -90,7 +90,7 @@ const faqItems = [
   {
     question: "RTX 3060 suporta DLSS 5?",
     answer:
-      "Não. Em 18 de novembro de 2026, a RTX 3060 (8 GB ou 12 GB), a RTX 3060 Ti e a RTX 3060 de notebook não têm suporte oficial ao DLSS 5 Neural Rendering, e a NVIDIA não anunciou planos para a RTX 30. A placa continua rodando DLSS Super Resolution, DLAA e Ray Reconstruction.",
+      "Não. Em 1º de dezembro de 2026, a RTX 3060 (8 GB ou 12 GB), a RTX 3060 Ti e a RTX 3060 de notebook não têm suporte oficial ao DLSS 5 Neural Rendering, e a NVIDIA não anunciou planos para a RTX 30. A placa continua rodando DLSS Super Resolution, DLAA e Ray Reconstruction.",
   },
   {
     question: "RTX 3080 ou RTX 3090 vão receber DLSS 5?",
@@ -100,7 +100,7 @@ const faqItems = [
   {
     question: "Dá para jogar com DLSS 5 tendo uma RTX 30, AMD ou GTX?",
     answer:
-      "Sim, pela nuvem. O GeForce NOW Ultimate roda NBA 2K27 e Hogwarts Legacy com Neural Rendering em servidores RTX 5080 e transmite a imagem para o seu PC. Para isso é preciso ter o jogo, a assinatura Ultimate e uma região com servidores RTX 5080; sua placa só decodifica o vídeo.",
+      "Sim, pela nuvem. O GeForce NOW Ultimate roda NBA 2K27, Hogwarts Legacy e Where Winds Meet com Neural Rendering em servidores RTX 5080 e transmite a imagem para o seu PC. Para isso é preciso ter o jogo, a assinatura Ultimate e uma região com servidores RTX 5080; sua placa só decodifica o vídeo.",
   },
   {
     question: "GTX 1060 suporta DLSS 5?",
@@ -228,7 +228,7 @@ export default function PtDlss5QuaisPlacasPage() {
     name: "DLSS 5: Quais Placas Suportam",
     url: PAGE_URL,
     inLanguage: "pt-BR",
-    dateModified: "2026-11-18",
+    dateModified: "2026-12-01",
     isPartOf: {
       "@type": "WebSite",
       name: "DLSS 5 Checker",
@@ -267,13 +267,13 @@ export default function PtDlss5QuaisPlacasPage() {
         </nav>
 
         <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">Última verificação em 18 de novembro de 2026</p>
+          <p className="text-sm font-semibold text-blue-400 mb-3">Última verificação em 1º de dezembro de 2026</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5: Quais Placas Suportam?
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             A resposta curta: os modelos RTX 50 de desktop e notebook estão confirmados
-            para DLSS 5 em NBA 2K27, Hogwarts Legacy e War Thunder. RTX 40 está planejada, mas ainda não disponível e
+            para DLSS 5 em NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. RTX 40 está planejada, mas ainda não disponível e
             sem data pública.
           </p>
         </header>
@@ -284,8 +284,8 @@ export default function PtDlss5QuaisPlacasPage() {
         >
           <h2 className="text-xl font-bold mb-3">Quais placas suportam DLSS 5? Resposta curta</h2>
           <p className="text-sm text-foreground/80 leading-relaxed">
-            Última verificação em 18 de novembro de 2026: RTX 50 é o caminho confirmado
-            para DLSS 5 Neural Rendering em NBA 2K27, Hogwarts Legacy e War Thunder, incluindo RTX 5090 até RTX 5050 e
+            Última verificação em 1º de dezembro de 2026: RTX 50 é o caminho confirmado
+            para DLSS 5 Neural Rendering em NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet (driver 621.24 WHQL), incluindo RTX 5090 até RTX 5050 e
             versões de notebook, e os notebooks RTX Spark entraram com o modelo mais rápido
             de outubro. RTX 40 está planejada para depois da otimização em RTX 50, mas ainda
             não está ativa nem tem data. RTX 20 e RTX 30 não têm suporte oficial atual ao
@@ -527,7 +527,7 @@ export default function PtDlss5QuaisPlacasPage() {
             páginas de produto ou notas oficiais mudarem a matriz de suporte.
           </p>
         </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-11-18" />
+        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-01" />
       </main>
     </>
   );

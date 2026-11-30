@@ -287,6 +287,7 @@ export default function Dlss5DownloadPage() {
           The <a href="https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/" className="text-blue-400 hover:underline">NVIDIA FAQ</a> describes
           a future RTX 40 expansion. A download cannot turn that plan into current official support.
           Community injectors and DLL replacements are separate, experimental paths; we have not tested them and do not host their binaries.
+          Read our <Link href="/dlss-5-mods#tool-forall" className="text-blue-400 hover:underline">DLSS 5 for All, Swapper and mod risk guide</Link> before running any unofficial pack.
         </p>
         <p>
           A compatible GeForce NOW session can provide cloud access without a local RTX 50.

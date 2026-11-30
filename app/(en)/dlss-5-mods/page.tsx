@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
 const title = "DLSS 5 Swapper, Manager & Mods on RTX 40/30 and AMD: Risks";
@@ -15,6 +16,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
+  {
+    question: "Is DLSS 5 for All (dlss5forall) official or safe?",
+    answer: "No. DLSS 5 for All (dlss5forall) is an unofficial community wrapper pack, not an NVIDIA release. It relies on unsigned runtime overrides that carry malware, crash and online anti-cheat ban risks.",
+  },
   {
     question: "Does a mod make RTX 30 or RTX 40 officially supported?",
     answer: "No. Community demonstrations do not change NVIDIA's support list. RTX 40 remains planned without a public date, and RTX 20 and RTX 30 have no current official DLSS 5 support.",
@@ -71,8 +76,7 @@ export default function Dlss5ModsPage() {
         </p>
         <p>
           A tool recognizing your GPU or finding your game is only a starting claim.
-          Our checker continues to show official status, not a per-card promise that a mod works.
-          None of these experiments is an NVIDIA-supported route for older RTX or Radeon hardware.
+          Packages like <a href="#tool-forall" className="text-blue-400 hover:underline">DLSS 5 for All (dlss5forall)</a>, DLSS 5 Swapper and Manager are unofficial wrappers, not NVIDIA-supported routes for older RTX or Radeon hardware.
         </p>
       </section>
 
@@ -100,6 +104,16 @@ export default function Dlss5ModsPage() {
 
       <section id="tools" className="mb-10 space-y-6 leading-relaxed text-foreground/80">
         <h2 className="text-2xl font-bold text-foreground">What the common tools do</h2>
+        <article id="tool-forall" className="scroll-mt-24 space-y-3">
+          <h3 className="text-xl font-semibold text-foreground">What is DLSS 5 for All (dlss5forall)?</h3>
+          <p>
+            Searches for &quot;DLSS 5 for All&quot;, &quot;dlss5forall&quot; and similar all-in-one packs refer to community wrapper
+            bundles aimed at forcing Neural Rendering into older RTX 20, 30 and 40 cards or titles without native support.
+            Like Swapper and Manager, these packages rely on unofficial compatibility shims and unsigned runtime overrides
+            rather than an NVIDIA-authorized release. The name promises broad coverage, but compatibility still varies by
+            game build, driver and graphics API, and every licensing, malware and anti-cheat risk below still applies.
+          </p>
+        </article>
         <article id="tool-swapper" className="space-y-3">
           <h3 className="text-xl font-semibold text-foreground">What is DLSS 5 Swapper?</h3>
           <p>
@@ -137,16 +151,6 @@ export default function Dlss5ModsPage() {
             its DLSS, ReShade and Streamline integration and an experimental RDNA 4 mode; those underlying components remain dependencies.
             <a href="https://www.pcgamer.com/hardware/i-applied-dlss-5-to-my-miku-hatsune-game-of-choice-and-i-have-some-regrets/" className="text-blue-400 hover:underline">PC Gamer&apos;s RTX 4070 Super experiment</a> used
             Live Flow and found substantial gameplay and visual compromises. Automation does not validate every installed component.
-          </p>
-        </article>
-        <article id="tool-forall" className="space-y-3">
-          <h3 className="text-xl font-semibold text-foreground">What is DLSS 5 for All (dlss5forall)?</h3>
-          <p>
-            Searches for &quot;DLSS 5 for All&quot;, &quot;dlss5forall&quot; and similar all-in-one packs refer to community wrapper
-            bundles aimed at forcing Neural Rendering into older RTX 20, 30 and 40 cards or titles without native support.
-            Like Swapper and Manager, these packages rely on unofficial compatibility shims and unsigned runtime overrides
-            rather than an NVIDIA-authorized release. The name promises broad coverage, but compatibility still varies by
-            game build, driver and graphics API, and every licensing, malware and anti-cheat risk below still applies.
           </p>
         </article>
         <article id="tool-desktop" className="space-y-3">
@@ -259,6 +263,12 @@ export default function Dlss5ModsPage() {
           For local games, compare the <Link href="/dlss-4-5-supported-cards" className="text-blue-400 hover:underline">DLSS 4.5 features supported by your card</Link>.
           Super Resolution and frame generation solve different problems from Neural Rendering; keeping a stable supported setup is a valid choice.
         </p>
+        <UpgradeOptionsCard
+          gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+          placement="en-mods-guide"
+          locale="en"
+          heading="Skip unsigned mods: try DLSS 5 officially via GeForce NOW Ultimate or RTX 50"
+        />
       </section>
 
       <section id="faq" className="mb-10 space-y-6 leading-relaxed text-foreground/80">

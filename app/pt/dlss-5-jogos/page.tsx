@@ -66,7 +66,7 @@ const faqItems = [
   {
     question: "DLSS 5 já está disponível nesses jogos?",
     answer:
-      "Sim, em NBA 2K27 e, desde 5 de novembro de 2026, em Hogwarts Legacy, com GPU RTX 50 ou RTX Spark compatível. Nos demais títulos anunciados, trate como anunciado ou pendente de verificação até aparecerem patch notes, driver e opção de menu.",
+      "Sim, em quatro jogos: NBA 2K27, Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro) e Where Winds Meet (23/24 de novembro, driver 621.24 WHQL), com GPU RTX 50 ou RTX Spark compatível. Nos demais títulos anunciados, trate como anunciado ou pendente de verificação até aparecerem patch notes, driver e opção de menu.",
   },
   {
     question: "Um jogo com DLSS 5 funciona em qualquer RTX?",

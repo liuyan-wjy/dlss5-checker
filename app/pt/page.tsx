@@ -59,7 +59,7 @@ const ptFaqs = [
   },
   {
     q: "Quais jogos vão ter DLSS 5?",
-    a: "NBA 2K27 é o primeiro jogo confirmado como disponível. Outros jogos citados pela NVIDIA seguem como anunciados ou em verificação até aparecerem patch notes, driver ou opção visível no menu do título.",
+    a: "Quatro jogos já têm DLSS 5 disponível: NBA 2K27 (3 de setembro), Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro) e Where Winds Meet (23/24 de novembro, driver 621.24 WHQL). Outros títulos citados pela NVIDIA seguem como anunciados até aparecerem patch notes e opção visível no menu.",
   },
   {
     q: "Vale a pena comprar RTX 50 para o DLSS 5?",
@@ -95,7 +95,7 @@ export default function PtHome() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              DLSS 5 · Já disponível em Hogwarts Legacy · Modelo mais rápido no NBA 2K27
+              DLSS 5 · Já disponível em 4 jogos · Driver 621.24 WHQL
             </div>
 
             {/* H1 */}
@@ -186,11 +186,11 @@ export default function PtHome() {
                 por isso, não deve ser tratada como compatível hoje.
               </p>
               <p>
-                <strong>O que está disponível hoje:</strong> NBA 2K27 é o primeiro jogo com
-                DLSS 5 disponível localmente para RTX 50 usando o driver GeForce Game Ready
-                616.64 WHQL. Em GeForce NOW Ultimate, o processamento acontece nas máquinas
-                RTX 5080 da NVIDIA; isso não significa que o seu PC local sem RTX 50 ganhou
-                suporte ao DLSS 5.
+                <strong>O que está disponível hoje:</strong> quatro jogos já rodam DLSS 5
+                localmente em RTX 50 e notebooks RTX Spark — NBA 2K27, Hogwarts Legacy, War Thunder
+                e Where Winds Meet (com o driver GeForce Game Ready 621.24 WHQL ou posterior). Em
+                GeForce NOW Ultimate, o processamento acontece nas máquinas RTX 5080 da NVIDIA; isso
+                não significa que o seu PC local sem RTX 50 ganhou suporte ao DLSS 5.
               </p>
               <p>
                 <strong>Atualização de outubro de 2026:</strong> em 16 de outubro, a NVIDIA levou ao NBA 2K27 um
