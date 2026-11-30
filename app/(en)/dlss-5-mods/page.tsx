@@ -45,13 +45,37 @@ const faqs = [
 export default function Dlss5ModsPage() {
   return (
     <main className="max-w-4xl mx-auto px-4 py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "FAQPage",
-        mainEntity: faqs.map(({ question, answer }) => ({
-          "@type": "Question", name: question,
-          acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
-      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: title,
+          description,
+          inLanguage: "en",
+          datePublished: "2026-10-31",
+          dateModified: "2026-12-01",
+          mainEntityOfPage: "https://www.dlss5.net/dlss-5-mods",
+          image: `https://www.dlss5.net${OG_IMAGE_EN.url}`,
+          author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
+          publisher: { "@type": "Organization", name: "DLSS 5 Checker", url: "https://www.dlss5.net" },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "DLSS 5 Checker", item: "https://www.dlss5.net" },
+            { "@type": "ListItem", position: 2, name: "Community mods", item: "https://www.dlss5.net/dlss-5-mods" },
+          ],
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map(({ question, answer }) => ({
+            "@type": "Question", name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        },
+      ]) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6">
         <Link href="/" className="hover:text-foreground">DLSS 5 Checker</Link> / Community mods
       </nav>
@@ -60,7 +84,7 @@ export default function Dlss5ModsPage() {
         <p className="text-lg text-muted-foreground leading-relaxed">
           A community demonstration answers a different question from an official support list.
           This guide separates reported experiments from supported access, with the risks first in any decision.
-          Sources checked October 31, 2026. We have not installed, tested or endorsed these tools.
+          Sources checked December 1, 2026. We have not installed, tested or endorsed these tools.
         </p>
       </header>
 
@@ -280,7 +304,7 @@ export default function Dlss5ModsPage() {
           </div>
         ))}
       </section>
-      <ArticleTrustBlock reviewedAt="2026-10-31" />
+      <ArticleTrustBlock reviewedAt="2026-12-01" />
     </main>
   );
 }

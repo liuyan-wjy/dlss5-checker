@@ -533,7 +533,9 @@ const modsFaqs = [...modsHtml.matchAll(/<script type="application\/ld\+json">([\
   }).filter((schema) => schema["@type"] === "FAQPage");
 assert.equal(modsFaqs.length, 1, "Mods guide must have one FAQPage schema");
 assert.ok(modsFaqs[0].mainEntity.length >= 4 && modsFaqs[0].mainEntity.length <= 6, "Mods guide must have 4–6 FAQs");
-assert.match(modsHtml, /<time dateTime="2026-10-31">October 31, 2026<\/time>/);
+assert.match(modsHtml, /<time dateTime="2026-12-01">December 1, 2026<\/time>/);
+assert.match(modsHtml, /"@type":"Article"/, "Mods guide must include Article JSON-LD");
+assert.match(modsHtml, /"@type":"BreadcrumbList"/, "Mods guide must include BreadcrumbList JSON-LD");
 assert.match(visibleText(modsHtml), /Sources, review status, and related pages/);
 const modsSitemapEntry = metadataValue(sitemap, /<url>\s*(<loc>https:\/\/www\.dlss5\.net\/dlss-5-mods<\/loc>[\s\S]*?)<\/url>/, "mods sitemap entry");
 assert.match(modsSitemapEntry, /<changefreq>weekly<\/changefreq>/);
