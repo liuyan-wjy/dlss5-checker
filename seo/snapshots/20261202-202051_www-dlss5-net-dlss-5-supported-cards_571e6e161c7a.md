@@ -1,7 +1,7 @@
 ---
 snapshot_created_at: 2026-12-02T20:20:51
 page_url: https://www.dlss5.net/dlss-5-supported-cards
-source_file: /Users/liuyan/Desktop/cc/dlss5/dlss5-checker/app/(en)/dlss-5-supported-cards/page.tsx
+source_file: app/(en)/dlss-5-supported-cards/page.tsx
 sha256_prefix: 571e6e161c7a
 baseline_28d_clicks: 357
 baseline_28d_impressions: 64356

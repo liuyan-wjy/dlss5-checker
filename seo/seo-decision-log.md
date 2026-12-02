@@ -6,7 +6,7 @@
 - **VOLUMES**: Google Ads MCP (lookup_keyword_metrics)
 - **SEARCH CONSOLE**: sc-domain:dlss5.net (GSC MCP)
 - **PAGES_PER_WEEK**: 2 (hard cap: 5)
-- **LOG**: /Users/liuyan/Desktop/cc/dlss5/dlss5-checker/seo/seo-decision-log.md
+- **LOG**: seo/seo-decision-log.md
 
 ## Shipped & Tracked Pages
 

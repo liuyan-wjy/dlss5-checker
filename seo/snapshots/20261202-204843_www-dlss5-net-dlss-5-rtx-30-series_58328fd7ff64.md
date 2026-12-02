@@ -1,7 +1,7 @@
 ---
 snapshot_created_at: 2026-12-02T20:48:43
 page_url: https://www.dlss5.net/dlss-5-rtx-30-series
-source_file: /Users/liuyan/Desktop/cc/dlss5/dlss5-checker/app/(en)/dlss-5-rtx-30-series/page.tsx
+source_file: app/(en)/dlss-5-rtx-30-series/page.tsx
 sha256_prefix: 58328fd7ff64
 baseline_28d_clicks: 0
 baseline_28d_impressions: 0

@@ -1,7 +1,7 @@
 ---
 snapshot_created_at: 2026-12-02T20:20:51
 page_url: https://www.dlss5.net/dlss-5-system-requirements
-source_file: /Users/liuyan/Desktop/cc/dlss5/dlss5-checker/app/(en)/dlss-5-system-requirements/page.tsx
+source_file: app/(en)/dlss-5-system-requirements/page.tsx
 sha256_prefix: 9fd9493df8c1
 baseline_28d_clicks: 226
 baseline_28d_impressions: 19438
