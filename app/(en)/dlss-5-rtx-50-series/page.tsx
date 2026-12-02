@@ -324,8 +324,8 @@ export default function Dlss5Rtx50SeriesPage() {
               </p>
               <h3 className="text-lg font-bold mb-2">RTX 5070 Ti / 5080 / 5090</h3>
               <p className="text-sm text-foreground/80 leading-relaxed">
-                16GB to 32GB VRAM and the raw compute needed to absorb DLSS 5&apos;s 50–73% raw
-                frame-rate tax at 4K before Multi Frame Generation fills out high-refresh displays.
+                16GB to 32GB VRAM and the raw compute needed to absorb DLSS 5&apos;s frame-rate cost (50–73%
+                lower in launch-model tests) before Multi Frame Generation fills out high-refresh displays.
               </p>
             </div>
           </div>
@@ -503,7 +503,7 @@ export default function Dlss5Rtx50SeriesPage() {
             measurements from GameGPU, TweakTown, and PC Gamer. On October 16, 2026, NVIDIA shipped
             a revised DLSS 5 model (~24% smaller at ~118M parameters, claiming about half the GPU
             time and ~20% less 4K VRAM vs the September model), and PC Gamer measured roughly 25%
-            higher 1440p FPS on an RTX Spark preview build.
+            higher 1440p FPS on an RTX Spark laptop.
           </p>
           <div
             className="overflow-x-auto rounded-lg border border-border"
