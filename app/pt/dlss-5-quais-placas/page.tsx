@@ -3,6 +3,7 @@ import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
 import UpdateAlertForm from "@/components/UpdateAlertForm";
 import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
+import { getLenovoBrazilGamingLink } from "@/lib/affiliates";
 import { ALL_GPUS, type DlssSupport, type GPU } from "@/lib/gpu-search";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
@@ -336,6 +337,7 @@ export default function PtDlss5QuaisPlacasPage() {
             gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
             placement="pt-cards-guide"
             locale="pt"
+            featuredLinks={[getLenovoBrazilGamingLink()]}
           />
         </div>
 

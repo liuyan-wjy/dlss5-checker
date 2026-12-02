@@ -836,6 +836,12 @@ for (const route of ["pt", "pt/dlss-5-quais-placas"]) {
   assert.match(ptHtml, /placeholder="voce@exemplo\.com"/, `${route} must render the Portuguese alert form`);
   assert.match(visibleText(ptHtml), /Where Winds Meet/, `${route} must reflect all four live DLSS 5 games`);
 }
+assert.match(
+  readRoute("pt/dlss-5-quais-placas"),
+  /href="https:\/\/click\.linksynergy\.com\/deeplink\?id=V9\/ZxjAiFWQ&amp;mid=47364[^"]*"[^>]*rel="sponsored noopener noreferrer"/,
+  "PT cards guide must render sponsored Lenovo Brasil deep link",
+);
+assert.doesNotMatch(readRoute("pt"), /click\.linksynergy\.com/, "PT home must stay unchanged during Lenovo Brasil pilot");
 
 // Official press comparison sliders (Option B): verify slider semantics, attribution, and <=200 KB WebP budget.
 for (const [route, expectedPrefix, expectedCopyright] of [

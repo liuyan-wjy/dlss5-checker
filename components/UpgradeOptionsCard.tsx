@@ -7,6 +7,7 @@ import {
   getGpuRetailerLinks,
   linkRel,
   trackRetailerClick,
+  type RetailerLink,
   type RetailerLocale,
 } from "@/lib/affiliates";
 
@@ -16,6 +17,7 @@ interface UpgradeOptionsCardProps {
   locale?: RetailerLocale;
   heading?: string;
   showCloudOption?: boolean;
+  featuredLinks?: RetailerLink[];
 }
 
 const DEFAULT_RTX50_TARGET: Pick<GPU, "id" | "name"> = {
@@ -29,12 +31,14 @@ export default function UpgradeOptionsCard({
   locale = "en",
   heading,
   showCloudOption = true,
+  featuredLinks = [],
 }: UpgradeOptionsCardProps) {
   const isConfirmed = gpu.dlss5_support === "confirmed";
   const targetGpu = isConfirmed ? gpu : DEFAULT_RTX50_TARGET;
-  const retailerLinks = getGpuRetailerLinks(targetGpu, locale);
+  const retailerLinks = [...featuredLinks, ...getGpuRetailerLinks(targetGpu, locale)];
   const gfn = getGeForceNowLink(locale);
   const shortName = gpu.name.replace(/^NVIDIA GeForce\s+/i, "");
+  const hasPartnerAffiliate = featuredLinks.some((item) => item.isAffiliate);
 
   const cardHeading =
     heading ??
@@ -81,7 +85,9 @@ export default function UpgradeOptionsCard({
         : locale === "es"
           ? "Aviso (enlaces de afiliado): En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste adicional para ti. Los estados de compatibilidad se basan únicamente en fuentes oficiales de NVIDIA y los estudios."
           : locale === "pt"
-            ? "Transparência (links de afiliado): Como Associado da Amazon, recebo comissão por compras qualificadas, sem custo adicional para você. Os status de compatibilidade seguem exclusivamente fontes oficiais da NVIDIA e dos estúdios."
+            ? hasPartnerAffiliate
+              ? "Transparência (links de afiliado): Como Associado da Amazon e parceiro afiliado de lojas como a Lenovo Brasil, recebo comissão por compras qualificadas, sem custo adicional para você. Os status de compatibilidade seguem exclusivamente fontes oficiais da NVIDIA e dos estúdios."
+              : "Transparência (links de afiliado): Como Associado da Amazon, recebo comissão por compras qualificadas, sem custo adicional para você. Os status de compatibilidade seguem exclusivamente fontes oficiais da NVIDIA e dos estúdios."
             : "Disclosure: As an Amazon Associate I earn from qualifying purchases. Some retailer links may earn a commission at no extra cost to you. Compatibility labels are strictly based on official NVIDIA and publisher sources and are never influenced by commercial links.";
 
   return (
