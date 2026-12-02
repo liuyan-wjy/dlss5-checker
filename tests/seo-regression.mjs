@@ -27,6 +27,7 @@ const newRoutes = [
   "es/dlss-5-tarjetas-graficas",
   "games/hogwarts-legacy-dlss-5",
   "games/where-winds-meet-dlss-5",
+  "dlss-5-rtx-50-series",
   "dlss-5-rtx-30-series",
   "dlss-5-ps5",
 ];
@@ -888,6 +889,22 @@ for (const [route, expectedPrefix, expectedCopyright] of [
     totalBytes += size;
   }
   assert.ok(totalBytes <= 800_000, `${route} total comparison images exceed 800 KB (${totalBytes} bytes)`);
+}
+
+// RTX 50 Series DLSS 5 buyer guide: verify Answer-First content, structured data, retailer links, and 3 inbound links.
+const rtx50Html = readRoute("dlss-5-rtx-50-series");
+assert.match(rtx50Html, /"@type":"BreadcrumbList"/, "RTX 50 page must include BreadcrumbList JSON-LD");
+assert.match(rtx50Html, /"@type":"Article"/, "RTX 50 page must include Article JSON-LD");
+assert.match(rtx50Html, /Check RTX 5070 on Amazon/, "RTX 50 page must render RTX 5070 retailer link");
+assert.match(rtx50Html, /Check RTX 5060 on Amazon/, "RTX 50 page must render RTX 5060 retailer link");
+assert.match(rtx50Html, /Check RTX 5060 Ti on Amazon/, "RTX 50 page must render RTX 5060 Ti retailer link");
+assert.match(visibleText(rtx50Html), /66 FPS/, "RTX 50 page must include sourced GameGPU RTX 5070 benchmark");
+for (const sourceRoute of ["dlss-5-supported-cards", "dlss-5-system-requirements", "dlss-5-rtx-40-series"]) {
+  assert.match(
+    readRoute(sourceRoute),
+    /href="\/dlss-5-rtx-50-series"/,
+    `${sourceRoute} must link to /dlss-5-rtx-50-series`,
+  );
 }
 
 console.log("SEO regression checks passed.");

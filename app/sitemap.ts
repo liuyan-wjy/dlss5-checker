@@ -49,6 +49,7 @@ const pages: SitemapPage[] = [
   },
   { path: "/dlss-5-unreal-engine", changeFrequency: "weekly", priority: 0.78 },
   { path: "/dlss-5-vs-dlss-4-5", changeFrequency: "weekly", priority: 0.84 },
+  { path: "/dlss-5-rtx-50-series", changeFrequency: "weekly", priority: 0.86 },
   { path: "/dlss-5-rtx-40-series", changeFrequency: "weekly", priority: 0.85 },
   { path: "/dlss-5-rtx-30-series", changeFrequency: "weekly", priority: 0.84 },
   { path: "/dlss-5-ps5", changeFrequency: "weekly", priority: 0.82 },

@@ -305,7 +305,11 @@ export default function Dlss5Rtx40SeriesPage() {
             <div>
               <h3 className="font-semibold mb-1">Buy RTX 50</h3>
               <p className="text-sm text-muted-foreground">
-                Current path if confirmed DLSS 5 compatibility matters more than price.
+                Current path if confirmed DLSS 5 compatibility matters more than price.{" "}
+                <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
+                  Compare RTX 5060, 5060 Ti, 5070 &amp; 5080 DLSS 5 tiers
+                </Link>
+                .
               </p>
             </div>
           </div>

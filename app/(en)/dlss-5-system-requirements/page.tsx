@@ -131,7 +131,11 @@ export default function Dlss5SystemRequirementsPage() {
               <h3 className="font-semibold text-green-400 mb-2">RTX 50</h3>
               <p className="text-sm">
                 Confirmed family for local DLSS 5 in NBA 2K27, including desktop and
-                laptop RTX 50 cards.
+                laptop RTX 50 cards.{" "}
+                <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
+                  Compare RTX 5060, 5060 Ti, 5070, and 5080 VRAM tiers
+                </Link>
+                .
               </p>
             </div>
             <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/5 p-4">

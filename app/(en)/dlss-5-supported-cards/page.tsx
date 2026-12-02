@@ -175,6 +175,15 @@ function StatusTable({ status }: { status: DlssSupport }) {
       <div className={`rounded-lg border p-5 mb-4 ${copy.className}`}>
         <h2 className="text-2xl font-bold text-foreground mb-2">{copy.title}</h2>
         <p className="text-sm text-foreground/80 leading-relaxed">{copy.note}</p>
+        {status === "confirmed" && (
+          <p className="mt-2 text-sm text-foreground/80 leading-relaxed">
+            Comparing models? See the{" "}
+            <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
+              RTX 50 Series DLSS 5 guide (RTX 5060, 5060 Ti, 5070, 5080 &amp; laptops)
+            </Link>{" "}
+            for VRAM tiers and benchmarks.
+          </p>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border">
