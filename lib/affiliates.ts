@@ -27,9 +27,7 @@ const AMAZON_HOSTS: Record<RetailerLocale, { host: string; tag: string | undefin
 
 const NEWEGG_AFF_PREFIX = process.env.NEXT_PUBLIC_NEWEGG_AFF_URL;
 const GEFORCE_NOW_AFF_URL = process.env.NEXT_PUBLIC_GEFORCE_NOW_AFF_URL;
-const LENOVO_BR_AFF_URL =
-  process.env.NEXT_PUBLIC_LENOVO_BR_AFF_URL ||
-  "https://click.linksynergy.com/deeplink?id=V9/ZxjAiFWQ&mid=47364&murl=https%3A%2F%2Fwww.lenovo.com%2Fbr%2Fpt%2Fgaming%2F";
+const LENOVO_BR_AFF_URL = process.env.NEXT_PUBLIC_LENOVO_BR_AFF_URL;
 
 function buildAmazonSearchUrl(query: string, locale: RetailerLocale): { href: string; isAffiliate: boolean; region: string } {
   const cfg = AMAZON_HOSTS[locale] ?? AMAZON_HOSTS.en;
@@ -127,8 +125,8 @@ export function getLenovoBrazilGamingLink(): RetailerLink {
     id: "lenovo-br-gaming",
     label: "Ver notebooks gamer RTX 50 na Lenovo Brasil",
     retailer: "Lenovo Brasil",
-    href: LENOVO_BR_AFF_URL,
-    isAffiliate: true,
+    href: LENOVO_BR_AFF_URL || "https://www.lenovo.com/br/pt/gaming/",
+    isAffiliate: Boolean(LENOVO_BR_AFF_URL),
   };
 }
 
