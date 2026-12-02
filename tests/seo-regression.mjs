@@ -891,15 +891,17 @@ for (const [route, expectedPrefix, expectedCopyright] of [
   assert.ok(totalBytes <= 800_000, `${route} total comparison images exceed 800 KB (${totalBytes} bytes)`);
 }
 
-// RTX 50 Series DLSS 5 buyer guide: verify Answer-First content, structured data, retailer links, and 3 inbound links.
+// RTX 50 Series DLSS 5 buyer guide: verify Answer-First content, structured data, retailer links, and inbound links.
 const rtx50Html = readRoute("dlss-5-rtx-50-series");
 assert.match(rtx50Html, /"@type":"BreadcrumbList"/, "RTX 50 page must include BreadcrumbList JSON-LD");
 assert.match(rtx50Html, /"@type":"Article"/, "RTX 50 page must include Article JSON-LD");
-assert.match(rtx50Html, /Check RTX 5070 on Amazon/, "RTX 50 page must render RTX 5070 retailer link");
-assert.match(rtx50Html, /Check RTX 5060 on Amazon/, "RTX 50 page must render RTX 5060 retailer link");
-assert.match(rtx50Html, /Check RTX 5060 Ti on Amazon/, "RTX 50 page must render RTX 5060 Ti retailer link");
+assert.match(rtx50Html, /"mainEntityOfPage"/, "RTX 50 Article schema must include mainEntityOfPage");
+assert.match(rtx50Html, /aria-labelledby="vram-tiers-caption"/, "RTX 50 page must render the VRAM tiers visual figure");
+assert.match(rtx50Html, /Open the DLSS 5 GPU Checker/, "RTX 50 page must include interactive homepage tool CTA");
+assert.match(rtx50Html, /Check RTX 5060 on Amazon[\s\S]*Check RTX 5060 Ti on Amazon[\s\S]*Check RTX 5070 on Amazon[\s\S]*Check RTX 5070 Ti on Amazon/, "RTX 50 desktop retailer buttons must stay ordered by tier");
+assert.match(rtx50Html, /Check RTX 5060 Laptop GPU on Amazon[\s\S]*Check RTX 5070 Laptop GPU on Amazon/, "RTX 50 laptop retailer buttons must render in the laptop section");
 assert.match(visibleText(rtx50Html), /66 FPS/, "RTX 50 page must include sourced GameGPU RTX 5070 benchmark");
-for (const sourceRoute of ["dlss-5-supported-cards", "dlss-5-system-requirements", "dlss-5-rtx-40-series"]) {
+for (const sourceRoute of ["dlss-5-supported-cards", "dlss-5-system-requirements", "dlss-5-rtx-40-series", "dlss-5-rtx-30-series", "guides"]) {
   assert.match(
     readRoute(sourceRoute),
     /href="\/dlss-5-rtx-50-series"/,

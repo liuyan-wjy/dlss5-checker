@@ -61,6 +61,11 @@ const guideGroups = [
         description: "Check your GPU, driver and game before enabling Neural Rendering.",
       },
       {
+        href: "/dlss-5-rtx-50-series",
+        title: "DLSS 5 on RTX 50 Series (5060–5090)",
+        description: "Compare RTX 5060, 5060 Ti, 5070, 5080, 5090 and laptop VRAM tiers, live games, and benchmarks.",
+      },
+      {
         href: "/dlss-5-rtx-40-series",
         title: "Will DLSS 5 be on RTX 40?",
         description: "RTX 4060, 4070, Ti, Super and laptop support: planned, with no release date.",

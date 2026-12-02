@@ -8,9 +8,9 @@ import { ALL_GPUS, type GPU } from "@/lib/gpu-search";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
 const PAGE_URL = "https://www.dlss5.net/dlss-5-rtx-50-series";
-const TITLE = "DLSS 5 on RTX 50 Series: 5060, 5070, 5080 & 5090 Guide";
+const TITLE = "DLSS 5 on RTX 50 Series: 5060, 5060 Ti, 5070 & 5080 Guide";
 const DESCRIPTION =
-  "Every RTX 50 desktop and laptop GPU supports DLSS 5 now. Compare RTX 5060, 5060 Ti, 5070, 5080, and 5090 VRAM tiers, live games, benchmarks, and upgrade picks.";
+  "Every RTX 50 desktop and laptop GPU supports DLSS 5 now. Compare RTX 5060, 5060 Ti, 5070, 5080, and 5090 VRAM tiers, live games, and real benchmarks.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -210,6 +210,10 @@ export default function Dlss5Rtx50SeriesPage() {
     headline: TITLE,
     description: DESCRIPTION,
     url: PAGE_URL,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": PAGE_URL,
+    },
     inLanguage: "en",
     datePublished: "2026-12-02",
     dateModified: "2026-12-02",
@@ -217,6 +221,7 @@ export default function Dlss5Rtx50SeriesPage() {
     author: {
       "@type": "Person",
       name: "liuyan-wjy",
+      url: "https://www.dlss5.net/about",
     },
     publisher: {
       "@type": "Organization",
@@ -232,10 +237,12 @@ export default function Dlss5Rtx50SeriesPage() {
     ],
   };
 
-  const rtx50FeaturedLinks = [
+  const rtx50DesktopFeaturedLinks = [
     getGpuRetailerLinks({ id: "rtx-5060", name: "NVIDIA GeForce RTX 5060" }, "en")[0],
     getGpuRetailerLinks({ id: "rtx-5060-ti", name: "NVIDIA GeForce RTX 5060 Ti" }, "en")[0],
-    getGpuRetailerLinks({ id: "rtx-5070-ti", name: "NVIDIA GeForce RTX 5070 Ti" }, "en")[0],
+    getGpuRetailerLinks({ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070" }, "en")[0],
+  ];
+  const rtx50LaptopFeaturedLinks = [
     getGpuRetailerLinks({ id: "rtx-5060-laptop", name: "NVIDIA GeForce RTX 5060 Laptop GPU" }, "en")[0],
   ];
 
@@ -272,7 +279,7 @@ export default function Dlss5Rtx50SeriesPage() {
             Confirmed · Last checked December 2, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-            DLSS 5 on RTX 50 Series: Which Card Should You Buy?
+            DLSS 5 on RTX 50 Series: 5060, 5060 Ti, 5070, 5080 &amp; 5090 Guide
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             Yes—every GeForce RTX 50 desktop and laptop GPU (from RTX 5050 and RTX 5060 through
@@ -323,11 +330,67 @@ export default function Dlss5Rtx50SeriesPage() {
             </div>
           </div>
 
+          <figure
+            className="mt-6 rounded-xl border border-border bg-card/40 p-4 sm:p-5"
+            aria-labelledby="vram-tiers-caption"
+          >
+            <figcaption id="vram-tiers-caption" className="mb-4">
+              <span className="block text-base font-bold text-foreground">
+                RTX 50 VRAM &amp; resolution tiers for DLSS 5 Neural Rendering
+              </span>
+              <span className="block text-xs text-muted-foreground">
+                Every tier is officially supported; bar width compares VRAM headroom (8GB to 32GB).
+              </span>
+            </figcaption>
+            <div
+              role="img"
+              aria-label="VRAM headroom tiers for DLSS 5 across RTX 50 cards: 8GB for 1080p entry (RTX 5050, 5060, 5060 Laptop), 12GB for 1440p sweet spot (RTX 5070, 5070 Ti Laptop), 16GB for 1440p Ultra and 4K (RTX 5060 Ti 16GB, 5070 Ti, 5080), and 24GB to 32GB for flagship 4K (RTX 5090 Laptop, RTX 5090)."
+              className="space-y-3 text-xs sm:text-sm"
+            >
+              {[
+                {
+                  tier: "8GB · 1080p entry",
+                  cards: "RTX 5050, RTX 5060, RTX 5060 Laptop",
+                  width: "25%",
+                  bar: "bg-blue-500/80",
+                },
+                {
+                  tier: "12GB · 1440p sweet spot",
+                  cards: "RTX 5070, RTX 5070 Ti Laptop",
+                  width: "37.5%",
+                  bar: "bg-green-500/80",
+                },
+                {
+                  tier: "16GB · 1440p Ultra / 4K",
+                  cards: "RTX 5060 Ti 16GB, RTX 5070 Ti, RTX 5080",
+                  width: "50%",
+                  bar: "bg-emerald-400/80",
+                },
+                {
+                  tier: "24GB–32GB · Flagship 4K",
+                  cards: "RTX 5090 Laptop (24GB), RTX 5090 (32GB)",
+                  width: "100%",
+                  bar: "bg-purple-500/80",
+                },
+              ].map((row) => (
+                <div key={row.tier}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                    <span className="font-semibold text-foreground">{row.tier}</span>
+                    <span className="text-xs text-muted-foreground">{row.cards}</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/50">
+                    <div className={`h-full rounded-full ${row.bar}`} style={{ width: row.width }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </figure>
+
           <UpgradeOptionsCard
-            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            gpu={{ id: "rtx-5070-ti", name: "NVIDIA GeForce RTX 5070 Ti", dlss5_support: "confirmed" }}
             placement="rtx-50-series-guide"
-            heading="Compare current RTX 5060, 5060 Ti, 5070 & laptop prices"
-            featuredLinks={rtx50FeaturedLinks}
+            heading="Compare current RTX 5060, 5060 Ti, 5070 & 5070 Ti prices"
+            featuredLinks={rtx50DesktopFeaturedLinks}
           />
         </section>
 
@@ -417,6 +480,17 @@ export default function Dlss5Rtx50SeriesPage() {
               Graphics settings or enable the laptop&apos;s discrete-GPU (MUX) mode, then restart
               the game.
             </p>
+            <UpgradeOptionsCard
+              gpu={{
+                id: "rtx-5070-laptop",
+                name: "NVIDIA GeForce RTX 5070 Laptop GPU",
+                dlss5_support: "confirmed",
+              }}
+              placement="rtx-50-series-laptops"
+              heading="Compare RTX 5060 & RTX 5070 gaming laptop listings"
+              featuredLinks={rtx50LaptopFeaturedLinks}
+              showCloudOption={false}
+            />
           </div>
         </section>
 
@@ -515,6 +589,21 @@ export default function Dlss5Rtx50SeriesPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section className="mb-10 rounded-xl border border-blue-500/30 bg-blue-500/5 p-5 sm:p-6">
+          <h2 className="text-xl font-bold mb-2">Check your exact GPU in the interactive tool</h2>
+          <p className="text-sm text-foreground/80 leading-relaxed mb-4">
+            Still weighing an RTX 5060, 5070, or 5080 against the card already in your PC? Open the
+            interactive DLSS 5 Checker on the homepage to search any desktop or laptop GPU in
+            seconds.
+          </p>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+          >
+            Open the DLSS 5 GPU Checker →
+          </Link>
         </section>
 
         <section className="mb-10">

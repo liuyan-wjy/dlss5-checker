@@ -315,7 +315,11 @@ export default function Dlss5Rtx30SeriesPage() {
             Only four games had DLSS 5 on November 24, 2026: NBA 2K27, Hogwarts Legacy, War Thunder and Where
             Winds Meet. If none of these is a game you play, DLSS 5 alone is a weak reason to buy a
             card. An upgrade makes more sense when you also want what RTX 40 and RTX 50 already offer: Frame
-            Generation, Multi Frame Generation and more VRAM for current games.
+            Generation, Multi Frame Generation and more VRAM for current games (see our{" "}
+            <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
+              RTX 50 Series DLSS 5 buying and VRAM guide
+            </Link>{" "}
+            if you are comparing RTX 5060, 5060 Ti, and 5070 options).
           </p>
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-sm">
