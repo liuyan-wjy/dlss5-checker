@@ -23,6 +23,7 @@ const germanLinks = [
   { href: "/de/dlss-5-grafikkarten", label: "Grafikkarten" },
   { href: "/de/dlss-5-spiele", label: "Spiele" },
   { href: "/de/dlss-5-aktivieren", label: "Aktivieren" },
+  { href: "/de/dlss-5-amd", label: "AMD" },
   { href: "/guides", label: "Ratgeber (Englisch)" },
 ];
 
