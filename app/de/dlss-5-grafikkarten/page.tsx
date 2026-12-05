@@ -206,6 +206,15 @@ function StatusList({ status }: { status: DlssSupport }) {
           <span className="ml-auto text-sm font-normal text-muted-foreground">{cards.length}</span>
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-foreground/80">{copy.note}</p>
+        {status === "none" && (
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+            Nutzt du eine Radeon-Grafikkarte? Im{" "}
+            <Link href="/de/dlss-5-amd" className="text-blue-400 hover:underline">
+              Guide zu DLSS 5 auf AMD (FSR 4, Redstone, GeForce NOW &amp; Mod-Risiken)
+            </Link>{" "}
+            findest du alle Details.
+          </p>
+        )}
       </div>
       <ul className="mt-2 divide-y divide-border/60 rounded-lg border border-border sm:grid sm:grid-cols-2 sm:divide-y-0">
         {cards.map((gpu) => (

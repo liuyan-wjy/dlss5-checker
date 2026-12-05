@@ -11,7 +11,12 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: "/pt/dlss-5-amd",
-    languages: { en: "https://www.dlss5.net/dlss-5-amd", "pt-BR": "https://www.dlss5.net/pt/dlss-5-amd" },
+    languages: {
+      en: "https://www.dlss5.net/dlss-5-amd",
+      "pt-BR": "https://www.dlss5.net/pt/dlss-5-amd",
+      de: "https://www.dlss5.net/de/dlss-5-amd",
+      "x-default": "https://www.dlss5.net/dlss-5-amd",
+    },
   },
   openGraph: { images: [OG_IMAGE_PT], title, description, type: "article", locale: "pt_BR", url: "https://www.dlss5.net/pt/dlss-5-amd" },
   twitter: { card: "summary", title, description },

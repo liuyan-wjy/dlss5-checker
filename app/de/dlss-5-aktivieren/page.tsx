@@ -235,7 +235,11 @@ export default function GermanSetupPage() {
             Beachte zwei praktische Hinweise: Erstens hat NVIDIA angekündigt, dass Game-Ready-Treiber ab
             November 2026 Windows 11 voraussetzen. Zweitens solltest du niemals Dateien von fremden
             Seiten laden, die einen „DLSS 5 Standalone Download“ oder „DLSS 5 für alle Grafikkarten“
-            versprechen. Wer eine RTX 40, RTX 30, AMD Radeon oder einen Mac nutzt, kann unterstützte
+            versprechen. Wer eine RTX 40, RTX 30,{" "}
+            <Link href="/de/dlss-5-amd" className="text-blue-400 hover:underline">
+              AMD Radeon (alle Optionen zu DLSS 5 auf AMD)
+            </Link>{" "}
+            oder einen Mac nutzt, kann unterstützte
             Titel stattdessen offiziell über GeForce NOW Ultimate streamen (NVIDIA empfiehlt mindestens
             25 Mbit/s für 1080p60). Hintergründe zu Risiken von Community-Mods findest du im{" "}
             <Link href="/dlss-5-mods" lang="en" className="text-blue-400 hover:underline">

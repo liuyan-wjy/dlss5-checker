@@ -22,6 +22,7 @@ const newRoutes = [
   "de/dlss-5-grafikkarten",
   "de/dlss-5-spiele",
   "de/dlss-5-aktivieren",
+  "de/dlss-5-amd",
   "ko/dlss-5-supported-cards",
   "fr/dlss-5-cartes-compatibles",
   "es/dlss-5-tarjetas-graficas",
@@ -428,12 +429,12 @@ for (const route of [...compatibilityRoutes, ...newRoutes]) {
   );
 }
 
-// German cluster: cards guide + games tracker + setup guide.
+// German cluster: cards guide + games tracker + setup guide + AMD guide.
 const germanRoute = "de/dlss-5-grafikkarten";
 const germanHtml = readRoute(germanRoute);
 assert.deepEqual(
   fs.readdirSync(path.join(appOutput, "de"), { recursive: true }).filter((file) => file.endsWith(".html")).sort(),
-  ["dlss-5-aktivieren.html", "dlss-5-grafikkarten.html", "dlss-5-spiele.html"],
+  ["dlss-5-aktivieren.html", "dlss-5-amd.html", "dlss-5-grafikkarten.html", "dlss-5-spiele.html"],
 );
 assert.equal(decodeHtml(metadataValue(germanHtml, /<title>([^<]+)<\/title>/, "German title")), "DLSS 5: Welche Grafikkarten werden unterstützt? [2026]");
 assert.equal(decodeHtml(metadataValue(germanHtml, /<meta name="description" content="([^"]+)"/, "German description")), "Welche Grafikkarten unterstützen DLSS 5? RTX 50 und RTX Spark sind bestätigt, RTX 40 ist geplant. Status und Unterschiede zu DLSS 4.5 im Überblick.");
@@ -789,6 +790,7 @@ for (const [pngName, expectedW, expectedH] of [
 for (const [route, locale, navAria] of [
   ["de/dlss-5-spiele", "de_DE", "Hauptnavigation"],
   ["de/dlss-5-aktivieren", "de_DE", "Hauptnavigation"],
+  ["de/dlss-5-amd", "de_DE", "Hauptnavigation"],
   ["ko/dlss-5-supported-cards", "ko_KR", "주요 메뉴"],
   ["fr/dlss-5-cartes-compatibles", "fr_FR", "Navigation principale"],
   ["es/dlss-5-tarjetas-graficas", "es_ES", "Navegación principal"],
@@ -806,6 +808,7 @@ for (const route of ["ko/dlss-5-supported-cards", "fr/dlss-5-cartes-compatibles"
 for (const [enRoute, ptRoute, deRoute] of [
   ["dlss-5-games", "pt/dlss-5-jogos", "de/dlss-5-spiele"],
   ["dlss-5-download", "pt/como-ativar-dlss-5", "de/dlss-5-aktivieren"],
+  ["dlss-5-amd", "pt/dlss-5-amd", "de/dlss-5-amd"],
 ]) {
   for (const route of [enRoute, ptRoute, deRoute]) {
     const html = readRoute(route);
@@ -906,6 +909,21 @@ for (const sourceRoute of ["dlss-5-supported-cards", "dlss-5-system-requirements
     readRoute(sourceRoute),
     /href="\/dlss-5-rtx-50-series"/,
     `${sourceRoute} must link to /dlss-5-rtx-50-series`,
+  );
+}
+
+// German AMD guide: verify structured data, Amazon.de retailer links, and 3 inbound DE links.
+const deAmdHtml = readRoute("de/dlss-5-amd");
+assert.match(deAmdHtml, /"@type":"BreadcrumbList"/, "DE AMD page must include BreadcrumbList JSON-LD");
+assert.match(deAmdHtml, /"@type":"Article"/, "DE AMD page must include Article JSON-LD");
+assert.match(deAmdHtml, /"mainEntityOfPage"/, "DE AMD Article schema must include mainEntityOfPage");
+assert.match(deAmdHtml, /RTX 5060 Ti bei Amazon\.de ansehen[\s\S]*RTX 5070 bei Amazon\.de ansehen/, "DE AMD page must render ordered Amazon.de upgrade links");
+assert.match(deAmdHtml, /GeForce NOW Ultimate-Tarife ansehen/, "DE AMD page must render German GeForce NOW Ultimate link");
+for (const sourceRoute of ["de/dlss-5-grafikkarten", "de/dlss-5-spiele", "de/dlss-5-aktivieren"]) {
+  assert.match(
+    readRoute(sourceRoute),
+    /href="\/de\/dlss-5-amd"/,
+    `${sourceRoute} must link to /de/dlss-5-amd`,
   );
 }
 
