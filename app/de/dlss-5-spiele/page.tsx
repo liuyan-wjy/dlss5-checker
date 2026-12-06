@@ -328,7 +328,7 @@ export default function GermanGamesPage() {
             <p className="text-sm text-muted-foreground">RTX 50, RTX 40, RTX 30, GTX, AMD und Intel im Detail.</p>
           </Link>
           <Link href="/de/dlss-5-aktivieren" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
-            <div className="mb-1 font-semibold">DLSS 5 Download &amp; aktivieren</div>
+            <div className="mb-1 font-semibold">DLSS 5 herunterladen &amp; aktivieren</div>
             <p className="text-sm text-muted-foreground">Treiber, Menüs, Tastenkürzel und Hilfe bei fehlender Option.</p>
           </Link>
           <Link href="/de/dlss-5-amd" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">

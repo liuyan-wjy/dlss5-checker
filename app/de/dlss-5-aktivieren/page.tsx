@@ -7,9 +7,9 @@ import { getGpuRetailerLinks } from "@/lib/affiliates";
 import { OG_IMAGE_DE } from "@/lib/og-image";
 
 const PAGE_URL = "https://www.dlss5.net/de/dlss-5-aktivieren";
-const TITLE = "DLSS 5 Download & aktivieren: Treiber, Menüs & Hilfe";
+const TITLE = "DLSS 5 herunterladen & aktivieren: Treiber, Menüs & Hilfe";
 const DESCRIPTION =
-  "Kein separater DLSS-5-Download nötig: So holst du Game-Ready-Treiber 621.24, Spiel-Updates und das Neural-Rendering-Menü – plus Hilfe bei grauer Option.";
+  "Es gibt keinen separaten DLSS-5-Download. So aktivierst du DLSS 5 über Game-Ready-Treiber 621.24, Spiel-Updates und Menüs – plus Hilfe bei ausgegrauter Option.";
 const CHECKED = "2026-12-06";
 const CHECKED_LABEL = "6. Dezember 2026";
 
@@ -160,7 +160,7 @@ export default function GermanSetupPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "DLSS 5 Download & aktivieren",
+          name: "DLSS 5 herunterladen & aktivieren",
           item: PAGE_URL,
         },
       ],
@@ -192,7 +192,7 @@ export default function GermanSetupPage() {
             Geprüft am <time dateTime={CHECKED}>{CHECKED_LABEL}</time>
           </p>
           <h1 className="mb-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            DLSS 5 Download &amp; aktivieren: Offizieller Weg Schritt für Schritt
+            DLSS 5 herunterladen &amp; aktivieren: Offizieller Weg Schritt für Schritt
           </h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
             Für NVIDIA DLSS 5 gibt es keinen separaten Installer und keine APK. Du aktivierst 3D-Guided

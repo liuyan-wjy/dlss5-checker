@@ -638,7 +638,7 @@ export default function GermanAmdPage() {
             href="/de/dlss-5-aktivieren"
             className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
           >
-            <div className="mb-1 font-semibold">DLSS 5 Download &amp; aktivieren</div>
+            <div className="mb-1 font-semibold">DLSS 5 herunterladen &amp; aktivieren</div>
             <p className="text-sm text-muted-foreground">
               Game-Ready-Treiber 621.24, Menüs im Spiel und Fehlerbehebung.
             </p>
