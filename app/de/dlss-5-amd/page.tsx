@@ -638,15 +638,24 @@ export default function GermanAmdPage() {
             href="/de/dlss-5-aktivieren"
             className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
           >
-            <div className="mb-1 font-semibold">DLSS 5 herunterladen &amp; aktivieren</div>
+            <div className="mb-1 font-semibold">DLSS 5 Download &amp; aktivieren</div>
             <p className="text-sm text-muted-foreground">
               Game-Ready-Treiber 621.24, Menüs im Spiel und Fehlerbehebung.
             </p>
           </Link>
           <Link
+            href="/de/dlss-5-ps5"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
+          >
+            <div className="mb-1 font-semibold">DLSS 5 auf PS5, Switch 2 &amp; Xbox</div>
+            <p className="text-sm text-muted-foreground">
+              PS5 Pro PSSR vs. DLSS 5, virale Videos und GeForce NOW auf Konsole &amp; Mac.
+            </p>
+          </Link>
+          <Link
             href="/dlss-5-rtx-50-series"
             lang="en"
-            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400 sm:col-span-2"
           >
             <div className="mb-1 font-semibold">RTX 50 Kauf- &amp; VRAM-Guide (EN)</div>
             <p className="text-sm text-muted-foreground">

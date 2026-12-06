@@ -8,7 +8,7 @@
 - Primary language: English.
 - Secondary language: Brazilian Portuguese.
 - Main user intent: check whether a GPU, game, or PC setup is ready for DLSS 5.
-- Support evidence reviewed: November 18, 2026.
+- Support evidence reviewed: December 6, 2026.
 - Author and maintainer: liuyan-wjy (https://www.dlss5.net/about). Sources behind each status: https://www.dlss5.net/dlss-5-evidence-tracker
 - Current release: DLSS 5 launched in NBA 2K27 on September 3, 2026 Pacific time, for RTX 50 desktop and laptop GPUs. The game requires the appropriate NVIDIA driver, current game build, and DLSS Neural Rendering setting.
 - October 2026: a faster DLSS 5 model (NVIDIA: about half the GPU cost, ~118M parameters, ~20% less 4K VRAM) reached NBA 2K27 on October 16 for RTX 50, RTX Spark laptops, and GeForce NOW. Hogwarts Legacy got DLSS 5 on November 5, 2026 (RTX 50, RTX Spark, GeForce NOW Ultimate; driver 621.14; guide: https://www.dlss5.net/games/hogwarts-legacy-dlss-5). War Thunder got DLSS 5 on November 12, 2026 with its Eagle's Shadow update (RTX 50, RTX Spark). Where Winds Meet got DLSS 5 on November 23, 2026 (November 24 outside North America; RTX 50, RTX Spark, GeForce NOW Ultimate; driver 621.24 WHQL). RTX Remix added DLSS 5 on October 23.
@@ -32,6 +32,7 @@
 - [DLSS 5 vs DLSS 4.5](https://www.dlss5.net/dlss-5-vs-dlss-4-5): explanation of neural rendering versus current Super Resolution and frame-generation features.
 - [DLSS 5 supported cards](https://www.dlss5.net/dlss-5-supported-cards): hardware status grouped by confirmed, planned, unsupported, and none (no local DLSS).
 - [DLSS 5 system requirements](https://www.dlss5.net/dlss-5-system-requirements): cautious requirements summary and what NVIDIA has not fully published yet.
+- [DLSS 5 on RTX 50 series](https://www.dlss5.net/dlss-5-rtx-50-series): RTX 5060, RTX 5060 Ti (8GB vs 16GB), RTX 5070, RTX 5070 Ti, RTX 5080, RTX 5090, and RTX 50 laptop VRAM tiers and buying guidance.
 - [DLSS 5 on RTX 40 series](https://www.dlss5.net/dlss-5-rtx-40-series): RTX 4090, RTX 4080, RTX 4070, and RTX 4060 status guidance.
 - [DLSS 5 on RTX 30 and RTX 20](https://www.dlss5.net/dlss-5-rtx-30-series): RTX 3060, 3070, 3080, 3090 and RTX 20 have no official DLSS 5 support and no announced plan; they keep Super Resolution, DLAA and Ray Reconstruction; GeForce NOW Ultimate is the official way to see DLSS 5.
 - [DLSS 5 on PS5, Xbox, Switch 2, Mac and phones](https://www.dlss5.net/dlss-5-ps5): no console, Mac or phone runs DLSS 5 locally; PS5/Xbox use AMD graphics, Switch 2 has DLSS upscaling only; viral "DLSS 5 on PS5" videos are PC ports or emulators with mods; GeForce NOW Ultimate streams DLSS 5 games to other devices.
@@ -48,7 +49,9 @@
 
 - [DLSS 5 Grafikkarten (Deutsch)](https://www.dlss5.net/de/dlss-5-grafikkarten): German GPU compatibility guide for RTX 50, RTX 40, RTX 30, GTX, AMD, and Intel.
 - [DLSS 5 Spiele-Liste (Deutsch)](https://www.dlss5.net/de/dlss-5-spiele): German tracker for the four live DLSS 5 games and announced titles.
-- [DLSS 5 aktivieren (Deutsch)](https://www.dlss5.net/de/dlss-5-aktivieren): German driver, game-menu setup, and troubleshooting guide.
+- [DLSS 5 Download & aktivieren (Deutsch)](https://www.dlss5.net/de/dlss-5-aktivieren): German driver download, in-game menu setup, and troubleshooting guide.
+- [DLSS 5 auf AMD Radeon (Deutsch)](https://www.dlss5.net/de/dlss-5-amd): German guide to AMD Radeon compatibility, FSR 4 vs DLSS 5, GeForce NOW Ultimate in Germany, and mod risks.
+- [DLSS 5 auf PS5, PS5 Pro, Switch 2 & Xbox (Deutsch)](https://www.dlss5.net/de/dlss-5-ps5): German guide to console, Mac, phone, and handheld compatibility, PS5 Pro PSSR vs DLSS 5, viral videos, and GeForce NOW Ultimate streaming.
 - [DLSS 5 지원 그래픽카드 (한국어)](https://www.dlss5.net/ko/dlss-5-supported-cards): Korean GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel.
 - [DLSS 5 cartes compatibles (Français)](https://www.dlss5.net/fr/dlss-5-cartes-compatibles): French GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel.
 - [DLSS 5 tarjetas gráficas compatibles (Español)](https://www.dlss5.net/es/dlss-5-tarjetas-graficas): Spanish GPU compatibility guide covering RTX 50, RTX 40, RTX 30, RTX 20, GTX, AMD, and Intel, plus the four live games.

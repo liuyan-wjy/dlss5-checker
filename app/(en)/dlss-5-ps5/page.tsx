@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import VideoEmbed from "@/components/VideoEmbed";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
@@ -13,7 +14,14 @@ const REVIEWED = "2026-11-18";
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/dlss-5-ps5" },
+  alternates: {
+    canonical: "/dlss-5-ps5",
+    languages: {
+      en: PAGE_URL,
+      de: "https://www.dlss5.net/de/dlss-5-ps5",
+      "x-default": PAGE_URL,
+    },
+  },
   openGraph: { images: [OG_IMAGE_EN], title, description, type: "article", url: PAGE_URL },
   twitter: { card: "summary_large_image", title, description },
 };
@@ -125,6 +133,12 @@ export default function Dlss5Ps5Page() {
             Short answer: no console, Mac or phone runs DLSS 5 itself. DLSS 5 Neural Rendering runs on NVIDIA
             RTX 50 GPUs in Windows PC games. You can still <em>play</em> a DLSS 5 game on almost any screen by
             streaming it with GeForce NOW Ultimate, where an NVIDIA server does the rendering.
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Also in{" "}
+            <Link href="/de/dlss-5-ps5" hrefLang="de" lang="de" className="text-blue-400 hover:underline">
+              Deutsch
+            </Link>
           </p>
         </header>
 
@@ -257,6 +271,12 @@ export default function Dlss5Ps5Page() {
             DLSS 5 changes lighting and materials, so a compressed stream on a small phone screen shows less of the
             difference than a large monitor does.
           </p>
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+            placement="en-ps5-guide"
+            locale="en"
+            heading="Try DLSS 5 officially: GeForce NOW Ultimate or RTX 50 PC & laptops"
+          />
         </section>
 
         <section className="mb-10">

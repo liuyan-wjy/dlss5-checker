@@ -105,7 +105,7 @@ export default function UpgradeOptionsCard({
             target="_blank"
             rel={linkRel(item.isAffiliate)}
             onClick={() => trackRetailerClick(item.id, placement, item.isAffiliate)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-blue-400 hover:text-blue-400"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3.5 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-blue-400 hover:text-blue-400 sm:w-auto sm:justify-start"
           >
             <span>{item.label}</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -117,14 +117,14 @@ export default function UpgradeOptionsCard({
             target="_blank"
             rel={linkRel(gfn.isAffiliate)}
             onClick={() => trackRetailerClick(gfn.id, placement, gfn.isAffiliate)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-green-500/30 bg-green-500/10 px-3 py-2 text-xs font-medium text-green-300 transition-colors hover:border-green-400"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-green-500/30 bg-green-500/10 px-3.5 py-2.5 text-xs font-medium text-green-300 transition-colors hover:border-green-400 sm:w-auto sm:justify-start"
           >
             <span>{gfn.label}</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         )}
       </div>
-      <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         {disclosureText}
       </p>
     </aside>

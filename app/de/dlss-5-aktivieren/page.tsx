@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VideoEmbed from "@/components/VideoEmbed";
 import UpdateAlertForm from "@/components/UpdateAlertForm";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
+import { getGpuRetailerLinks } from "@/lib/affiliates";
 import { OG_IMAGE_DE } from "@/lib/og-image";
 
 const PAGE_URL = "https://www.dlss5.net/de/dlss-5-aktivieren";
-const TITLE = "DLSS 5 herunterladen & aktivieren: Treiber, Menüs & Hilfe";
-const DESCRIPTION = "Es gibt keinen separaten DLSS-5-Download. So aktivierst du DLSS 5 über Game-Ready-Treiber 621.24, Spiel-Updates und Menüs – plus Hilfe bei ausgegrauter Option.";
-const CHECKED = "2026-11-24";
-const CHECKED_LABEL = "24. November 2026";
+const TITLE = "DLSS 5 Download & aktivieren: Treiber, Menüs & Hilfe";
+const DESCRIPTION =
+  "Kein separater DLSS-5-Download nötig: So holst du Game-Ready-Treiber 621.24, Spiel-Updates und das Neural-Rendering-Menü – plus Hilfe bei grauer Option.";
+const CHECKED = "2026-12-06";
+const CHECKED_LABEL = "6. Dezember 2026";
 
 const SOURCES = {
   nvidiaDownload: "https://www.nvidia.com/de-de/drivers/",
+  nvidiaApp: "https://www.nvidia.com/de-de/software/nvidia-app/",
   november: "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/",
   driver62124: "https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/",
   wwmOfficial: "https://www.wherewindsmeetgame.com/news/official/1123DLSS5.html",
-  gfnReqs: "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+  gfnReqs: "https://www.nvidia.com/de-de/geforce-now/system-reqs/",
 };
 
 export const metadata: Metadata = {
@@ -112,17 +116,59 @@ const faqs = [
 ];
 
 export default function GermanSetupPage() {
+  const rtx5060TiLinks = getGpuRetailerLinks(
+    { id: "rtx-5060-ti", name: "NVIDIA GeForce RTX 5060 Ti" },
+    "de",
+  );
   const structuredData = [
     {
       "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "DLSS 5 aktivieren",
+      "@type": "Article",
+      headline: TITLE,
+      description: DESCRIPTION,
+      url: PAGE_URL,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": PAGE_URL,
+      },
       inLanguage: "de",
-      step: steps.map((s) => ({ "@type": "HowToStep", name: s.title, text: s.desc })),
+      datePublished: "2026-11-24",
+      dateModified: CHECKED,
+      image: OG_IMAGE_DE.url,
+      author: {
+        "@type": "Person",
+        name: "liuyan-wjy",
+        url: "https://www.dlss5.net/about",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "DLSS 5 Checker",
+        url: "https://www.dlss5.net",
+      },
+      about: ["DLSS 5 Download", "DLSS 5 aktivieren", "NVIDIA Game Ready Treiber 621.24"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "DLSS 5 Grafikkarten",
+          item: "https://www.dlss5.net/de/dlss-5-grafikkarten",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "DLSS 5 Download & aktivieren",
+          item: PAGE_URL,
+        },
+      ],
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      inLanguage: "de",
       mainEntity: faqs.map((item) => ({
         "@type": "Question",
         name: item.question,
@@ -146,7 +192,7 @@ export default function GermanSetupPage() {
             Geprüft am <time dateTime={CHECKED}>{CHECKED_LABEL}</time>
           </p>
           <h1 className="mb-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            DLSS 5 herunterladen &amp; aktivieren: Offizieller Weg Schritt für Schritt
+            DLSS 5 Download &amp; aktivieren: Offizieller Weg Schritt für Schritt
           </h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
             Für NVIDIA DLSS 5 gibt es keinen separaten Installer und keine APK. Du aktivierst 3D-Guided
@@ -186,7 +232,30 @@ export default function GermanSetupPage() {
             </Link>{" "}
             an.
           </p>
-          <div className="overflow-x-auto rounded-xl border border-border">
+          <div className="space-y-3 md:hidden">
+            {gameRows.map((row) => (
+              <div key={row.game} className="rounded-xl border border-border bg-card/40 p-4 text-sm">
+                <p className="font-semibold text-foreground">{row.game}</p>
+                <dl className="mt-2 space-y-1.5">
+                  <div>
+                    <dt className="text-xs text-muted-foreground">Menüpfad</dt>
+                    <dd className="text-foreground/90">{row.menu}</dd>
+                  </div>
+                  <div className="flex flex-wrap gap-x-6 gap-y-1">
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Tastenkürzel</dt>
+                      <dd className="text-foreground/85">{row.hotkey}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Treiber</dt>
+                      <dd className="text-foreground/85">{row.driver}</dd>
+                    </div>
+                  </div>
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto rounded-xl border border-border md:block">
             <table className="w-full text-left text-sm">
               <thead className="bg-muted/40">
                 <tr>
@@ -241,13 +310,27 @@ export default function GermanSetupPage() {
             </Link>{" "}
             oder einen Mac nutzt, kann unterstützte
             Titel stattdessen offiziell über GeForce NOW Ultimate streamen (NVIDIA empfiehlt mindestens
-            25 Mbit/s für 1080p60). Hintergründe zu Risiken von Community-Mods findest du im{" "}
+            25 Mbit/s für 1080p60). Details zu Konsole, Mac und Smartphone findest du im{" "}
+            <Link href="/de/dlss-5-ps5" className="text-blue-400 hover:underline">
+              Guide zu DLSS 5 auf PS5, Switch 2 &amp; Handy
+            </Link>
+            . Hintergründe zu Risiken von Community-Mods findest du im{" "}
             <Link href="/dlss-5-mods" lang="en" className="text-blue-400 hover:underline">
               englischen Risiko-Ratgeber zu DLSS-5-Mods
             </Link>
             .
           </p>
         </section>
+
+        <div className="mb-10">
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+            placement="de-setup-guide"
+            locale="de"
+            heading="DLSS 5 offiziell nutzen: GeForce NOW Ultimate oder RTX-50-Preise vergleichen"
+            featuredLinks={rtx5060TiLinks}
+          />
+        </div>
 
         <UpdateAlertForm
           locale="de"
@@ -269,6 +352,7 @@ export default function GermanSetupPage() {
           <h2 className="mb-3 text-xl font-bold text-foreground">Offizielle Quellen</h2>
           <ul className="list-disc space-y-1.5 pl-5">
             <li><a href={SOURCES.nvidiaDownload} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA Offizielle Treiber-Downloads (DE)</a></li>
+            <li><a href={SOURCES.nvidiaApp} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA App offiziell herunterladen (DE)</a></li>
             <li><a href={SOURCES.driver62124} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: Game Ready Driver 621.24 WHQL</a></li>
             <li><a href={SOURCES.november} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: November-Update für Hogwarts Legacy, War Thunder &amp; Where Winds Meet</a></li>
             <li><a href={SOURCES.wwmOfficial} className="text-blue-400 hover:underline" rel="noreferrer">Where Winds Meet: Offizielle DLSS-5-Treiber-Mitteilung</a></li>

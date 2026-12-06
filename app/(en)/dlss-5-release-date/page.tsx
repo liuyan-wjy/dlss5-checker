@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 
 export const metadata: Metadata = {
@@ -370,6 +371,12 @@ export default function Dlss5ReleaseDatePage() {
             <Link href="/dlss-5-amd" className="text-blue-400 hover:underline">AMD</Link>,{" "}
             <Link href="/dlss-5-ps5" className="text-blue-400 hover:underline">PS5 and other devices</Link>.
           </p>
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement="en-release-date-guide"
+            locale="en"
+            heading="Play live DLSS 5 games today: RTX 50 cards or GeForce NOW Ultimate"
+          />
         </section>
 
         <section className="mb-10">

@@ -212,7 +212,11 @@ function StatusList({ status }: { status: DlssSupport }) {
             <Link href="/de/dlss-5-amd" className="text-blue-400 hover:underline">
               Guide zu DLSS 5 auf AMD (FSR 4, Redstone, GeForce NOW &amp; Mod-Risiken)
             </Link>{" "}
-            findest du alle Details.
+            findest du alle Details. Spielst du auf Konsole, Mac oder Handy? Alle Fakten stehen im{" "}
+            <Link href="/de/dlss-5-ps5" className="text-blue-400 hover:underline">
+              Guide zu DLSS 5 auf PS5, Switch 2 &amp; Xbox
+            </Link>
+            .
           </p>
         )}
       </div>

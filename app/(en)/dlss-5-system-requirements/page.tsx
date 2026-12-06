@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import { OG_IMAGE_EN } from "@/lib/og-image";
 import { ALL_BENCHMARKS, BENCHMARK_MODEL_LABELS } from "@/lib/benchmarks";
 
@@ -160,6 +161,12 @@ export default function Dlss5SystemRequirementsPage() {
               </p>
             </div>
           </div>
+          <UpgradeOptionsCard
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
+            placement="en-requirements-guide"
+            locale="en"
+            heading="Meeting DLSS 5 hardware requirements: RTX 50 cards or GeForce NOW Ultimate"
+          />
         </section>
 
         <section id="benchmarks" className="mb-10 space-y-4 text-foreground/80 leading-relaxed scroll-mt-24">

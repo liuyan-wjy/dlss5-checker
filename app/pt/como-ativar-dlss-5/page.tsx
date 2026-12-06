@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
 import VideoEmbed from "@/components/VideoEmbed";
+import { getLenovoBrazilGamingLink } from "@/lib/affiliates";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
 const title = "Como baixar e ativar o DLSS 5: driver, placa e jogos";
@@ -211,6 +213,13 @@ export default function ComoAtivarDlss5Page() {
           Para entender por que Neural Rendering e geração de quadros são opções distintas, consulte{" "}
           <Link href="/pt/dlss-5-vs-dlss-4-5" className="text-blue-400 hover:underline">DLSS 5 vs DLSS 4.5</Link>.
         </p>
+        <UpgradeOptionsCard
+          gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+          placement="pt-setup-guide"
+          locale="pt"
+          heading="Como jogar com DLSS 5 hoje: notebooks RTX 50 no Brasil, placas ou GeForce NOW"
+          featuredLinks={[getLenovoBrazilGamingLink()]}
+        />
       </section>
       <section id="problemas" className="mb-10 scroll-mt-24">
         <h2 className="text-2xl font-bold mb-3">DLSS 5 não aparece ou está cinza? Soluções por sintoma</h2>

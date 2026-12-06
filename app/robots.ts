@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/cdn-cgi/",
     },
     sitemap: "https://www.dlss5.net/sitemap.xml",
   };
