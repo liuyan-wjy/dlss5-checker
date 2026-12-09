@@ -194,6 +194,7 @@ assert.match(notFoundHtml, /name="robots" content="noindex/);
 assert.match(notFoundHtml, /href="\/"/);
 assert.match(notFoundHtml, /href="\/pt"/);
 assert.doesNotMatch(notFoundHtml, /rel="canonical"/);
+assert.match(notFoundHtml, /<meta name="pvuv:404" content="1"\s*\/?>/, "404 page must expose pvuv:404 marker");
 assert.match(visibleText(notFoundHtml), /404|not found|could not be found/i, "Static export must not fall back unknown paths to the homepage");
 
 const homepage = readRoute("index");
@@ -609,6 +610,12 @@ assert.ok(homeHtml.includes('href="/dlss-5-rtx-40-series#rtx-4090"'), "GPU table
 assert.ok(homeHtml.includes('href="/dlss-5-rtx-30-series#rtx-3060"'), "GPU table must link RTX 30 models to their anchors");
 assert.match(readRoute("dlss-5-rtx-40-series"), /<tr[^>]*id="rtx-4090"/, "RTX 40 page must expose per-model anchors");
 assert.match(homeHtml, /data-site="kBJvJmHJ"/, "pvuv.ai snippet must load on every page");
+const pvuvStubIndex = homeHtml.indexOf("window.pvuv=window.pvuv||function()");
+const pvuvScriptIndex = homeHtml.indexOf('src="https://www.pvuv.ai/f.js"');
+assert.ok(
+  pvuvStubIndex !== -1 && pvuvScriptIndex !== -1 && pvuvStubIndex < pvuvScriptIndex,
+  "pvuv.ai queue stub must precede f.js in <head>",
+);
 const rtx40Text = visibleText(readRoute("dlss-5-rtx-40-series"));
 assert.match(rtx40Text, /planned|plans to|plan to/i);
 assert.match(rtx40Text, /not available|not yet available|not live|no (?:release |availability |support )?date|not currently/i);

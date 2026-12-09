@@ -5,6 +5,9 @@ import SiteDocument from "@/components/SiteDocument";
 export const metadata: Metadata = {
   title: "Page not found | DLSS 5 Checker",
   robots: { index: false, follow: true },
+  other: {
+    "pvuv:404": "1",
+  },
 };
 
 export default function GlobalNotFound() {

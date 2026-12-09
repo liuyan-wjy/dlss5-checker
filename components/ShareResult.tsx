@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { Check, Link2, Share2 } from "lucide-react";
 import type { GPU } from "@/lib/gpu-search";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 type Status = "idle" | "copied" | "failed";
 
@@ -12,12 +13,6 @@ const STATUS_TEXT: Record<GPU["dlss5_support"], string> = {
   unsupported: "has no official DLSS 5 support",
   none: "does not support DLSS",
 };
-
-declare global {
-  interface Window {
-    plausible?: (event: string, options?: { props?: Record<string, string> }) => void;
-  }
-}
 
 function shareUrl(gpu: GPU) {
   const url = new URL(window.location.pathname, window.location.origin);
@@ -35,7 +30,7 @@ export default function ShareResult({ gpu }: { gpu: GPU }) {
   const canNativeShare = useSyncExternalStore(subscribeNever, hasNativeShare, noNativeShare);
 
   const track = (method: string) => {
-    window.plausible?.("Share result", { props: { gpu: gpu.id, method } });
+    trackAnalyticsEvent("Share result", "share_result", { gpu: gpu.id, method });
   };
 
   const copyLink = async () => {

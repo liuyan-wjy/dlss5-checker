@@ -51,6 +51,12 @@ export default function SiteDocument({
           content="7467f4c5-9b5a-4c85-8bbb-4907d2b8df1a"
           {...({ value: "7467f4c5-9b5a-4c85-8bbb-4907d2b8df1a" } as Record<string, string>)}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.pvuv=window.pvuv||function(){(window.pvuv.q=window.pvuv.q||[]).push(arguments)}",
+          }}
+        />
         <script defer src="https://www.pvuv.ai/f.js" data-site="kBJvJmHJ" data-api="https://in.pvuv.ai" />
       </head>
       <body className="antialiased bg-background text-foreground">

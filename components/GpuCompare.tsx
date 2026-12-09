@@ -6,6 +6,7 @@ import { ArrowLeftRight, Check, ChevronDown, Minus } from "lucide-react";
 import { ALL_GPUS, getGpuById, type GPU } from "@/lib/gpu-search";
 import { compareGpus, shortGpuName } from "@/lib/gpu-compare";
 import UpgradeOptionsCard from "@/components/UpgradeOptionsCard";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const subscribeNever = () => () => {};
 const readSearch = () => window.location.search;
@@ -106,7 +107,7 @@ export default function GpuCompare() {
     url.searchParams.set("from", next.from);
     url.searchParams.set("to", next.to);
     window.history.replaceState(window.history.state, "", url);
-    window.plausible?.("Compare GPUs", { props: { from: next.from, to: next.to } });
+    trackAnalyticsEvent("Compare GPUs", "compare_gpus", { from: next.from, to: next.to });
   }
 
   return (

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Bell, CheckCircle2, Loader2 } from "lucide-react";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 export type AlertTopic = "rtx40" | "games";
 export type AlertLocale = "en" | "pt" | "de" | "ko" | "fr" | "es";
@@ -320,12 +321,10 @@ export default function UpdateAlertForm({
       }
       setStatus("success");
       setEmail("");
-      window.plausible?.("Alert subscribe", {
-        props: {
-          source: sourcePage,
-          topics: topics.join(","),
-          locale,
-        },
+      trackAnalyticsEvent("Alert subscribe", "alert_subscribe", {
+        source: sourcePage,
+        topics: topics.join(","),
+        locale,
       });
     } catch {
       setErrorMsg(t.genericError);

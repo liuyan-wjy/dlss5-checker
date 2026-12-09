@@ -1,4 +1,5 @@
 import type { GPU } from "@/lib/gpu-search";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 export type RetailerLocale = "en" | "de" | "fr" | "pt" | "ko" | "es";
 
@@ -135,12 +136,9 @@ export function linkRel(isAffiliate: boolean): string {
 }
 
 export function trackRetailerClick(target: string, placement: string, isAffiliate: boolean): void {
-  if (typeof window === "undefined") return;
-  window.plausible?.("Retailer click", {
-    props: {
-      target,
-      placement,
-      affiliate: isAffiliate ? "yes" : "no",
-    },
+  trackAnalyticsEvent("Retailer click", "retailer_click", {
+    target,
+    placement,
+    affiliate: isAffiliate ? "yes" : "no",
   });
 }

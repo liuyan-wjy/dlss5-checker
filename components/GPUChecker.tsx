@@ -5,6 +5,7 @@ import GPUSearch from "@/components/GPUSearch";
 import CompatibilityResult from "@/components/CompatibilityResult";
 import AdSlot from "@/components/AdSlot";
 import { getGpuById, type GPU } from "@/lib/gpu-search";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 // Shared result links look like /?gpu=rtx-4070 (or /pt?gpu=rtx-4070). The
 // canonical URL stays the bare page, so these links add no duplicate pages.
@@ -39,6 +40,13 @@ export default function GPUChecker() {
   const handleSearch = (gpu: GPU | null) => {
     setSelection({ gpu, notFound: gpu === null });
     syncGpuParam(gpu);
+    if (gpu && gpu.id !== result?.id) {
+      trackAnalyticsEvent("GPU check", "gpu_check", {
+        gpu: gpu.id,
+        series: gpu.series,
+        support: gpu.dlss5_support,
+      });
+    }
   };
 
   return (
