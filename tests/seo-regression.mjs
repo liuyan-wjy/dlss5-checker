@@ -24,8 +24,10 @@ const newRoutes = [
   "de/dlss-5-aktivieren",
   "de/dlss-5-amd",
   "de/dlss-5-ps5",
+  "de/dlss-5-release",
   "ko/dlss-5-supported-cards",
   "fr/dlss-5-cartes-compatibles",
+  "fr/dlss-5-ps5",
   "es/dlss-5-tarjetas-graficas",
   "games/hogwarts-legacy-dlss-5",
   "games/where-winds-meet-dlss-5",
@@ -439,7 +441,11 @@ const germanRoute = "de/dlss-5-grafikkarten";
 const germanHtml = readRoute(germanRoute);
 assert.deepEqual(
   fs.readdirSync(path.join(appOutput, "de"), { recursive: true }).filter((file) => file.endsWith(".html")).sort(),
-  ["dlss-5-aktivieren.html", "dlss-5-amd.html", "dlss-5-grafikkarten.html", "dlss-5-ps5.html", "dlss-5-spiele.html"],
+  ["dlss-5-aktivieren.html", "dlss-5-amd.html", "dlss-5-grafikkarten.html", "dlss-5-ps5.html", "dlss-5-release.html", "dlss-5-spiele.html"],
+);
+assert.deepEqual(
+  fs.readdirSync(path.join(appOutput, "fr"), { recursive: true }).filter((file) => file.endsWith(".html")).sort(),
+  ["dlss-5-cartes-compatibles.html", "dlss-5-ps5.html"],
 );
 assert.equal(decodeHtml(metadataValue(germanHtml, /<title>([^<]+)<\/title>/, "German title")), "DLSS 5: Welche Grafikkarten werden unterstützt? [2026]");
 assert.equal(decodeHtml(metadataValue(germanHtml, /<meta name="description" content="([^"]+)"/, "German description")), "Welche Grafikkarten unterstützen DLSS 5? RTX 50 und RTX Spark sind bestätigt, RTX 40 ist geplant. Status und Unterschiede zu DLSS 4.5 im Überblick.");
@@ -803,8 +809,10 @@ for (const [route, locale, navAria] of [
   ["de/dlss-5-aktivieren", "de_DE", "Hauptnavigation"],
   ["de/dlss-5-amd", "de_DE", "Hauptnavigation"],
   ["de/dlss-5-ps5", "de_DE", "Hauptnavigation"],
+  ["de/dlss-5-release", "de_DE", "Hauptnavigation"],
   ["ko/dlss-5-supported-cards", "ko_KR", "주요 메뉴"],
   ["fr/dlss-5-cartes-compatibles", "fr_FR", "Navigation principale"],
+  ["fr/dlss-5-ps5", "fr_FR", "Navigation principale"],
   ["es/dlss-5-tarjetas-graficas", "es_ES", "Navegación principal"],
 ]) {
   const html = readRoute(route);
@@ -969,5 +977,46 @@ assert.match(readRoute("pt/como-ativar-dlss-5"), /Ver notebooks gamer RTX 50 na 
 assert.match(llms, /https:\/\/www\.dlss5\.net\/de\/dlss-5-ps5\)/, "llms.txt must list /de/dlss-5-ps5");
 assert.match(llms, /https:\/\/www\.dlss5\.net\/dlss-5-rtx-50-series\)/, "llms.txt must list /dlss-5-rtx-50-series");
 assert.match(llms, /https:\/\/www\.dlss5\.net\/de\/dlss-5-amd\)/, "llms.txt must list /de/dlss-5-amd");
+
+// German release guide (/de/dlss-5-release) + French PS5 guide (/fr/dlss-5-ps5).
+const deReleaseHtml = readRoute("de/dlss-5-release");
+assert.match(deReleaseHtml, /"@type":"BreadcrumbList"/, "DE release page must include BreadcrumbList JSON-LD");
+assert.match(deReleaseHtml, /"@type":"Article"/, "DE release page must include Article JSON-LD");
+assert.match(deReleaseHtml, /"mainEntityOfPage"/, "DE release Article schema must include mainEntityOfPage");
+assert.match(deReleaseHtml, /hrefLang="en" href="https:\/\/www\.dlss5\.net\/dlss-5-release-date"/, "DE release page must reciprocate EN hreflang");
+assert.match(deReleaseHtml, /hrefLang="de" href="https:\/\/www\.dlss5\.net\/de\/dlss-5-release"/, "DE release page must include self DE hreflang");
+assert.match(readRoute("dlss-5-release-date"), /hrefLang="de" href="https:\/\/www\.dlss5\.net\/de\/dlss-5-release"/, "EN release page must reciprocate DE hreflang");
+assert.match(deReleaseHtml, /RTX 5060 Ti bei Amazon\.de ansehen[\s\S]*RTX 5070 Laptop GPU bei Amazon\.de ansehen[\s\S]*RTX 5070 bei Amazon\.de ansehen/, "DE release page must render ordered Amazon.de upgrade links");
+assert.match(deReleaseHtml, /GeForce NOW Ultimate-Tarife ansehen/, "DE release page must render German GeForce NOW Ultimate link");
+for (const sourceRoute of ["de/dlss-5-grafikkarten", "de/dlss-5-spiele", "de/dlss-5-aktivieren", "de/dlss-5-amd", "de/dlss-5-ps5", "dlss-5-release-date"]) {
+  assert.match(
+    readRoute(sourceRoute),
+    /href="\/de\/dlss-5-release"/,
+    `${sourceRoute} must link to /de/dlss-5-release`,
+  );
+}
+assert.match(llms, /https:\/\/www\.dlss5\.net\/de\/dlss-5-release\)/, "llms.txt must list /de/dlss-5-release");
+
+const frPs5Html = readRoute("fr/dlss-5-ps5");
+assert.match(frPs5Html, /"@type":"BreadcrumbList"/, "FR PS5 page must include BreadcrumbList JSON-LD");
+assert.match(frPs5Html, /"@type":"Article"/, "FR PS5 page must include Article JSON-LD");
+assert.match(frPs5Html, /"mainEntityOfPage"/, "FR PS5 Article schema must include mainEntityOfPage");
+for (const ps5Route of ["dlss-5-ps5", "de/dlss-5-ps5", "fr/dlss-5-ps5"]) {
+  const html = readRoute(ps5Route);
+  assert.match(html, /hrefLang="en" href="https:\/\/www\.dlss5\.net\/dlss-5-ps5"/, `${ps5Route} must reciprocate EN PS5 hreflang`);
+  assert.match(html, /hrefLang="de" href="https:\/\/www\.dlss5\.net\/de\/dlss-5-ps5"/, `${ps5Route} must reciprocate DE PS5 hreflang`);
+  assert.match(html, /hrefLang="fr" href="https:\/\/www\.dlss5\.net\/fr\/dlss-5-ps5"/, `${ps5Route} must reciprocate FR PS5 hreflang`);
+}
+assert.match(frPs5Html, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR PS5 page must render ordered Amazon.fr upgrade links");
+assert.match(frPs5Html, /Voir les offres GeForce NOW Ultimate/, "FR PS5 page must render French GeForce NOW Ultimate link");
+assert.match(frPs5Html, /aria-label="Lire la vidéo: /, "FR PS5 page must include localized click-to-load video");
+for (const sourceRoute of ["fr/dlss-5-cartes-compatibles", "dlss-5-ps5", "de/dlss-5-ps5"]) {
+  assert.match(
+    readRoute(sourceRoute),
+    /href="\/fr\/dlss-5-ps5"/,
+    `${sourceRoute} must link to /fr/dlss-5-ps5`,
+  );
+}
+assert.match(llms, /https:\/\/www\.dlss5\.net\/fr\/dlss-5-ps5\)/, "llms.txt must list /fr/dlss-5-ps5");
 
 console.log("SEO regression checks passed.");

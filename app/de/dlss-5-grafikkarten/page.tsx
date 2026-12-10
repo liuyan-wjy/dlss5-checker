@@ -206,6 +206,16 @@ function StatusList({ status }: { status: DlssSupport }) {
           <span className="ml-auto text-sm font-normal text-muted-foreground">{cards.length}</span>
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-foreground/80">{copy.note}</p>
+        {status === "planned" && (
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+            Wann DLSS 5 für RTX 40 erscheinen könnte und alle bisherigen Starttermine 2026 verfolgen
+            wir im{" "}
+            <Link href="/de/dlss-5-release" className="text-blue-400 hover:underline">
+              DLSS-5-Release-Zeitplan (Startdatum, Live-Spiele &amp; RTX-40-Stand)
+            </Link>
+            .
+          </p>
+        )}
         {status === "none" && (
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
             Nutzt du eine Radeon-Grafikkarte? Im{" "}

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     languages: {
       en: PAGE_URL,
       de: "https://www.dlss5.net/de/dlss-5-ps5",
+      fr: "https://www.dlss5.net/fr/dlss-5-ps5",
       "x-default": PAGE_URL,
     },
   },
@@ -138,6 +139,10 @@ export default function Dlss5Ps5Page() {
             Also in{" "}
             <Link href="/de/dlss-5-ps5" hrefLang="de" lang="de" className="text-blue-400 hover:underline">
               Deutsch
+            </Link>
+            {" · "}
+            <Link href="/fr/dlss-5-ps5" hrefLang="fr" lang="fr" className="text-blue-400 hover:underline">
+              Français
             </Link>
           </p>
         </header>

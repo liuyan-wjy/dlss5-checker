@@ -22,6 +22,7 @@ const portugueseLinks = [
 const germanLinks = [
   { href: "/de/dlss-5-grafikkarten", label: "Grafikkarten" },
   { href: "/de/dlss-5-spiele", label: "Spiele" },
+  { href: "/de/dlss-5-release", label: "Release" },
   { href: "/de/dlss-5-aktivieren", label: "Aktivieren" },
   { href: "/de/dlss-5-amd", label: "AMD" },
   { href: "/de/dlss-5-ps5", label: "PS5" },
@@ -37,6 +38,7 @@ const koreanLinks = [
 
 const frenchLinks = [
   { href: "/fr/dlss-5-cartes-compatibles", label: "Cartes compatibles" },
+  { href: "/fr/dlss-5-ps5", label: "PS5" },
   { href: "/dlss-5-games", label: "Jeux (anglais)" },
   { href: "/dlss-5-download", label: "Installation (anglais)" },
   { href: "/guides", label: "Guides (anglais)" },

@@ -10,6 +10,11 @@ export const metadata: Metadata = {
     "DLSS 5 is out: NBA 2K27 (Sept 3), Hogwarts Legacy (Nov 5), War Thunder (Nov 12), Where Winds Meet (Nov 23). See dates by game and GPU, and RTX 40 status.",
   alternates: {
     canonical: "/dlss-5-release-date",
+    languages: {
+      en: "https://www.dlss5.net/dlss-5-release-date",
+      de: "https://www.dlss5.net/de/dlss-5-release",
+      "x-default": "https://www.dlss5.net/dlss-5-release-date",
+    },
   },
   openGraph: {
     images: [OG_IMAGE_EN],
@@ -291,6 +296,12 @@ export default function Dlss5ReleaseDatePage() {
             (adding Hogwarts Legacy, War Thunder, and Where Winds Meet in November). This page
             tracks every verified launch date separately from announced titles still waiting on
             patch notes.
+          </p>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Also in{" "}
+            <Link href="/de/dlss-5-release" hrefLang="de" lang="de" className="text-blue-400 hover:underline">
+              Deutsch
+            </Link>
           </p>
         </header>
 

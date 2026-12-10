@@ -311,7 +311,11 @@ export default function GermanSetupPage() {
             </Link>{" "}
             oder einen Mac nutzt, kann unterstützte
             Titel stattdessen offiziell über GeForce NOW Ultimate streamen (NVIDIA empfiehlt mindestens
-            25 Mbit/s für 1080p60). Details zu Konsole, Mac und Smartphone findest du im{" "}
+            25 Mbit/s für 1080p60). Alle bisherigen Starttermine und den RTX-40-Stand findest du im{" "}
+            <Link href="/de/dlss-5-release" className="text-blue-400 hover:underline">
+              DLSS-5-Release-Zeitplan
+            </Link>
+            , Details zu Konsole, Mac und Smartphone im{" "}
             <Link href="/de/dlss-5-ps5" className="text-blue-400 hover:underline">
               Guide zu DLSS 5 auf PS5, Switch 2 &amp; Handy
             </Link>
