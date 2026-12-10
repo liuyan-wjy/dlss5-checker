@@ -201,9 +201,9 @@ const timelineRows = [
   },
   {
     date: "6. Oktober 2026",
-    event: "Treiber 617.42 & Windows-10-Ende",
+    event: "Game-Ready-Treiber 617.42 WHQL",
     detail:
-      "Letzter Game-Ready-Monat für Windows 10. Ab den November-Treibern setzt NVIDIA offiziell Windows 11 für neue Game-Ready-Releases voraus.",
+      "Aktualisierter Game-Ready-Treiber mit unverändertem DLSS-5-Pfad für NBA 2K27 vor dem großen Oktober-Modell-Update.",
     sourceLabel: "TechPowerUp 617.42",
     href: SOURCES.tpu61742,
   },
@@ -258,7 +258,7 @@ const faqItems = [
   {
     question: "Kann ich DLSS 5 jetzt schon herunterladen?",
     answer:
-      "Einen eigenständigen DLSS-5-Installer gibt es nicht. Du brauchst eine unterstützte RTX-50- oder RTX-Spark-GPU, Windows 11, den aktuellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für alle vier Spiele) sowie den offiziellen Patch des jeweiligen Spiels.",
+      "Einen eigenständigen DLSS-5-Installer gibt es nicht. Du brauchst eine unterstützte RTX-50- oder RTX-Spark-GPU, den aktuellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für alle vier Spiele; NVIDIA führt für 621.47 WHQL Windows 10 64-Bit und Windows 11) sowie den offiziellen Patch des jeweiligen Spiels.",
   },
   {
     question: "Wann erscheint DLSS 5 für RTX-40-Grafikkarten?",
@@ -607,8 +607,9 @@ export default function GermanDlss5ReleasePage() {
             konkreter RTX-40-Treiberfreigabe veröffentlicht, bleibt RTX 40 auf dem Status „geplant“.
           </p>
           <p>
-            Wichtige Praxisgrenze für alle Windows-PCs: Seit den November-Treibern setzt NVIDIA für
-            neue Game-Ready-Versionen Windows 11 voraus. Lade außerdem niemals angebliche „DLSS 5
+            Wichtige Praxisgrenze für Windows-PCs: NVIDIA listet für den aktuellen Game-Ready-Treiber
+            621.47 WHQL zwar Windows 10 64-Bit und Windows 11, ein verfügbarer Treiber garantiert aber
+            nicht, dass jedes Spiel DLSS 5 unter Windows 10 unterstützt. Lade außerdem niemals angebliche „DLSS 5
             RTX 40 Unlocker“ oder DLL-Pakete von Drittseiten – wie die Einrichtung offiziell läuft,
             zeigt unsere{" "}
             <Link href="/de/dlss-5-aktivieren" className="text-blue-400 hover:underline">
