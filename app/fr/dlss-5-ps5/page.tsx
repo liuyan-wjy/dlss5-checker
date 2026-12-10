@@ -283,14 +283,14 @@ export default function FrenchDlss5Ps5Page() {
           <span>PS5, Switch 2 &amp; consoles</span>
         </nav>
 
-        <nav aria-label="Langue" className="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
+        <nav aria-label="Langue" className="mb-4 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
           <span aria-current="page" className="font-medium text-foreground">
             Français
           </span>
-          <Link href="/dlss-5-ps5" hrefLang="en" lang="en" className="hover:text-foreground">
+          <Link href="/dlss-5-ps5" hrefLang="en" lang="en" className="inline-flex min-h-11 items-center hover:text-foreground">
             English
           </Link>
-          <Link href="/de/dlss-5-ps5" hrefLang="de" lang="de" className="hover:text-foreground">
+          <Link href="/de/dlss-5-ps5" hrefLang="de" lang="de" className="inline-flex min-h-11 items-center hover:text-foreground">
             Deutsch
           </Link>
         </nav>

@@ -373,11 +373,11 @@ export default function GermanDlss5ReleasePage() {
           <span>Release &amp; Termine</span>
         </nav>
 
-        <nav aria-label="Sprache" className="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
+        <nav aria-label="Sprache" className="mb-4 flex flex-wrap items-center gap-x-4 text-sm text-muted-foreground">
           <span aria-current="page" className="font-medium text-foreground">
             Deutsch
           </span>
-          <Link href="/dlss-5-release-date" hrefLang="en" lang="en" className="hover:text-foreground">
+          <Link href="/dlss-5-release-date" hrefLang="en" lang="en" className="inline-flex min-h-11 items-center hover:text-foreground">
             English
           </Link>
         </nav>
