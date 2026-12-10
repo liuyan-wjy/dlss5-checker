@@ -322,10 +322,14 @@ export default function GermanGamesPage() {
           ))}
         </section>
 
-        <section className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Link href="/de/dlss-5-grafikkarten" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
             <div className="mb-1 font-semibold">DLSS 5: Unterstützte Grafikkarten</div>
             <p className="text-sm text-muted-foreground">RTX 50, RTX 40, RTX 30, GTX, AMD und Intel im Detail.</p>
+          </Link>
+          <Link href="/de/dlss-5-release" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
+            <div className="mb-1 font-semibold">DLSS 5 Release &amp; Zeitplan</div>
+            <p className="text-sm text-muted-foreground">Startdatum 2026, Spiele-Termine und aktueller RTX-40-Stand.</p>
           </Link>
           <Link href="/de/dlss-5-aktivieren" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
             <div className="mb-1 font-semibold">DLSS 5 herunterladen &amp; aktivieren</div>

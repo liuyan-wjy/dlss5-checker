@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     languages: {
       en: "https://www.dlss5.net/dlss-5-ps5",
       de: PAGE_URL,
+      fr: "https://www.dlss5.net/fr/dlss-5-ps5",
       "x-default": "https://www.dlss5.net/dlss-5-ps5",
     },
   },
@@ -288,6 +289,9 @@ export default function GermanDlss5Ps5Page() {
           </span>
           <Link href="/dlss-5-ps5" hrefLang="en" lang="en" className="hover:text-foreground">
             English
+          </Link>
+          <Link href="/fr/dlss-5-ps5" hrefLang="fr" lang="fr" className="hover:text-foreground">
+            Français
           </Link>
         </nav>
 
@@ -690,6 +694,15 @@ export default function GermanDlss5Ps5Page() {
             <div className="mb-1 font-semibold">DLSS 5 auf AMD Radeon</div>
             <p className="text-sm text-muted-foreground">
               Warum Radeon kein DLSS 5 nutzt, FSR 4 vs. DLSS 5 und sichere Alternativen.
+            </p>
+          </Link>
+          <Link
+            href="/de/dlss-5-release"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400 sm:col-span-2"
+          >
+            <div className="mb-1 font-semibold">DLSS 5 Release &amp; Zeitplan (2026)</div>
+            <p className="text-sm text-muted-foreground">
+              Alle offiziellen Starttermine pro Spiel und Grafikkarte sowie der RTX-40-Stand.
             </p>
           </Link>
         </section>

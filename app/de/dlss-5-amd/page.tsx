@@ -653,9 +653,18 @@ export default function GermanAmdPage() {
             </p>
           </Link>
           <Link
+            href="/de/dlss-5-release"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
+          >
+            <div className="mb-1 font-semibold">DLSS 5 Release &amp; Zeitplan (2026)</div>
+            <p className="text-sm text-muted-foreground">
+              Offizieller Starttermin, alle 4 Live-Spiele und aktueller Stand zur RTX-40-Serie.
+            </p>
+          </Link>
+          <Link
             href="/dlss-5-rtx-50-series"
             lang="en"
-            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400 sm:col-span-2"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
           >
             <div className="mb-1 font-semibold">RTX 50 Kauf- &amp; VRAM-Guide (EN)</div>
             <p className="text-sm text-muted-foreground">

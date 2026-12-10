@@ -321,7 +321,12 @@ export default function FrenchSupportedCardsPage() {
             <p className="text-sm leading-relaxed text-muted-foreground">
               Sans carte RTX 50 en local (RTX 40, RTX 30, AMD, Mac ou PC portable bureautique), le seul accès
               officiel passe par le streaming <strong>GeForce NOW Ultimate</strong> sur serveurs RTX 5080 (NVIDIA
-              recommande au moins 25 Mbit/s en 1080p60 et la possession du jeu sur PC).
+              recommande au moins 25 Mbit/s en 1080p60 et la possession du jeu sur PC). Vous jouez sur console,
+              Mac ou smartphone ? Consultez notre{" "}
+              <Link href="/fr/dlss-5-ps5" className="text-blue-400 hover:underline">
+                guide DLSS 5 sur PS5, PS5 Pro, Switch 2 et mobile
+              </Link>
+              .
             </p>
           </section>
 
@@ -376,7 +381,11 @@ export default function FrenchSupportedCardsPage() {
             ))}
           </section>
 
-          <section className="grid gap-3 sm:grid-cols-2">
+          <section className="grid gap-3 sm:grid-cols-3">
+            <Link href="/fr/dlss-5-ps5" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
+              <div className="mb-1 font-semibold">DLSS 5 sur PS5, Switch 2 &amp; consoles</div>
+              <p className="text-sm text-muted-foreground">Compatibilité PS5 Pro (PSSR), Switch 2, vidéos virales et GeForce NOW.</p>
+            </Link>
             <Link href="/" lang="en" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">Vérificateur interactif de GPU (anglais)</div>
               <p className="text-sm text-muted-foreground">Recherchez votre carte exacte et comparez vos fonctions DLSS.</p>
