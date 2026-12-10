@@ -116,8 +116,8 @@ export default function ComoAtivarDlss5Page() {
           Consulte as notas atuais para sua placa antes de instalar um pacote antigo encontrado na busca.
         </p>
         <p>
-          <strong>Windows 10:</strong> a NVIDIA diz que outubro de 2026 traz o último driver Game Ready para Windows 10.
-          A partir de novembro, novos drivers Game Ready e Studio exigem Windows 11. O modelo de DLSS 5 mais rápido de
+          <strong>Windows 10:</strong> a NVIDIA lista Windows 10 64 bits e Windows 11 para o Game Ready 621.47 WHQL
+          (1º de dezembro de 2026). Isso só mostra que há driver; cada jogo mantém seus próprios requisitos. O modelo de DLSS 5 mais rápido de
           outubro não precisa de download separado: ele chegou com a atualização do NBA 2K27 em 16 de outubro.
         </p>
       </section>

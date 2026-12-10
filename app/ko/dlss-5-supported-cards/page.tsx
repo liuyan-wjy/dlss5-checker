@@ -296,8 +296,9 @@ export default function KoreanSupportedCardsPage() {
             <p className="leading-relaxed text-foreground/85">
               RTX 50 그래픽카드가 있더라도 모든 게임에서 DLSS 5가 자동으로 켜지지 않습니다. 게임 자체의 공식
               패치와 NVIDIA Game Ready 드라이버(2026년 11월 기준 <strong>621.24 WHQL</strong> 이상 권장),
-              그리고 Windows 11 환경(NVIDIA는 2026년 11월부터 Game Ready 드라이버에 Windows 11을 요구)이 함께
-              갖춰져야 합니다.
+              그리고 게임이 요구하는 Windows 환경이 함께 갖춰져야 합니다. NVIDIA는 Game Ready 621.47 WHQL(2026년
+              12월 1일)의 지원 OS로 Windows 10 64비트와 Windows 11을 모두 표기하지만, 드라이버 설치가 가능하다고 해서
+              모든 게임이 Windows 10에서 DLSS 5를 지원하는 것은 아닙니다.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/85">
               <li>

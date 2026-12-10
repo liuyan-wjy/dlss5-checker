@@ -228,7 +228,7 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
         title: "Driver and Windows 10 note",
         paragraphs: [
           "616.64 WHQL was the launch driver. The newest Game Ready Driver we found on October 18 is 617.42 WHQL, released October 6, 2026. Its Game Ready list targets other new games, but any current official driver keeps the NBA 2K27 DLSS 5 path. Get it from the NVIDIA App or NVIDIA's driver page, never from a third-party download site.",
-          "If your gaming PC still runs Windows 10, plan ahead. NVIDIA has said October 2026 brings the last Game Ready Driver for Windows 10, and Game Ready and Studio drivers from November require Windows 11. Windows 10 keeps security-only driver updates, but future game fixes, including later DLSS 5 game support, may need Windows 11.",
+          "Windows 10 update (checked December 10): NVIDIA's driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026), so current drivers still install on Windows 10. That only means a driver is available. It does not promise every game will run DLSS 5 on Windows 10, so also check each game's own Windows requirement.",
         ],
       },
       {

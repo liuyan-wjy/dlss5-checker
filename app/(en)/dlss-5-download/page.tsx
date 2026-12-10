@@ -235,10 +235,10 @@ export default function Dlss5DownloadPage() {
           Check the current driver notes for your GPU before installing an older package from a search result.
         </p>
         <p>
-          <strong>Windows 10 users:</strong> NVIDIA says October 2026 brings the last Game Ready
-          Driver for Windows 10. From November, new Game Ready and Studio drivers require Windows 11,
-          while Windows 10 receives security-only driver updates. DLSS 5 already works with the
-          current drivers, but later game fixes and new DLSS 5 game support may need Windows 11.
+          <strong>Windows 10 users:</strong> NVIDIA&apos;s driver page still lists Windows 10
+          64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026), so current drivers
+          install on Windows 10. That only means a driver is available; it does not promise that
+          every game runs DLSS 5 on Windows 10, so also check the game&apos;s own Windows requirement.
         </p>
         <p>
           You do not need a separate download for NVIDIA&apos;s faster October DLSS 5 model. NVIDIA

@@ -94,7 +94,7 @@ const timelineRows = [
     date: "October 6, 2026",
     signal: "Game Ready Driver 617.42",
     meaning:
-      "The newest Game Ready Driver we found keeps the NBA 2K27 DLSS 5 path. October is also the last Game Ready month for Windows 10; drivers from November require Windows 11.",
+      "The newest Game Ready Driver we found keeps the NBA 2K27 DLSS 5 path.",
     proof: "617.42 release coverage",
     href: TECHPOWERUP_61742,
   },

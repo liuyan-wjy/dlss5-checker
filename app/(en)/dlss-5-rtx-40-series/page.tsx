@@ -221,10 +221,10 @@ export default function Dlss5Rtx40SeriesPage() {
             the status on this page stays &quot;planned&quot;.
           </p>
           <p>
-            One practical item for RTX 40 owners: NVIDIA says October 2026 brings the last
-            Game Ready Driver for Windows 10, and Game Ready drivers from November require
-            Windows 11. If RTX 40 support arrives later in a new driver, a PC still on
-            Windows 10 may not be able to install it.
+            One practical item for RTX 40 owners: NVIDIA&apos;s current Game Ready Driver
+            (621.47 WHQL, December 1, 2026) still lists Windows 10 64-bit and Windows 11. If RTX
+            40 support arrives later in a new driver, check that driver&apos;s OS list and the
+            game&apos;s own Windows requirement before relying on Windows 10.
           </p>
           <p>For community experiments, read <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">what unofficial DLSS 5 mods do and the risks they carry</Link>.</p>
         </section>

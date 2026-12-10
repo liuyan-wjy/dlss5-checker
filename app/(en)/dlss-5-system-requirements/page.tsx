@@ -103,9 +103,10 @@ export default function Dlss5SystemRequirementsPage() {
             <li><strong>Driver:</strong> NVIDIA lists 616.64 WHQL for the NBA 2K27 launch. Install a current compatible Game Ready Driver from NVIDIA, then restart if prompted. Use the <Link href="/dlss-5-download" className="text-blue-400 hover:underline">official download and setup guide</Link> for the download routes.</li>
           </ol>
           <p className="mt-4 text-sm text-muted-foreground">
-            Also meet the game publisher&apos;s CPU, RAM, storage, and Windows requirements. Plan
-            for Windows 11: NVIDIA says Game Ready drivers released from November 2026 no longer
-            support Windows 10, so future DLSS 5 game updates may need it.
+            Also meet the game publisher&apos;s CPU, RAM, storage, and Windows requirements.
+            NVIDIA&apos;s driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47
+            WHQL (December 1, 2026); a driver that installs on Windows 10 does not mean every game
+            supports DLSS 5 there.
             DLSS 5 eligibility is not a complete PC specification or a guarantee of a target frame rate.
           </p>
         </section>

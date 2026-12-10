@@ -117,7 +117,7 @@ const faqItems = [
   {
     question: "What driver and Windows version do RTX 50 cards need for DLSS 5?",
     answer:
-      "Install NVIDIA Game Ready Driver 621.24 WHQL or newer through the NVIDIA App or nvidia.com to cover all four live DLSS 5 games (NBA 2K27 started on 616.64 WHQL and Hogwarts Legacy on 621.14 WHQL). NVIDIA ended Windows 10 Game Ready Driver support after October 2026, so drivers from November 2026 onward require Windows 11.",
+      "Install NVIDIA Game Ready Driver 621.24 WHQL or newer through the NVIDIA App or nvidia.com to cover all four live DLSS 5 games (NBA 2K27 started on 616.64 WHQL and Hogwarts Legacy on 621.14 WHQL). NVIDIA's driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026). A driver being available on Windows 10 does not guarantee every game runs DLSS 5 there, so also check each game's Windows requirement.",
   },
 ];
 
@@ -553,9 +553,9 @@ export default function Dlss5Rtx50SeriesPage() {
         <section className="mb-10 space-y-4">
           <h2 className="text-2xl font-bold">What you need to turn DLSS 5 on today</h2>
           <p className="text-sm text-foreground/80 leading-relaxed">
-            Having an RTX 50 card is step one. You also need Windows 11 (NVIDIA ended Windows 10
-            Game Ready Driver support after October 2026), an up-to-date Game Ready Driver, and one
-            of the four games with an official live DLSS 5 patch. For full in-game menu paths and
+            Having an RTX 50 card is step one. You also need an up-to-date Game Ready Driver
+            (621.47 WHQL lists both Windows 10 64-bit and Windows 11; each game still sets its own
+            Windows requirement), and one of the four games with an official live DLSS 5 patch. For full in-game menu paths and
             greyed-out fixes, open the{" "}
             <Link href="/dlss-5-download" className="text-blue-400 hover:underline">
               DLSS 5 setup and driver guide
@@ -642,7 +642,7 @@ export default function Dlss5Rtx50SeriesPage() {
             >
               <div className="font-semibold mb-1">DLSS 5 system requirements</div>
               <p className="text-sm text-muted-foreground">
-                Drivers, Windows 11 cutoff, GeForce NOW cloud rigs, and full FPS impact notes.
+                Drivers, Windows support, GeForce NOW cloud rigs, and full FPS impact notes.
               </p>
             </Link>
             <Link

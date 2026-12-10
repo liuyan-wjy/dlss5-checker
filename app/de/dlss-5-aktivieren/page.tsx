@@ -96,7 +96,7 @@ const faqs = [
   {
     question: "Welchen NVIDIA-Treiber brauche ich für DLSS 5?",
     answer:
-      "Mit dem Game-Ready-Treiber 621.24 WHQL (oder neuer) deckst du alle vier aktuellen DLSS-5-Spiele ab: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet. Unter Windows 10 endet der Game-Ready-Support laut NVIDIA ab November 2026; für neue Treiber ist Windows 11 erforderlich.",
+      "Mit dem Game-Ready-Treiber 621.24 WHQL (oder neuer) deckst du alle vier aktuellen DLSS-5-Spiele ab: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet. NVIDIA führt für den Game-Ready-Treiber 621.47 WHQL (1. Dezember 2026) Windows 10 64-Bit und Windows 11; ob ein Spiel DLSS 5 unter Windows 10 unterstützt, hängt zusätzlich von dessen eigenen Systemanforderungen ab.",
   },
   {
     question: "Gibt es eine DLSS-5-APK für Android oder einen Download für PS5 und Mac?",
@@ -299,10 +299,11 @@ export default function GermanSetupPage() {
         </section>
 
         <section className="mb-10 space-y-3 rounded-xl border border-border bg-card/40 p-5">
-          <h2 className="text-xl font-bold">Windows 11, GeForce NOW und inoffizielle Downloads</h2>
+          <h2 className="text-xl font-bold">Windows, GeForce NOW und inoffizielle Downloads</h2>
           <p className="text-sm leading-relaxed text-foreground/85">
-            Beachte zwei praktische Hinweise: Erstens hat NVIDIA angekündigt, dass Game-Ready-Treiber ab
-            November 2026 Windows 11 voraussetzen. Zweitens solltest du niemals Dateien von fremden
+            Beachte zwei praktische Hinweise: Erstens nennt NVIDIA für den aktuellen Game-Ready-Treiber
+            621.47 WHQL Windows 10 64-Bit und Windows 11; ein verfügbarer Treiber heißt aber nicht, dass
+            jedes Spiel DLSS 5 unter Windows 10 unterstützt. Zweitens solltest du niemals Dateien von fremden
             Seiten laden, die einen „DLSS 5 Standalone Download“ oder „DLSS 5 für alle Grafikkarten“
             versprechen. Wer eine RTX 40, RTX 30,{" "}
             <Link href="/de/dlss-5-amd" className="text-blue-400 hover:underline">

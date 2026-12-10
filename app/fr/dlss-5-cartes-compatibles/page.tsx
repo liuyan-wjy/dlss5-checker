@@ -298,8 +298,9 @@ export default function FrenchSupportedCardsPage() {
             <p className="leading-relaxed text-foreground/85">
               Posséder une RTX 50 ne suffit pas à activer DLSS 5 dans toute votre bibliothèque : le jeu doit avoir
               reçu son patch officiel et votre PC doit disposer d&apos;un pilote NVIDIA Game Ready récent
-              (<strong>621.24 WHQL</strong> ou plus récent pour couvrir l&apos;ensemble des quatre jeux actifs) sous
-              Windows 11.
+              (<strong>621.24 WHQL</strong> ou plus récent pour couvrir l&apos;ensemble des quatre jeux actifs). NVIDIA
+              indique Windows 10 64 bits et Windows 11 pour le pilote 621.47 WHQL (1er décembre 2026), mais chaque
+              jeu garde ses propres exigences Windows.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/85">
               <li>

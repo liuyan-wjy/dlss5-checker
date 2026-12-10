@@ -128,9 +128,9 @@ export default function PtDlss5RequisitosPage() {
           </p>
           <p className="mt-3 text-foreground/80 leading-relaxed">
             Notebooks RTX Spark também entraram na lista em outubro. Se o seu PC ainda usa
-            Windows 10, atenção: a NVIDIA diz que outubro de 2026 traz o último driver Game Ready
-            para Windows 10, e os drivers Game Ready a partir de novembro exigem Windows 11. O
-            driver mais recente que encontramos em 18 de outubro é o 617.42 WHQL (6 de outubro).
+            Windows 10: a página de drivers da NVIDIA lista Windows 10 64 bits e Windows 11 para o
+            Game Ready 621.47 WHQL (1º de dezembro de 2026). Ter driver disponível não garante que
+            todo jogo suporte DLSS 5 no Windows 10, então confira também os requisitos de cada jogo.
           </p>
         </section>
 
