@@ -18,6 +18,8 @@ interface UpgradeOptionsCardProps {
   heading?: string;
   showCloudOption?: boolean;
   featuredLinks?: RetailerLink[];
+  /** Anchor target for in-page "jump to options" links. */
+  id?: string;
 }
 
 const DEFAULT_RTX50_TARGET: Pick<GPU, "id" | "name"> = {
@@ -32,6 +34,7 @@ export default function UpgradeOptionsCard({
   heading,
   showCloudOption = true,
   featuredLinks = [],
+  id,
 }: UpgradeOptionsCardProps) {
   const isConfirmed = gpu.dlss5_support === "confirmed";
   const targetGpu = isConfirmed ? gpu : DEFAULT_RTX50_TARGET;
@@ -92,8 +95,9 @@ export default function UpgradeOptionsCard({
 
   return (
     <aside
+      id={id}
       aria-label={cardHeading}
-      className="mt-5 rounded-xl border border-border bg-card/60 p-4 sm:p-5 text-left"
+      className="mt-5 scroll-mt-20 rounded-xl border border-border bg-card/60 p-4 sm:p-5 text-left"
     >
       <p className="text-sm font-semibold text-foreground">{cardHeading}</p>
       <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{cardBody}</p>

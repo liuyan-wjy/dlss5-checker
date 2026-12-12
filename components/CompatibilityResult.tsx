@@ -77,6 +77,16 @@ export default function CompatibilityResult({ gpu }: CompatibilityResultProps) {
           {/* Summary */}
           <p className="text-foreground/80 mb-5 leading-relaxed">{gpu.summary}</p>
 
+          {/* On phones the upgrade options sit more than a screen below the verdict. */}
+          <a
+            href="#upgrade-options"
+            className="-mt-3 mb-4 inline-flex min-h-11 items-center text-sm font-medium text-blue-400 hover:underline"
+          >
+            {gpu.dlss5_support === "confirmed"
+              ? `Check ${gpu.name.replace(/^NVIDIA GeForce\s+/i, "")} pricing ↓`
+              : "See cloud and RTX 50 options ↓"}
+          </a>
+
           {/* DLSS 5 status */}
           {gpu.dlss5_features.length > 0 && (
             <div className="mb-4">
@@ -192,6 +202,7 @@ export default function CompatibilityResult({ gpu }: CompatibilityResultProps) {
               />
             )}
             <UpgradeOptionsCard
+              id="upgrade-options"
               gpu={gpu}
               placement={`checker:${gpu.id}`}
               showCloudOption={gpu.dlss5_support !== "confirmed"}
