@@ -241,8 +241,8 @@ export default function FrenchSetupGuidePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:py-12">
-        <nav aria-label="Fil d'Ariane" className="mb-6 text-sm text-muted-foreground">
+      <main className="mx-auto max-w-4xl px-4 py-7 sm:py-9">
+        <nav aria-label="Fil d'Ariane" className="mb-4 text-sm text-muted-foreground">
           <Link href="/fr/dlss-5-cartes-compatibles" className="hover:text-foreground">
             DLSS 5 (Français)
           </Link>
@@ -251,8 +251,8 @@ export default function FrenchSetupGuidePage() {
         </nav>
 
         {/* Answer-First Hero */}
-        <header className="mb-8">
-          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <header className="mb-5">
+          <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-emerald-300">
               Guide officiel vérifié · Pilote 621.24 WHQL+
             </span>
@@ -263,7 +263,7 @@ export default function FrenchSetupGuidePage() {
           <h1 className="text-3xl font-extrabold tracking-[-0.022em] text-foreground [text-wrap:balance] sm:text-4xl">
             Comment télécharger et activer DLSS 5 sur PC
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
+          <p className="mt-3 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
             <strong>Il n&apos;existe aucun installateur indépendant ni fichier APK officiel pour télécharger DLSS 5.</strong>{" "}
             Pour l&apos;activer officiellement sur PC Windows, trois conditions suffisent : une carte{" "}
             <strong>GeForce RTX 50</strong> (ou PC portable RTX Spark), le pilote{" "}
@@ -273,24 +273,24 @@ export default function FrenchSetupGuidePage() {
           </p>
 
           {/* 3-Fact Summary Strip */}
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-emerald-300">Où le « télécharger »</p>
-              <p className="mt-1 text-lg font-bold text-foreground">NVIDIA App / nvidia.fr</p>
+              <p className="mt-0.5 text-base font-bold text-foreground">NVIDIA App / nvidia.fr</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Pilote Game Ready 621.24 WHQL+ + mise à jour officielle du jeu.
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-blue-300">Où l&apos;activer</p>
-              <p className="mt-1 text-lg font-bold text-foreground">Dans le menu du jeu</p>
+              <p className="mt-0.5 text-base font-bold text-foreground">Dans le menu du jeu</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 Pas d&apos;interrupteur global dans NVIDIA App (raccourcis F9 / Shift+Alt+B).
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-amber-300">Sans carte RTX 50</p>
-              <p className="mt-1 text-lg font-bold text-foreground">GeForce NOW Ultimate</p>
+              <p className="mt-0.5 text-base font-bold text-foreground">GeForce NOW Ultimate</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 21,99 €/mois sur serveurs européens RTX 5080 (aucun mod requis).
               </p>
@@ -298,13 +298,13 @@ export default function FrenchSetupGuidePage() {
           </div>
 
           {/* Jump Navigation */}
-          <nav aria-label="Sommaire de la page" className="mt-5 flex flex-wrap gap-2 text-xs">
+          <nav aria-label="Sommaire de la page" className="mt-4 flex flex-wrap gap-2 text-xs">
             {[
-              { href: "#assistant", label: "Assistant interactif" },
-              { href: "#chaine-officielle", label: "Officiel vs faux fichiers" },
-              { href: "#jeux-menus", label: "4 jeux & raccourcis" },
-              { href: "#depannage", label: "Dépannage option grisée" },
-              { href: "#faux-fichiers", label: "Risques mods / APK" },
+              { href: "#assistant", label: "Assistant" },
+              { href: "#chaine-officielle", label: "Officiel vs faux" },
+              { href: "#jeux-menus", label: "4 jeux & menus" },
+              { href: "#depannage", label: "Dépannage" },
+              { href: "#faux-fichiers", label: "Risques mods" },
               { href: "#alternatives", label: "Cloud & RTX 50" },
               { href: "#faq", label: "FAQ" },
             ].map((item) => (
@@ -394,28 +394,28 @@ export default function FrenchSetupGuidePage() {
 
             {/* Mobile Vertical Pipeline Diagram */}
             <div className="space-y-2.5 sm:hidden">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              <p className="text-xs font-bold text-emerald-300">
                 Circuit officiel NVIDIA (0 € · Sécurisé)
               </p>
               <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3">
-                <p className="text-[11px] font-bold text-emerald-200">ÉTAPE 1 · MATÉRIEL</p>
+                <p className="text-xs font-bold text-emerald-200">Étape 1 · Matériel</p>
                 <p className="text-sm font-bold text-foreground">RTX 50 ou RTX Spark</p>
                 <p className="text-xs text-muted-foreground">Desktop, PC portable ou GeForce NOW Ultimate</p>
               </div>
               <p className="text-center text-xs font-bold text-emerald-400" aria-hidden="true">↓</p>
               <div className="rounded-xl border border-blue-500/40 bg-blue-500/10 p-3">
-                <p className="text-[11px] font-bold text-blue-200">ÉTAPE 2 · PILOTE</p>
+                <p className="text-xs font-bold text-blue-200">Étape 2 · Pilote</p>
                 <p className="text-sm font-bold text-foreground">Game Ready 621.24 WHQL+</p>
                 <p className="text-xs text-muted-foreground">Via NVIDIA App ou nvidia.fr uniquement</p>
               </div>
               <p className="text-center text-xs font-bold text-blue-400" aria-hidden="true">↓</p>
               <div className="rounded-xl border border-emerald-500/50 bg-emerald-500/15 p-3">
-                <p className="text-[11px] font-bold text-emerald-200">ÉTAPE 3 · EN JEU</p>
+                <p className="text-xs font-bold text-emerald-200">Étape 3 · En jeu</p>
                 <p className="text-sm font-bold text-foreground">Menu Neural Rendering</p>
                 <p className="text-xs text-muted-foreground">4 jeux live (raccourcis F9 / Shift+Alt+B)</p>
               </div>
               <div className="mt-3 border-t border-white/10 pt-3 space-y-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-red-300">
+                <p className="text-xs font-bold text-red-300">
                   À éviter sur Google
                 </p>
                 <div className="rounded-xl border border-red-500/35 bg-red-500/10 p-3">

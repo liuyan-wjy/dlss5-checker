@@ -242,7 +242,7 @@ export default function Dlss5CostCalculator() {
     <section
       id="calculator"
       aria-labelledby="calculator-heading"
-      className="my-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7"
+      className="my-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -282,7 +282,7 @@ export default function Dlss5CostCalculator() {
                   <SetupIcon kind={item.icon} />
                   <span>{item.label}</span>
                 </span>
-                <span className="mt-0.5 text-[11px] text-muted-foreground">{item.shortHint}</span>
+                <span className="mt-0.5 text-xs text-muted-foreground">{item.shortHint}</span>
               </button>
             );
           })}
@@ -312,7 +312,7 @@ export default function Dlss5CostCalculator() {
                     }`}
                   >
                     <span className="text-sm font-bold tabular-nums">{RESOLUTION_TARGETS[res].label}</span>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {RESOLUTION_TARGETS[res].primaryGpu.shortName}
                     </span>
                   </button>
@@ -322,7 +322,7 @@ export default function Dlss5CostCalculator() {
 
             {setup !== "console" && setup !== "mac-mobile" && (
               <div className="mt-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Optional: Estimated resale / trade-in of old GPU
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -629,7 +629,7 @@ export default function Dlss5CostCalculator() {
                 </a>
               )}
             </div>
-            <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
               Affiliate disclosure: As an Amazon Associate we earn from qualifying purchases at no extra cost to you. Need model-by-model VRAM tiers? See our{" "}
               <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
                 RTX 50 Series DLSS 5 buyer guide

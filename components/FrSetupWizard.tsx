@@ -177,7 +177,7 @@ export default function FrSetupWizard() {
     <section
       id="assistant"
       aria-labelledby="assistant-heading"
-      className="my-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7"
+      className="my-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -217,7 +217,7 @@ export default function FrSetupWizard() {
                 }`}
               >
                 <span className="text-xs font-semibold leading-snug">{opt.label}</span>
-                <span className="mt-0.5 text-[11px] text-muted-foreground">{opt.tag}</span>
+                <span className="mt-0.5 text-xs text-muted-foreground">{opt.tag}</span>
               </button>
             );
           })}
@@ -226,7 +226,7 @@ export default function FrSetupWizard() {
 
       {/* Step 2: Game */}
       <div className="mt-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-semibold text-muted-foreground">
           2. Jeu dans lequel vous voulez activer DLSS 5
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -324,19 +324,19 @@ export default function FrSetupWizard() {
 
             <dl className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-black/30 p-3.5">
-                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                <dt className="text-xs font-medium text-muted-foreground">
                   Pilote minimal
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-foreground">{gameData.driver}</dd>
               </div>
               <div className="rounded-xl bg-black/30 p-3.5">
-                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                <dt className="text-xs font-medium text-muted-foreground">
                   Menu dans le jeu
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-blue-300">{gameData.menu}</dd>
               </div>
               <div className="rounded-xl bg-black/30 p-3.5">
-                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                <dt className="text-xs font-medium text-muted-foreground">
                   Raccourci avant / après
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
@@ -468,7 +468,7 @@ export default function FrSetupWizard() {
                 </a>
               )}
             </div>
-            <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
               Transparence : liens affiliés Amazon.fr susceptibles de générer une commission sans surcoût pour vous.
             </p>
           </div>

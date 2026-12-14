@@ -12,7 +12,7 @@ import { OG_IMAGE_EN } from "@/lib/og-image";
 const PAGE_URL = "https://www.dlss5.net/dlss-5-price";
 const TITLE = "DLSS 5 Price & Real Cost: Is It Free? GPU & Cloud Breakdown";
 const DESCRIPTION =
-  "NVIDIA DLSS 5 software is free ($0). Compare real costs: GeForce NOW Ultimate ($19.99/mo), RTX 5050–5090 MSRPs ($249–$1,999), break-even math, and mod traps.";
+  "The real DLSS 5 price is $0 for software. Compare GeForce NOW Ultimate ($19.99/mo), RTX 5050–5090 MSRPs ($249–$1,999), break-even math, and paid-mod traps.";
 const PUBLISHED = "2026-12-14";
 const REVIEWED = "2026-12-14";
 
@@ -294,8 +294,8 @@ export default function Dlss5PricePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:py-12">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+      <main className="mx-auto max-w-4xl px-4 py-7 sm:py-9">
+        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground">
             DLSS 5 Checker
           </Link>
@@ -308,8 +308,8 @@ export default function Dlss5PricePage() {
         </nav>
 
         {/* Answer-First Hero */}
-        <header className="mb-8">
-          <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <header className="mb-5">
+          <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-emerald-300">
               Software Cost: $0 Free
             </span>
@@ -320,36 +320,36 @@ export default function Dlss5PricePage() {
           <h1 className="text-3xl font-extrabold tracking-[-0.022em] text-foreground [text-wrap:balance] sm:text-4xl">
             DLSS 5 Price &amp; Real Cost: Is It Free or Paid?
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
-            <strong>NVIDIA DLSS 5 software is 100% free ($0)</strong> — NVIDIA charges no license, upgrade
-            fee, or standalone purchase for 3D-Guided Neural Rendering. Your real out-of-pocket cost is the
-            hardware or cloud path required to run it: <strong>$0</strong> if you already own a GeForce RTX 50
-            PC, <strong>$19.99/month</strong> via GeForce NOW Ultimate, or{" "}
-            <strong>$249–$1,999 official US launch MSRP</strong> for an RTX 50 desktop graphics card.
+          <p className="mt-3 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
+            <strong>The official DLSS 5 price is $0</strong> — NVIDIA DLSS 5 software is 100% free, with
+            no license, upgrade fee, or standalone purchase for 3D-Guided Neural Rendering. Your real
+            out-of-pocket cost is the hardware or cloud path required to run it: <strong>$0</strong> if
+            you already own a GeForce RTX 50 PC, <strong>$19.99/month</strong> via GeForce NOW Ultimate,
+            or <strong>$249–$1,999 official US launch MSRP</strong> for an RTX 50 desktop graphics card.
           </p>
 
           {/* 3-Tier Real-Cost Strip */}
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-3.5">
               <p className="text-xs font-medium text-emerald-300/90">1. Official Software</p>
-              <p className="mt-1 text-3xl font-extrabold text-emerald-300 tabular-nums">$0</p>
+              <p className="mt-0.5 text-2xl font-extrabold text-emerald-300 tabular-nums">$0</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 Included in Game Ready Driver 621.24 WHQL+ and supported game patches.
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-foreground/80">2. Cheapest Non-RTX 50 Path</p>
-              <p className="mt-1 text-3xl font-extrabold text-foreground tabular-nums">
-                $19.99<span className="text-base font-semibold text-muted-foreground">/mo</span>
+              <p className="mt-0.5 text-2xl font-extrabold text-foreground tabular-nums">
+                $19.99<span className="text-sm font-semibold text-muted-foreground">/mo</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 GeForce NOW Ultimate (RTX 5080 cloud rigs, 100h/mo cap, €21.99/mo in EU).
               </p>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-foreground/80">3. Local GPU Entry</p>
-              <p className="mt-1 text-3xl font-extrabold text-blue-300 tabular-nums">
-                $249<span className="text-base font-semibold text-muted-foreground">+ MSRP</span>
+              <p className="mt-0.5 text-2xl font-extrabold text-blue-300 tabular-nums">
+                $249<span className="text-sm font-semibold text-muted-foreground">+ MSRP</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                 RTX 5050 ($249) / RTX 5060 ($299) for 1080p; RTX 5060 Ti 16GB ($429) for 1440p.
@@ -358,14 +358,14 @@ export default function Dlss5PricePage() {
           </div>
 
           {/* Quick Jump Navigation */}
-          <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2 text-xs">
+          <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-2 text-xs">
             {[
-              { href: "#calculator", label: "Break-Even Calculator" },
-              { href: "#gpu-ladder", label: "MSRP vs VRAM Ladder" },
-              { href: "#price-matrix", label: "Full GPU & Cloud Table" },
-              { href: "#fps-cost", label: "Dollar vs FPS Cost" },
-              { href: "#myths", label: "3 Paid-Mod Traps" },
-              { href: "#hidden-costs", label: "Free-to-Play Shortcut" },
+              { href: "#calculator", label: "Calculator" },
+              { href: "#gpu-ladder", label: "VRAM Ladder" },
+              { href: "#price-matrix", label: "Price Table" },
+              { href: "#fps-cost", label: "FPS vs $ Cost" },
+              { href: "#myths", label: "Paid-Mod Traps" },
+              { href: "#hidden-costs", label: "$0 F2P Test" },
               { href: "#faq", label: "FAQ" },
             ].map((item) => (
               <a
@@ -619,7 +619,7 @@ export default function Dlss5PricePage() {
           </p>
 
           <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-semibold text-muted-foreground">
               Published NBA 2K27 Launch Benchmarks (September Model, Before October Speedup)
             </p>
             {fpsBenchmarks.map((row) => {
@@ -643,7 +643,7 @@ export default function Dlss5PricePage() {
                       style={{ width: `${onWidth}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {row.settings}.{" "}
                     <a
                       href={row.url}
@@ -719,7 +719,7 @@ export default function Dlss5PricePage() {
                   <Link href={item.href} className="font-bold text-foreground hover:text-blue-400">
                     {item.game} →
                   </Link>
-                  <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${item.badge}`}>
+                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${item.badge}`}>
                     {item.priceType}
                   </span>
                 </div>
