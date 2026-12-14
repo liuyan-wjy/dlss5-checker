@@ -1,0 +1,479 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Clipboard,
+  Cloud,
+  ExternalLink,
+  ShieldAlert,
+  Sliders,
+} from "lucide-react";
+import {
+  getGeForceNowLink,
+  getGpuRetailerLinks,
+  linkRel,
+  trackRetailerClick,
+} from "@/lib/affiliates";
+import { trackAnalyticsEvent } from "@/lib/analytics";
+
+type HardwareChoice = "rtx-50" | "rtx-40" | "rtx-30-old" | "amd-intel" | "console-mobile";
+type GameChoice = "hogwarts" | "nba2k27" | "warthunder" | "wwm" | "other";
+type IssueChoice = "first-setup" | "missing-greyed" | "fps-drop" | "laptop-igpu";
+
+const HARDWARE_OPTIONS: Array<{ id: HardwareChoice; label: string; tag: string }> = [
+  { id: "rtx-50", label: "RTX 50 / RTX Spark", tag: "Local officiel" },
+  { id: "rtx-40", label: "RTX 40 (4060–4090)", tag: "Planifié" },
+  { id: "rtx-30-old", label: "RTX 30 / 20 / GTX", tag: "Cloud requis" },
+  { id: "amd-intel", label: "AMD Radeon / Intel", tag: "Cloud requis" },
+  { id: "console-mobile", label: "PS5 / Xbox / Mac / Mobile", tag: "Cloud requis" },
+];
+
+const GAME_OPTIONS: Record<
+  GameChoice,
+  {
+    label: string;
+    live: boolean;
+    driver: string;
+    menu: string;
+    hotkey: string;
+    gfnConfirmed: boolean;
+    note: string;
+  }
+> = {
+  hogwarts: {
+    label: "Hogwarts Legacy",
+    live: true,
+    driver: "621.14 WHQL ou plus récent (621.24+ recommandé)",
+    menu: "Game Settings → Display Settings → Upscale Type : NVIDIA DLSS → Neural Rendering",
+    hotkey: "Shift+Alt+B",
+    gfnConfirmed: true,
+    note: "L'option Neural Rendering reste grisée tant que « Upscale Type » n'est pas réglé sur NVIDIA DLSS.",
+  },
+  nba2k27: {
+    label: "NBA 2K27",
+    live: true,
+    driver: "616.64 WHQL ou plus récent (621.24+ recommandé)",
+    menu: "Features → Video Settings → DLSS Neural Rendering",
+    hotkey: "F9",
+    gfnConfirmed: true,
+    note: "Premier jeu lancé (3 sept. 2026), mis à jour le 16 octobre avec le modèle plus rapide (~50 % de coût GPU en moins).",
+  },
+  warthunder: {
+    label: "War Thunder",
+    live: true,
+    driver: "Pilote Game Ready à jour (621.24 WHQL+ recommandé)",
+    menu: "Mettre à jour vers Eagle's Shadow → Options graphiques → Neural Rendering",
+    hotkey: "Non documenté (interrupteur menu)",
+    gfnConfirmed: false,
+    note: "Gratuit (Free-to-Play) sur PC ; idéal pour tester DLSS 5 en local sur RTX 50. GeForce NOW Ultimate non confirmé séparément pour ce titre.",
+  },
+  wwm: {
+    label: "Where Winds Meet",
+    live: true,
+    driver: "621.24 WHQL ou plus récent",
+    menu: "Patch du 24 nov. 2026 (Europe) → Paramètres graphiques → DLSS 5 Neural Rendering",
+    hotkey: "Interrupteur & curseurs personnalisés en jeu",
+    gfnConfirmed: true,
+    note: "Gratuit (Free-to-Play) ; disponible en local sur RTX 50 / RTX Spark et en streaming sur GeForce NOW Ultimate.",
+  },
+  other: {
+    label: "Autre jeu PC",
+    live: false,
+    driver: "Aucune activation officielle globale",
+    menu: "DLSS 5 exige une intégration native par les développeurs du jeu",
+    hotkey: "Indisponible",
+    gfnConfirmed: false,
+    note: "NVIDIA App ne force pas DLSS 5 dans les jeux non patchés. Vérifiez notre suivi des jeux annoncés avant d'installer un mod tiers.",
+  },
+};
+
+const ISSUE_OPTIONS: Array<{ id: IssueChoice; label: string }> = [
+  { id: "missing-greyed", label: "Option absente / grisée" },
+  { id: "first-setup", label: "Première installation" },
+  { id: "fps-drop", label: "Chute de FPS" },
+  { id: "laptop-igpu", label: "PC portable (GPU intégré)" },
+];
+
+const CHECKLIST_ITEMS = [
+  { id: "gpu", label: "Carte GeForce RTX 50 ou RTX Spark reconnue dans Windows" },
+  { id: "driver", label: "Pilote officiel NVIDIA Game Ready 621.24 WHQL (ou plus récent) installé" },
+  { id: "patch", label: "Jeu mis à jour (Steam / Epic / lanceur officiel) à la dernière version" },
+  { id: "upscaler", label: "Upscaler NVIDIA DLSS activé dans le menu vidéo avant Neural Rendering" },
+] as const;
+
+export default function FrSetupWizard() {
+  const [hardware, setHardware] = useState<HardwareChoice>("rtx-50");
+  const [game, setGame] = useState<GameChoice>("hogwarts");
+  const [issue, setIssue] = useState<IssueChoice>("missing-greyed");
+  const [checkedSteps, setCheckedSteps] = useState<string[]>(["gpu"]);
+  const [copied, setCopied] = useState(false);
+
+  const gameData = GAME_OPTIONS[game];
+  const isLocalReady = hardware === "rtx-50" && gameData.live;
+  const isRtx40 = hardware === "rtx-40";
+  const gfnLink = getGeForceNowLink("fr");
+  const rtx5060TiLink = getGpuRetailerLinks(
+    { id: "rtx-5060-ti", name: "NVIDIA GeForce RTX 5060 Ti" },
+    "fr",
+  )[0];
+  const rtx5070Link = getGpuRetailerLinks(
+    { id: "rtx-5070", name: "NVIDIA GeForce RTX 5070" },
+    "fr",
+  )[0];
+
+  function emitInteract(step: string, value: string) {
+    trackAnalyticsEvent("FR Setup Wizard", "fr_setup_wizard_interact", {
+      step,
+      value,
+      hardware,
+      game,
+    });
+  }
+
+  function toggleStep(id: string) {
+    setCheckedSteps((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  }
+
+  async function handleCopySummary() {
+    const summary = [
+      `DLSS 5 — ${gameData.label}`,
+      `Pilote requis : ${gameData.driver}`,
+      `Chemin menu : ${gameData.menu}`,
+      `Raccourci : ${gameData.hotkey}`,
+      `Source : https://www.dlss5.net/fr/comment-activer-dlss-5`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      emitInteract("copy_checklist", game);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted contexts.
+    }
+  }
+
+  const issueAdvice: Record<IssueChoice, string> = {
+    "first-setup":
+      "Installez le pilote 621.24 WHQL (ou plus récent) via NVIDIA App ou nvidia.fr, mettez le jeu à jour via son lanceur, puis activez Neural Rendering directement dans les options graphiques du jeu.",
+    "missing-greyed":
+      game === "hogwarts"
+        ? "Dans Hogwarts Legacy, l'interrupteur Neural Rendering reste grisé tant que « Upscale Type » n'est pas réglé sur NVIDIA DLSS. Sélectionnez NVIDIA DLSS, appliquez, puis redémarrez le jeu."
+        : "Vérifiez dans l'ordre : (1) le jeu figure bien parmi les 4 titres live, (2) la mise à jour est terminée, (3) votre pilote est bien en 621.24 WHQL+, et (4) l'upscaler NVIDIA DLSS est actif dans le menu.",
+    "fps-drop":
+      "C'est le comportement normal du rendu neuronal : il améliore l'éclairage et les matériaux mais consomme du temps GPU. Associez-le à DLSS Super Resolution (Équilibré ou Performance) et au Multi Frame Generation de votre RTX 50.",
+    "laptop-igpu":
+      "Sur PC portable RTX 50, Windows lance parfois le jeu sur le chipset graphique intégré. Ouvrez Paramètres Windows → Système → Écran → Graphiques, attribuez le jeu sur « Hautes performances (RTX 50) » ou activez le mode dGPU / MUX Switch.",
+  };
+
+  const progressPct = Math.round((checkedSteps.length / CHECKLIST_ITEMS.length) * 100);
+
+  return (
+    <section
+      id="assistant"
+      aria-labelledby="assistant-heading"
+      className="my-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7"
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            Diagnostic interactif (30 secondes)
+          </p>
+          <h2 id="assistant-heading" className="mt-1 text-2xl font-bold tracking-tight text-foreground">
+            Assistant d&apos;activation &amp; dépannage DLSS 5
+          </h2>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Sélectionnez votre matériel et votre jeu pour obtenir le chemin exact
+        </p>
+      </div>
+
+      {/* Step 1: Hardware */}
+      <div className="mt-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          1. Votre matériel actuel
+        </p>
+        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {HARDWARE_OPTIONS.map((opt) => {
+            const active = hardware === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setHardware(opt.id);
+                  emitInteract("hardware", opt.id);
+                }}
+                className={`flex min-h-12 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
+                  active
+                    ? "border-emerald-400/60 bg-emerald-500/12 text-foreground"
+                    : "border-white/10 bg-white/[0.02] text-foreground/85 [@media(hover:hover)]:hover:border-white/25"
+                }`}
+              >
+                <span className="text-xs font-semibold leading-snug">{opt.label}</span>
+                <span className="mt-0.5 text-[11px] text-muted-foreground">{opt.tag}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Step 2: Game */}
+      <div className="mt-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          2. Jeu dans lequel vous voulez activer DLSS 5
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {(Object.keys(GAME_OPTIONS) as GameChoice[]).map((key) => {
+            const item = GAME_OPTIONS[key];
+            const active = game === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setGame(key);
+                  emitInteract("game", key);
+                }}
+                className={`min-h-11 rounded-xl border px-3.5 text-xs font-semibold transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
+                  active
+                    ? "border-blue-400/60 bg-blue-500/15 text-blue-200"
+                    : "border-white/10 bg-white/[0.02] text-foreground/80 [@media(hover:hover)]:hover:border-white/25"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Step 3: Symptom (only when RTX 50 + live game) */}
+      {isLocalReady && (
+        <div className="mt-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            3. Situation rencontrée
+          </p>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {ISSUE_OPTIONS.map((opt) => {
+              const active = issue === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setIssue(opt.id);
+                    emitInteract("issue", opt.id);
+                  }}
+                  className={`min-h-11 rounded-xl border px-3 py-2 text-xs font-semibold transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
+                    active
+                      ? "border-amber-400/60 bg-amber-500/12 text-amber-200"
+                      : "border-white/10 bg-white/[0.02] text-muted-foreground [@media(hover:hover)]:hover:text-foreground"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Output Diagnostic Card */}
+      <div className="mt-6 rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+        {isLocalReady ? (
+          <>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+                <div>
+                  <p className="text-base font-bold text-foreground">
+                    Activation locale prête — {gameData.label} sur RTX 50 / RTX Spark
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {issueAdvice[issue]}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-background px-3.5 text-xs font-semibold text-foreground transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] [@media(hover:hover)]:hover:border-blue-400"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                    <span>Récapitulatif copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Clipboard className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copier le chemin menu</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl bg-black/30 p-3.5">
+                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Pilote minimal
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-foreground">{gameData.driver}</dd>
+              </div>
+              <div className="rounded-xl bg-black/30 p-3.5">
+                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Menu dans le jeu
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-blue-300">{gameData.menu}</dd>
+              </div>
+              <div className="rounded-xl bg-black/30 p-3.5">
+                <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Raccourci avant / après
+                </dt>
+                <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
+                  {gameData.hotkey}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{gameData.note}</p>
+
+            {/* Interactive verification checklist */}
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <div className="flex items-center justify-between gap-2">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground/90">
+                  <Sliders className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
+                  <span>Liste de contrôle avant de lancer le jeu</span>
+                </p>
+                <span className="text-xs font-bold text-emerald-300 tabular-nums">
+                  {checkedSteps.length}/{CHECKLIST_ITEMS.length} vérifiés ({progressPct}%)
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-emerald-400 transition-transform duration-200 origin-left"
+                  style={{ transform: `scaleX(${checkedSteps.length / CHECKLIST_ITEMS.length})` }}
+                />
+              </div>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                {CHECKLIST_ITEMS.map((step) => {
+                  const done = checkedSteps.includes(step.id);
+                  return (
+                    <label
+                      key={step.id}
+                      className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                        done
+                          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-100"
+                          : "border-white/10 bg-white/[0.02] text-muted-foreground"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={done}
+                        onChange={() => toggleStep(step.id)}
+                        className="h-4 w-4 shrink-0 rounded accent-emerald-400"
+                      />
+                      <span>{step.label}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          </>
+        ) : hardware === "rtx-50" && !gameData.live ? (
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+            <div>
+              <p className="text-base font-bold text-foreground">
+                Votre RTX 50 est prête, mais ce jeu n&apos;a pas encore de patch DLSS 5 officiel
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {gameData.note} Pour tester DLSS 5 dès aujourd&apos;hui sans frais supplémentaires, essayez{" "}
+                <strong>War Thunder</strong> ou <strong>Where Winds Meet</strong> (tous deux gratuits en
+                Free-to-Play) ou consultez la{" "}
+                <Link href="/dlss-5-games" lang="en" className="text-blue-400 hover:underline">
+                  liste complète des jeux DLSS 5 (en anglais)
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <div className="flex items-start gap-3">
+              <ShieldAlert
+                className={`mt-0.5 h-5 w-5 shrink-0 ${isRtx40 ? "text-amber-400" : "text-red-400"}`}
+                aria-hidden="true"
+              />
+              <div>
+                <p className="text-base font-bold text-foreground">
+                  {isRtx40
+                    ? "RTX 40 : aucun bouton DLSS 5 local pour l'instant (support planifié sans date)"
+                    : "Pas d'activation locale officielle sur ce matériel — ne téléchargez aucun faux « .exe »"}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {isRtx40
+                    ? "NVIDIA a annoncé le support de la série RTX 40 après l'optimisation RTX 50, sans date publique au 14 décembre 2026. Vos fonctions DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent actives. Pour tester DLSS 5 tout de suite sans changer de carte, passez par GeForce NOW Ultimate (21,99 €/mois)."
+                    : "Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne proviennent pas de NVIDIA et exposent à des risques de malwares ou de sanctions anti-triche. Le seul accès officiel sans acheter de RTX 50 est le streaming cloud GeForce NOW Ultimate (serveurs européens RTX 5080, 21,99 €/mois)."}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a
+                href={gfnLink.href}
+                target="_blank"
+                rel={linkRel(gfnLink.isAffiliate)}
+                onClick={() => trackRetailerClick(gfnLink.id, "fr-setup-wizard", gfnLink.isAffiliate)}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-emerald-200 transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-emerald-400"
+              >
+                <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Essayer via GeForce NOW Ultimate (21,99 €/mois)</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              {rtx5060TiLink && (
+                <a
+                  href={rtx5060TiLink.href}
+                  target="_blank"
+                  rel={linkRel(rtx5060TiLink.isAffiliate)}
+                  onClick={() =>
+                    trackRetailerClick(rtx5060TiLink.id, "fr-setup-wizard", rtx5060TiLink.isAffiliate)
+                  }
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-background px-4 py-2 text-xs font-semibold text-foreground transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-blue-400"
+                >
+                  <span>{rtx5060TiLink.label}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+              {rtx5070Link && (
+                <a
+                  href={rtx5070Link.href}
+                  target="_blank"
+                  rel={linkRel(rtx5070Link.isAffiliate)}
+                  onClick={() =>
+                    trackRetailerClick(rtx5070Link.id, "fr-setup-wizard", rtx5070Link.isAffiliate)
+                  }
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-2 text-xs font-medium text-muted-foreground transition-[transform,border-color,color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-blue-400 [@media(hover:hover)]:hover:text-foreground"
+                >
+                  <span>{rtx5070Link.label}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+            <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+              Transparence : liens affiliés Amazon.fr susceptibles de générer une commission sans surcoût pour vous.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

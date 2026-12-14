@@ -693,13 +693,12 @@ export default function FrenchDlss5Ps5Page() {
             </p>
           </Link>
           <Link
-            href="/dlss-5-download"
-            lang="en"
+            href="/fr/comment-activer-dlss-5"
             className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
           >
-            <div className="mb-1 font-semibold">Pilotes et activation DLSS 5 (EN)</div>
+            <div className="mb-1 font-semibold">Télécharger et activer DLSS 5 (FR)</div>
             <p className="text-sm text-muted-foreground">
-              Pilote 621.24 WHQL, menus par jeu et solutions si l&apos;option est grisée.
+              Pilote 621.24 WHQL, menus par jeu, assistant interactif et solutions si l&apos;option est grisée.
             </p>
           </Link>
           <Link

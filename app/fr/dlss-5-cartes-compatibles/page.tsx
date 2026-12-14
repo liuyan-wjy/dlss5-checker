@@ -382,7 +382,11 @@ export default function FrenchSupportedCardsPage() {
             ))}
           </section>
 
-          <section className="grid gap-3 sm:grid-cols-3">
+          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Link href="/fr/comment-activer-dlss-5" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
+              <div className="mb-1 font-semibold">Télécharger &amp; activer DLSS 5</div>
+              <p className="text-sm text-muted-foreground">Pilote 621.24 WHQL, menus par jeu, dépannage option grisée et assistant.</p>
+            </Link>
             <Link href="/fr/dlss-5-ps5" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">DLSS 5 sur PS5, Switch 2 &amp; consoles</div>
               <p className="text-sm text-muted-foreground">Compatibilité PS5 Pro (PSSR), Switch 2, vidéos virales et GeForce NOW.</p>

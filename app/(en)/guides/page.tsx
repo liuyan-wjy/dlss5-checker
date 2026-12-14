@@ -66,6 +66,11 @@ const guideGroups = [
         description: "Compare RTX 5060, 5060 Ti, 5070, 5080, 5090 and laptop VRAM tiers, live games, and benchmarks.",
       },
       {
+        href: "/dlss-5-price",
+        title: "DLSS 5 price & real cost",
+        description: "Free software ($0) vs real upgrade costs: GeForce NOW Ultimate ($19.99/mo), RTX 5050–5090 MSRPs, and break-even calculator.",
+      },
+      {
         href: "/dlss-5-rtx-40-series",
         title: "Will DLSS 5 be on RTX 40?",
         description: "RTX 4060, 4070, Ti, Super and laptop support: planned, with no release date.",

@@ -18,6 +18,7 @@ export const metadata: Metadata = {
       en: "https://www.dlss5.net/dlss-5-download",
       "pt-BR": "https://www.dlss5.net/pt/como-ativar-dlss-5",
       de: "https://www.dlss5.net/de/dlss-5-aktivieren",
+      fr: "https://www.dlss5.net/fr/comment-activer-dlss-5",
       "x-default": "https://www.dlss5.net/dlss-5-download",
     },
   },
@@ -375,7 +376,15 @@ export default function Dlss5DownloadPage() {
           What does work on those devices is streaming. GeForce NOW Ultimate runs supported games on cloud RTX 5080
           servers and sends the picture to a phone, tablet, Mac, Chromebook, TV or handheld. Our{" "}
           <Link href="/dlss-5-ps5" className="text-blue-400 hover:underline">DLSS 5 on PS5, Mac and phones guide</Link> explains
-          each device and the limits.
+          each device and the limits, and our{" "}
+          <Link href="/dlss-5-price" className="text-blue-400 hover:underline">
+            DLSS 5 price and real cost breakdown
+          </Link>{" "}
+          compares $19.99/mo cloud streaming against RTX 50 GPU upgrade costs. Looking for French setup steps? See{" "}
+          <Link href="/fr/comment-activer-dlss-5" lang="fr" className="text-blue-400 hover:underline">
+            comment télécharger et activer DLSS 5 (français)
+          </Link>
+          .
         </p>
       </section>
 
