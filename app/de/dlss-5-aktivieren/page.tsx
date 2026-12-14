@@ -31,6 +31,7 @@ export const metadata: Metadata = {
       en: "https://www.dlss5.net/dlss-5-download",
       "pt-BR": "https://www.dlss5.net/pt/como-ativar-dlss-5",
       de: PAGE_URL,
+      fr: "https://www.dlss5.net/fr/comment-activer-dlss-5",
       "x-default": "https://www.dlss5.net/dlss-5-download",
     },
   },
@@ -322,6 +323,10 @@ export default function GermanSetupPage() {
             . Hintergründe zu Risiken von Community-Mods findest du im{" "}
             <Link href="/dlss-5-mods" lang="en" className="text-blue-400 hover:underline">
               englischen Risiko-Ratgeber zu DLSS-5-Mods
+            </Link>
+            , und die französische Aktivierungsanleitung unter{" "}
+            <Link href="/fr/comment-activer-dlss-5" lang="fr" className="text-blue-400 hover:underline">
+              Télécharger &amp; activer DLSS 5 (Français)
             </Link>
             .
           </p>

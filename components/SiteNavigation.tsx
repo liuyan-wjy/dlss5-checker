@@ -38,9 +38,9 @@ const koreanLinks = [
 
 const frenchLinks = [
   { href: "/fr/dlss-5-cartes-compatibles", label: "Cartes compatibles" },
+  { href: "/fr/comment-activer-dlss-5", label: "Activer & pilotes" },
   { href: "/fr/dlss-5-ps5", label: "PS5" },
   { href: "/dlss-5-games", label: "Jeux (anglais)" },
-  { href: "/dlss-5-download", label: "Installation (anglais)" },
   { href: "/guides", label: "Guides (anglais)" },
 ];
 

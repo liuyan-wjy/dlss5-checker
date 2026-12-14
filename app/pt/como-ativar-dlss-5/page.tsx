@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       en: "https://www.dlss5.net/dlss-5-download",
       "pt-BR": "https://www.dlss5.net/pt/como-ativar-dlss-5",
       de: "https://www.dlss5.net/de/dlss-5-aktivieren",
+      fr: "https://www.dlss5.net/fr/comment-activer-dlss-5",
       "x-default": "https://www.dlss5.net/dlss-5-download",
     },
   },

@@ -303,6 +303,15 @@ export default function Dlss5SystemRequirementsPage() {
                 Compare image reconstruction, frame generation, and Neural Rendering.
               </p>
             </Link>
+            <Link
+              href="/dlss-5-price"
+              className="rounded-lg border border-border p-4 hover:border-blue-400 transition-colors"
+            >
+              <div className="font-semibold mb-1">DLSS 5 price &amp; real cost</div>
+              <p className="text-sm text-muted-foreground">
+                Is DLSS 5 free? Compare $19.99/mo GeForce NOW Ultimate vs RTX 50 MSRP tiers.
+              </p>
+            </Link>
           </div>
         </section>
 

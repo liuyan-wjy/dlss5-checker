@@ -27,11 +27,13 @@ const newRoutes = [
   "de/dlss-5-release",
   "ko/dlss-5-supported-cards",
   "fr/dlss-5-cartes-compatibles",
+  "fr/comment-activer-dlss-5",
   "fr/dlss-5-ps5",
   "es/dlss-5-tarjetas-graficas",
   "games/hogwarts-legacy-dlss-5",
   "games/where-winds-meet-dlss-5",
   "dlss-5-rtx-50-series",
+  "dlss-5-price",
   "dlss-5-rtx-30-series",
   "dlss-5-ps5",
 ];
@@ -445,7 +447,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   fs.readdirSync(path.join(appOutput, "fr"), { recursive: true }).filter((file) => file.endsWith(".html")).sort(),
-  ["dlss-5-cartes-compatibles.html", "dlss-5-ps5.html"],
+  ["comment-activer-dlss-5.html", "dlss-5-cartes-compatibles.html", "dlss-5-ps5.html"],
 );
 assert.equal(decodeHtml(metadataValue(germanHtml, /<title>([^<]+)<\/title>/, "German title")), "DLSS 5: Welche Grafikkarten werden unterstützt? [2026]");
 assert.equal(decodeHtml(metadataValue(germanHtml, /<meta name="description" content="([^"]+)"/, "German description")), "Welche Grafikkarten unterstützen DLSS 5? RTX 50 und RTX Spark sind bestätigt, RTX 40 ist geplant. Status und Unterschiede zu DLSS 4.5 im Überblick.");
@@ -812,6 +814,7 @@ for (const [route, locale, navAria] of [
   ["de/dlss-5-release", "de_DE", "Hauptnavigation"],
   ["ko/dlss-5-supported-cards", "ko_KR", "주요 메뉴"],
   ["fr/dlss-5-cartes-compatibles", "fr_FR", "Navigation principale"],
+  ["fr/comment-activer-dlss-5", "fr_FR", "Navigation principale"],
   ["fr/dlss-5-ps5", "fr_FR", "Navigation principale"],
   ["es/dlss-5-tarjetas-graficas", "es_ES", "Navegación principal"],
 ]) {
@@ -1018,5 +1021,51 @@ for (const sourceRoute of ["fr/dlss-5-cartes-compatibles", "dlss-5-ps5", "de/dls
   );
 }
 assert.match(llms, /https:\/\/www\.dlss5\.net\/fr\/dlss-5-ps5\)/, "llms.txt must list /fr/dlss-5-ps5");
+
+// DLSS 5 Price & Cost guide (/dlss-5-price) + French Download & Activate guide (/fr/comment-activer-dlss-5).
+const priceHtml = readRoute("dlss-5-price");
+const priceText = visibleText(priceHtml);
+assert.match(priceHtml, /"@type":"BreadcrumbList"/, "Price page must include BreadcrumbList JSON-LD");
+assert.match(priceHtml, /"@type":"Article"/, "Price page must include Article JSON-LD");
+assert.match(priceHtml, /"mainEntityOfPage"/, "Price Article schema must include mainEntityOfPage");
+assert.match(priceHtml, /id="calculator"/, "Price page must render interactive cost calculator");
+assert.match(priceHtml, /aria-labelledby="price-ladder-caption"/, "Price page must render VRAM price ladder figure");
+assert.match(priceText, /\$19\.99/, "Price page must cite GeForce NOW Ultimate US monthly price");
+assert.match(priceText, /\$249[\s\S]*\$299[\s\S]*\$429[\s\S]*\$549/, "Price page must list official RTX 50 MSRP ladder");
+assert.match(priceHtml, /Check RTX 5060 on Amazon[\s\S]*Check RTX 5060 Ti on Amazon[\s\S]*Check RTX 5070 on Amazon/, "Price page must render ordered US retailer links");
+assert.doesNotMatch(priceText, /Your current GPU does not run DLSS 5 locally/, "Price page must not assume every visitor owns an unsupported GPU");
+assert.match(priceHtml, /href="\/dlss-5-rtx-50-series"/, "Price page must cross-link to RTX 50 guide");
+for (const sourceRoute of ["dlss-5-download", "dlss-5-supported-cards", "dlss-5-system-requirements", "guides"]) {
+  assert.match(readRoute(sourceRoute), /href="\/dlss-5-price"/, `${sourceRoute} must link to /dlss-5-price`);
+}
+assert.match(llms, /https:\/\/www\.dlss5\.net\/dlss-5-price\)/, "llms.txt must list /dlss-5-price");
+
+const frSetupHtml = readRoute("fr/comment-activer-dlss-5");
+const frSetupText = visibleText(frSetupHtml);
+assert.match(frSetupHtml, /"@type":"BreadcrumbList"/, "FR setup page must include BreadcrumbList JSON-LD");
+assert.match(frSetupHtml, /"@type":"Article"/, "FR setup page must include Article JSON-LD");
+assert.match(frSetupHtml, /"mainEntityOfPage"/, "FR setup Article schema must include mainEntityOfPage");
+assert.doesNotMatch(frSetupHtml, /"@type":"HowTo"/, "FR setup page must not emit deprecated HowTo schema");
+assert.match(frSetupHtml, /id="assistant"/, "FR setup page must render interactive setup wizard");
+assert.match(frSetupHtml, /aria-labelledby="fr-pipeline-caption"/, "FR setup page must render official-vs-fake pipeline SVG");
+assert.match(frSetupHtml, /aria-label="Lire la vidéo: /, "FR setup page must include localized click-to-load video");
+assert.doesNotMatch(frSetupHtml, /<iframe/, "FR setup page must not preload YouTube iframe");
+assert.match(frSetupText, /621\.24 WHQL[\s\S]*Shift\+Alt\+B[\s\S]*F9/, "FR setup page must include exact driver and hotkeys");
+assert.match(frSetupText, /0\s*\/\s*4 vérifiés\s*\(\s*0\s*%\s*\)/, "FR setup checklist must start unchecked at 0/4");
+assert.doesNotMatch(frSetupText, /Guide officiel vérifié/, "FR setup badge must clearly state independent guide");
+assert.match(frSetupHtml, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR setup page must render ordered Amazon.fr upgrade links");
+assert.match(frSetupHtml, /Voir les offres GeForce NOW Ultimate/, "FR setup page must render French GeForce NOW Ultimate link");
+for (const setupRoute of ["dlss-5-download", "pt/como-ativar-dlss-5", "de/dlss-5-aktivieren", "fr/comment-activer-dlss-5"]) {
+  const html = readRoute(setupRoute);
+  assert.match(html, /hrefLang="en" href="https:\/\/www\.dlss5\.net\/dlss-5-download"/, `${setupRoute} must reciprocate EN setup hreflang`);
+  assert.match(html, /hrefLang="pt-BR" href="https:\/\/www\.dlss5\.net\/pt\/como-ativar-dlss-5"/, `${setupRoute} must reciprocate PT setup hreflang`);
+  assert.match(html, /hrefLang="de" href="https:\/\/www\.dlss5\.net\/de\/dlss-5-aktivieren"/, `${setupRoute} must reciprocate DE setup hreflang`);
+  assert.match(html, /hrefLang="fr" href="https:\/\/www\.dlss5\.net\/fr\/comment-activer-dlss-5"/, `${setupRoute} must reciprocate FR setup hreflang`);
+}
+for (const sourceRoute of ["fr/dlss-5-cartes-compatibles", "fr/dlss-5-ps5", "dlss-5-download", "de/dlss-5-aktivieren"]) {
+  assert.match(readRoute(sourceRoute), /href="\/fr\/comment-activer-dlss-5"/, `${sourceRoute} must link to /fr/comment-activer-dlss-5`);
+}
+assert.doesNotMatch(frSetupHtml, /href="[^"]*(?:\.dll|huggingface\.co|\/releases\/)/i, "FR setup page must not link to unofficial downloads");
+assert.match(llms, /https:\/\/www\.dlss5\.net\/fr\/comment-activer-dlss-5\)/, "llms.txt must list /fr/comment-activer-dlss-5");
 
 console.log("SEO regression checks passed.");

@@ -181,7 +181,11 @@ function StatusTable({ status }: { status: DlssSupport }) {
             <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
               RTX 50 Series DLSS 5 guide (RTX 5060, 5060 Ti, 5070, 5080 &amp; laptops)
             </Link>{" "}
-            for VRAM tiers and benchmarks.
+            for VRAM tiers and benchmarks, or use our{" "}
+            <Link href="/dlss-5-price" className="text-blue-400 hover:underline">
+              DLSS 5 price and cloud vs. GPU break-even breakdown
+            </Link>{" "}
+            to compare total upgrade costs.
           </p>
         )}
       </div>
