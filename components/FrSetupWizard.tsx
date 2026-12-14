@@ -105,11 +105,20 @@ const CHECKLIST_ITEMS = [
   { id: "upscaler", label: "Upscaler NVIDIA DLSS activé dans le menu vidéo avant Neural Rendering" },
 ] as const;
 
+const SHARED_STEP_IDS = new Set(["gpu", "driver"]);
+
 export default function FrSetupWizard() {
   const [hardware, setHardware] = useState<HardwareChoice>("rtx-50");
   const [game, setGame] = useState<GameChoice>("hogwarts");
   const [issue, setIssue] = useState<IssueChoice>("missing-greyed");
-  const [checkedSteps, setCheckedSteps] = useState<string[]>(["gpu"]);
+  const [sharedChecked, setSharedChecked] = useState<string[]>(["gpu"]);
+  const [gameChecked, setGameChecked] = useState<Record<GameChoice, string[]>>({
+    hogwarts: [],
+    nba2k27: [],
+    warthunder: [],
+    wwm: [],
+    other: [],
+  });
   const [copied, setCopied] = useState(false);
 
   const gameData = GAME_OPTIONS[game];
@@ -125,19 +134,35 @@ export default function FrSetupWizard() {
     "fr",
   )[0];
 
-  function emitInteract(step: string, value: string) {
+  const checkedSteps = [...sharedChecked, ...(gameChecked[game] ?? [])];
+
+  function emitInteract(
+    step: string,
+    value: string,
+    nextState?: { hardware?: HardwareChoice; game?: GameChoice },
+  ) {
     trackAnalyticsEvent("FR Setup Wizard", "fr_setup_wizard_interact", {
       step,
       value,
-      hardware,
-      game,
+      hardware: nextState?.hardware ?? hardware,
+      game: nextState?.game ?? game,
     });
   }
 
   function toggleStep(id: string) {
-    setCheckedSteps((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
+    if (SHARED_STEP_IDS.has(id)) {
+      setSharedChecked((prev) =>
+        prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+      );
+      return;
+    }
+    setGameChecked((prev) => {
+      const current = prev[game] ?? [];
+      const next = current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id];
+      return { ...prev, [game]: next };
+    });
   }
 
   async function handleCopySummary() {
@@ -208,7 +233,7 @@ export default function FrSetupWizard() {
                 aria-pressed={active}
                 onClick={() => {
                   setHardware(opt.id);
-                  emitInteract("hardware", opt.id);
+                  emitInteract("hardware", opt.id, { hardware: opt.id });
                 }}
                 className={`flex min-h-12 flex-col items-start justify-center rounded-xl border px-3 py-2 text-left transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
                   active
@@ -240,7 +265,7 @@ export default function FrSetupWizard() {
                 aria-pressed={active}
                 onClick={() => {
                   setGame(key);
-                  emitInteract("game", key);
+                  emitInteract("game", key, { game: key });
                 }}
                 className={`min-h-11 rounded-xl border px-3.5 text-xs font-semibold transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
                   active
@@ -388,17 +413,31 @@ export default function FrSetupWizard() {
               </div>
             </div>
           </>
-        ) : hardware === "rtx-50" && !gameData.live ? (
+        ) : !gameData.live ? (
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
             <div>
               <p className="text-base font-bold text-foreground">
-                Votre RTX 50 est prête, mais ce jeu n&apos;a pas encore de patch DLSS 5 officiel
+                {hardware === "rtx-50"
+                  ? "Votre RTX 50 est prête, mais ce jeu n'a pas encore de patch DLSS 5 officiel"
+                  : "Ce jeu n'a pas encore de patch DLSS 5 officiel (ni en local, ni sur GeForce NOW)"}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {gameData.note} Pour tester DLSS 5 dès aujourd&apos;hui sans frais supplémentaires, essayez{" "}
-                <strong>War Thunder</strong> ou <strong>Where Winds Meet</strong> (tous deux gratuits en
-                Free-to-Play) ou consultez la{" "}
+                {gameData.note}{" "}
+                {hardware === "rtx-50" ? (
+                  <>
+                    Pour tester DLSS 5 dès aujourd&apos;hui sans frais supplémentaires, essayez{" "}
+                    <strong>War Thunder</strong> ou <strong>Where Winds Meet</strong> (gratuits en
+                    Free-to-Play) ou consultez la{" "}
+                  </>
+                ) : (
+                  <>
+                    Ne prenez pas d&apos;abonnement GeForce NOW ni de nouvelle carte uniquement pour ce
+                    titre avant son patch officiel. Pour tester DLSS 5 aujourd&apos;hui en cloud, seuls{" "}
+                    <strong>NBA 2K27</strong>, <strong>Hogwarts Legacy</strong> et{" "}
+                    <strong>Where Winds Meet</strong> sont confirmés sur GeForce NOW Ultimate — voir la{" "}
+                  </>
+                )}
                 <Link href="/dlss-5-games" lang="en" className="text-blue-400 hover:underline">
                   liste complète des jeux DLSS 5 (en anglais)
                 </Link>
@@ -415,30 +454,36 @@ export default function FrSetupWizard() {
               />
               <div>
                 <p className="text-base font-bold text-foreground">
-                  {isRtx40
-                    ? "RTX 40 : aucun bouton DLSS 5 local pour l'instant (support planifié sans date)"
-                    : "Pas d'activation locale officielle sur ce matériel — ne téléchargez aucun faux « .exe »"}
+                  {!gameData.gfnConfirmed
+                    ? `${gameData.label} : DLSS 5 confirmé uniquement en local sur RTX 50 / RTX Spark (pas sur GeForce NOW)`
+                    : isRtx40
+                      ? "RTX 40 : aucun bouton DLSS 5 local pour l'instant (support planifié sans date)"
+                      : "Pas d'activation locale officielle sur ce matériel — ne téléchargez aucun faux « .exe »"}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {isRtx40
-                    ? "NVIDIA a annoncé le support de la série RTX 40 après l'optimisation RTX 50, sans date publique au 14 décembre 2026. Vos fonctions DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent actives. Pour tester DLSS 5 tout de suite sans changer de carte, passez par GeForce NOW Ultimate (21,99 €/mois)."
-                    : "Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne proviennent pas de NVIDIA et exposent à des risques de malwares ou de sanctions anti-triche. Le seul accès officiel sans acheter de RTX 50 est le streaming cloud GeForce NOW Ultimate (serveurs européens RTX 5080, 21,99 €/mois)."}
+                  {!gameData.gfnConfirmed
+                    ? `Au 14 décembre 2026, DLSS 5 dans ${gameData.label} est officiellement confirmé uniquement en local sur GeForce RTX 50 et RTX Spark — pas séparément confirmé sur GeForce NOW Ultimate. Ne souscrivez pas à GeForce NOW en espérant DLSS 5 dans ${gameData.label} ; en cloud, GeForce NOW Ultimate (21,99 €/mois) prend en charge NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
+                    : isRtx40
+                      ? "NVIDIA a annoncé le support de la série RTX 40 après l'optimisation RTX 50, sans date publique au 14 décembre 2026. Vos fonctions DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent actives. Pour tester DLSS 5 dans ce jeu sans changer de carte, passez par GeForce NOW Ultimate (21,99 €/mois)."
+                      : "Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne proviennent pas de NVIDIA et exposent à des risques de malwares ou de sanctions anti-triche. Pour ce jeu sans RTX 50, le seul accès officiel est le streaming cloud GeForce NOW Ultimate (serveurs européens RTX 5080, 21,99 €/mois)."}
                 </p>
               </div>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <a
-                href={gfnLink.href}
-                target="_blank"
-                rel={linkRel(gfnLink.isAffiliate)}
-                onClick={() => trackRetailerClick(gfnLink.id, "fr-setup-wizard", gfnLink.isAffiliate)}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-emerald-200 transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-emerald-400"
-              >
-                <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Essayer via GeForce NOW Ultimate (21,99 €/mois)</span>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              {gameData.gfnConfirmed && (
+                <a
+                  href={gfnLink.href}
+                  target="_blank"
+                  rel={linkRel(gfnLink.isAffiliate)}
+                  onClick={() => trackRetailerClick(gfnLink.id, "fr-setup-wizard", gfnLink.isAffiliate)}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-emerald-200 transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-emerald-400"
+                >
+                  <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Essayer {gameData.label} via GeForce NOW Ultimate (21,99 €/mois)</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              )}
               {rtx5060TiLink && (
                 <a
                   href={rtx5060TiLink.href}

@@ -1033,6 +1033,7 @@ assert.match(priceHtml, /aria-labelledby="price-ladder-caption"/, "Price page mu
 assert.match(priceText, /\$19\.99/, "Price page must cite GeForce NOW Ultimate US monthly price");
 assert.match(priceText, /\$249[\s\S]*\$299[\s\S]*\$429[\s\S]*\$549/, "Price page must list official RTX 50 MSRP ladder");
 assert.match(priceHtml, /Check RTX 5060 on Amazon[\s\S]*Check RTX 5060 Ti on Amazon[\s\S]*Check RTX 5070 on Amazon/, "Price page must render ordered US retailer links");
+assert.doesNotMatch(priceText, /Your current GPU does not run DLSS 5 locally/, "Price page must not assume every visitor owns an unsupported GPU");
 assert.match(priceHtml, /href="\/dlss-5-rtx-50-series"/, "Price page must cross-link to RTX 50 guide");
 for (const sourceRoute of ["dlss-5-download", "dlss-5-supported-cards", "dlss-5-system-requirements", "guides"]) {
   assert.match(readRoute(sourceRoute), /href="\/dlss-5-price"/, `${sourceRoute} must link to /dlss-5-price`);

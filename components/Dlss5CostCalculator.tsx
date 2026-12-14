@@ -160,19 +160,30 @@ export default function Dlss5CostCalculator() {
 
   const alreadySupported = setup === "rtx-50";
   const isRtx40 = setup === "rtx-40";
-  const effectiveTradeIn = setup === "console" || setup === "mac-mobile" || alreadySupported ? 0 : tradeIn;
+  const requiresFullSystem = setup === "console" || setup === "mac-mobile";
+  const effectiveTradeIn = requiresFullSystem || alreadySupported ? 0 : tradeIn;
   const netGpuCost = Math.max(0, gpu.msrp - effectiveTradeIn);
   const cloudTotal = Number((months * GFN_MONTHLY_USD).toFixed(2));
   const breakEvenMonths = netGpuCost > 0 ? Math.ceil(netGpuCost / GFN_MONTHLY_USD) : 0;
-  const cloudCheaper = !alreadySupported && cloudTotal < netGpuCost;
+  const cloudCheaper = !alreadySupported && !requiresFullSystem && cloudTotal < netGpuCost;
   const savings = Math.abs(netGpuCost - cloudTotal);
+  const laptopFallbackLinks = getGpuRetailerLinks(
+    resolution === "1080p"
+      ? { id: "rtx-5060-laptop", name: "NVIDIA GeForce RTX 5060 Laptop GPU" }
+      : { id: "rtx-5070-laptop", name: "NVIDIA GeForce RTX 5070 Laptop GPU" },
+    "en",
+  );
 
-  function notifyInteract(action: string, value: string) {
+  function notifyInteract(
+    action: string,
+    value: string,
+    nextState?: { setup?: CurrentSetupId; resolution?: ResolutionId },
+  ) {
     trackAnalyticsEvent("Price Calculator", "price_calculator_interact", {
       action,
       value,
-      setup,
-      resolution,
+      setup: nextState?.setup ?? setup,
+      resolution: nextState?.resolution ?? resolution,
     });
   }
 
@@ -181,12 +192,12 @@ export default function Dlss5CostCalculator() {
     if (next === "console" || next === "mac-mobile" || next === "rtx-50") {
       setTradeIn(0);
     }
-    notifyInteract("setup", next);
+    notifyInteract("setup", next, { setup: next });
   }
 
   function handleResolutionChange(next: ResolutionId) {
     setResolution(next);
-    notifyInteract("resolution", next);
+    notifyInteract("resolution", next, { resolution: next });
   }
 
   function handleMonthsChange(next: number) {
@@ -227,15 +238,18 @@ export default function Dlss5CostCalculator() {
     verdictTitle = "$0 required — your RTX 50 or RTX Spark PC already runs DLSS 5";
     verdictBody =
       "You do not need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and enable Neural Rendering inside any of the 4 live games (War Thunder and Where Winds Meet are free-to-play).";
+  } else if (requiresFullSystem) {
+    verdictTitle = `No standalone GPU swap: stream via GeForce NOW (${formatUsd(cloudTotal)} for ${months} mo) or budget a full RTX 50 PC / laptop`;
+    verdictBody = `A ${setup === "console" ? "console (PS5, Xbox, or Switch 2)" : "Mac, phone, or handheld"} cannot install a standalone desktop ${gpu.shortName} (${formatUsd(gpu.msrp)} GPU-only MSRP). GeForce NOW Ultimate ($19.99/mo, 100h/mo cap) streams the 3 confirmed cloud titles (NBA 2K27, Hogwarts Legacy, Where Winds Meet) without buying a Windows PC; local play requires a full RTX 50 desktop build or RTX 50 gaming laptop.`;
   } else if (isRtx40) {
     verdictTitle = `Wait for RTX 40 support ($0) — or sample on GeForce NOW for ${formatUsd(cloudTotal)} (${months} mo)`;
-    verdictBody = `NVIDIA has announced RTX 40 support after RTX 50 optimization, with no public date yet. Streaming for 1–3 months ($19.99–$59.97) lets you test live DLSS 5 titles today without spending ${formatUsd(netGpuCost)} net on a ${gpu.shortName}.`;
+    verdictBody = `NVIDIA has announced RTX 40 support after RTX 50 optimization, with no public date yet. Streaming for 1–3 months ($19.99–$59.97) lets you test the 3 confirmed cloud DLSS 5 titles (NBA 2K27, Hogwarts Legacy, Where Winds Meet) today without spending ${formatUsd(netGpuCost)} net on a ${gpu.shortName}.`;
   } else if (cloudCheaper) {
     verdictTitle = `GeForce NOW Ultimate saves ${formatUsd(savings)} over ${months} month${months === 1 ? "" : "s"}`;
-    verdictBody = `Paying $19.99/mo totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (subject to the 100-hour monthly playtime cap), versus ${formatUsd(netGpuCost)} net for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch MSRP${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated trade-in` : ""}). Hardware breaks even at Month ${breakEvenMonths}.`;
+    verdictBody = `Paying $19.99/mo totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (subject to the 100-hour monthly playtime cap; covers NBA 2K27, Hogwarts Legacy, and Where Winds Meet), versus ${formatUsd(netGpuCost)} net for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch MSRP${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated trade-in` : ""}) in an existing compatible Windows PC. GPU-only break-even hits at Month ${breakEvenMonths}.`;
   } else {
-    verdictTitle = `Buying ${gpu.shortName} beats cloud streaming over ${months} months by ${formatUsd(savings)}`;
-    verdictBody = `Over ${months} months, GeForce NOW Ultimate reaches ${formatUsd(cloudTotal)}, surpassing the ${formatUsd(netGpuCost)} net cost of an ${gpu.shortName} (break-even at Month ${breakEvenMonths}). Local ownership also removes monthly hour caps and works across every PC game you own.`;
+    verdictTitle = `Upgrading to ${gpu.shortName} beats cloud streaming over ${months} months by ${formatUsd(savings)}`;
+    verdictBody = `Assuming you already have a compatible Windows PC, GeForce NOW Ultimate reaches ${formatUsd(cloudTotal)} over ${months} months — surpassing the ${formatUsd(netGpuCost)} net cost of an ${gpu.shortName} (GPU-only break-even at Month ${breakEvenMonths}). Local ownership also removes the 100-hour monthly cap and covers War Thunder locally.`;
   }
 
   return (
@@ -424,18 +438,26 @@ export default function Dlss5CostCalculator() {
               </div>
               <div className="rounded-xl bg-white/[0.03] p-3.5">
                 <p className="text-xs text-muted-foreground">
-                  {gpu.shortName} ({gpu.vram}) {effectiveTradeIn > 0 ? "net cost" : "launch MSRP"}
+                  {requiresFullSystem
+                    ? `${gpu.shortName} (${gpu.vram}) GPU-only MSRP`
+                    : `${gpu.shortName} (${gpu.vram}) ${effectiveTradeIn > 0 ? "net cost" : "launch MSRP"}`}
                 </p>
                 <p className="mt-1 text-2xl font-extrabold text-blue-300 tabular-nums">
                   {formatUsd(netGpuCost)}
+                  {requiresFullSystem && (
+                    <span className="ml-1 text-xs font-semibold text-amber-300">+ PC</span>
+                  )}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  Break-even vs cloud: Month {breakEvenMonths}
+                  {requiresFullSystem
+                    ? "Full Windows PC or RTX 50 laptop required"
+                    : `Break-even vs cloud: Month ${breakEvenMonths}`}
                 </p>
               </div>
             </div>
 
-            {/* Bespoke SVG Break-Even Curve */}
+            {/* Bespoke SVG Break-Even Curve (shown for PC upgraders; non-PC setups show cloud-vs-system guidance instead of misleading GPU-only break-even) */}
+            {!requiresFullSystem && (
             <figure className="mt-5 rounded-xl bg-black/35 p-2.5 sm:p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span className="font-semibold text-foreground/90">
@@ -584,6 +606,7 @@ export default function Dlss5CostCalculator() {
                 {gpu.note} Launch MSRPs are NVIDIA reference baselines; live retail street prices fluctuate.
               </figcaption>
             </figure>
+            )}
 
             {/* Actionable retailer + cloud CTAs */}
             <div className="mt-4 flex flex-wrap gap-2">
@@ -597,7 +620,7 @@ export default function Dlss5CostCalculator() {
                 <span>Check GeForce NOW Ultimate ($19.99/mo)</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
-              {primaryRetailLinks.map((item) => (
+              {(requiresFullSystem ? laptopFallbackLinks : primaryRetailLinks).map((item) => (
                 <a
                   key={item.id}
                   href={item.href}
@@ -610,7 +633,7 @@ export default function Dlss5CostCalculator() {
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               ))}
-              {altRetailLinks[0] && (
+              {!requiresFullSystem && altRetailLinks[0] && (
                 <a
                   href={altRetailLinks[0].href}
                   target="_blank"

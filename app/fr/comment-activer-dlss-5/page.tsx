@@ -619,7 +619,7 @@ export default function FrenchSetupGuidePage() {
           </p>
 
           <UpgradeOptionsCard
-            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+            gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
             placement="fr-comment-activer-dlss-5"
             locale="fr"
             heading="Profiter du DLSS 5 en France : GeForce NOW Ultimate ou RTX 50 sur Amazon.fr"

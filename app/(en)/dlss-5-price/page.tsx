@@ -194,7 +194,7 @@ const COST_TRAPS = [
   },
   {
     title: "3. Upgrading a healthy RTX 40 card before NVIDIA ships RTX 40 support",
-    body: "NVIDIA has publicly stated that RTX 40 series support is planned after RTX 50 optimization (no release date as of December 14, 2026). Paying $549+ solely for the 4 currently live DLSS 5 games rarely makes financial sense when a single $19.99 month of GeForce NOW Ultimate lets you test them first.",
+    body: "NVIDIA has publicly stated that RTX 40 series support is planned after RTX 50 optimization (no release date as of December 14, 2026). Paying $549+ solely for the 4 currently live DLSS 5 games rarely makes financial sense when a single $19.99 month of GeForce NOW Ultimate lets you test the three confirmed cloud titles (NBA 2K27, Hogwarts Legacy, and Where Winds Meet) first.",
   },
 ];
 
@@ -764,7 +764,7 @@ export default function Dlss5PricePage() {
 
         {/* Upgrade & Cloud Conversion Card */}
         <UpgradeOptionsCard
-          gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
+          gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
           placement="dlss-5-price-bottom"
           locale="en"
           heading="Compare current RTX 50 retail prices or try DLSS 5 in the cloud"
