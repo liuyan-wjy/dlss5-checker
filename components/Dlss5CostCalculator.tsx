@@ -40,12 +40,12 @@ const CURRENT_SETUPS: Array<{
   defaultTradeIn: number;
   icon: "cpu" | "sparkles" | "monitor" | "gamepad" | "laptop" | "phone";
 }> = [
-  { id: "rtx-30-old", label: "RTX 30 / 20 / GTX", shortHint: "No local DLSS 5", defaultTradeIn: 150, icon: "cpu" },
-  { id: "rtx-40", label: "RTX 40 Series", shortHint: "Planned, no date", defaultTradeIn: 250, icon: "sparkles" },
-  { id: "amd-intel", label: "AMD / Intel GPU", shortHint: "No local DLSS 5", defaultTradeIn: 150, icon: "monitor" },
-  { id: "console", label: "PS5 / Xbox / Switch 2", shortHint: "Cloud on another screen", defaultTradeIn: 0, icon: "gamepad" },
-  { id: "mac-mobile", label: "Mac / Phone / Handheld", shortHint: "Cloud app or browser", defaultTradeIn: 0, icon: "phone" },
-  { id: "rtx-50", label: "RTX 50 / RTX Spark", shortHint: "Already supported", defaultTradeIn: 0, icon: "laptop" },
+  { id: "rtx-30-old", label: "RTX 30 / 20 / GTX", shortHint: "Needs cloud or upgrade", defaultTradeIn: 150, icon: "cpu" },
+  { id: "rtx-40", label: "RTX 40 Series", shortHint: "Coming later (no date)", defaultTradeIn: 250, icon: "sparkles" },
+  { id: "amd-intel", label: "AMD / Intel GPU", shortHint: "Needs cloud or RTX 50", defaultTradeIn: 150, icon: "monitor" },
+  { id: "console", label: "PS5 / Xbox / Switch 2", shortHint: "Stream on another screen", defaultTradeIn: 0, icon: "gamepad" },
+  { id: "mac-mobile", label: "Mac / Phone / Handheld", shortHint: "Stream via app or browser", defaultTradeIn: 0, icon: "phone" },
+  { id: "rtx-50", label: "RTX 50 / RTX Spark", shortHint: "Ready to play now", defaultTradeIn: 0, icon: "laptop" },
 ];
 
 const RESOLUTION_TARGETS: Record<
@@ -55,18 +55,19 @@ const RESOLUTION_TARGETS: Record<
     detail: string;
     primaryGpu: { id: string; name: string; shortName: string; vram: string; msrp: number; note: string };
     stepUpGpu: { id: string; name: string; shortName: string; vram: string; msrp: number };
+    laptopTarget: { id: string; name: string; shortName: string; vram: string };
   }
 > = {
   "1080p": {
     label: "1080p",
-    detail: "Entry local DLSS 5",
+    detail: "Budget local pick",
     primaryGpu: {
       id: "rtx-5060",
       name: "NVIDIA GeForce RTX 5060",
       shortName: "RTX 5060",
       vram: "8GB",
       msrp: 299,
-      note: "Cheapest mainstream entry; RTX 5050 ($249 MSRP) is the absolute floor if you use aggressive Super Resolution.",
+      note: "Most affordable mainstream card for 1080p; the RTX 5050 ($249 launch price) is the absolute floor if you turn Super Resolution higher.",
     },
     stepUpGpu: {
       id: "rtx-5060-ti",
@@ -75,17 +76,23 @@ const RESOLUTION_TARGETS: Record<
       vram: "16GB",
       msrp: 429,
     },
+    laptopTarget: {
+      id: "rtx-5060-laptop",
+      name: "NVIDIA GeForce RTX 5060 Laptop GPU",
+      shortName: "RTX 5060 Laptop",
+      vram: "8GB",
+    },
   },
   "1440p": {
     label: "1440p",
-    detail: "Best VRAM sweet spot",
+    detail: "Sweet spot for VRAM",
     primaryGpu: {
       id: "rtx-5070",
       name: "NVIDIA GeForce RTX 5070",
       shortName: "RTX 5070",
       vram: "12GB",
       msrp: 549,
-      note: "Lowest card above 60 FPS (66 FPS avg) in GameGPU's heavier September NBA 2K27 max-RT launch test.",
+      note: "Lowest card to stay above 60 FPS (66 FPS avg) in GameGPU's heavy September NBA 2K27 max ray-tracing test.",
     },
     stepUpGpu: {
       id: "rtx-5060-ti",
@@ -93,6 +100,12 @@ const RESOLUTION_TARGETS: Record<
       shortName: "RTX 5060 Ti (16GB)",
       vram: "16GB",
       msrp: 429,
+    },
+    laptopTarget: {
+      id: "rtx-5070-laptop",
+      name: "NVIDIA GeForce RTX 5070 Laptop GPU",
+      shortName: "RTX 5070 Laptop",
+      vram: "8GB/12GB",
     },
   },
   "4k": {
@@ -104,7 +117,7 @@ const RESOLUTION_TARGETS: Record<
       shortName: "RTX 5070 Ti",
       vram: "16GB",
       msrp: 749,
-      note: "16GB VRAM buffer for 4K ray tracing + Neural Rendering; step up to RTX 5080 ($999) or 5090 ($1,999) for max settings.",
+      note: "16GB VRAM gives you breathing room for 4K ray tracing + Neural Rendering; step up to the RTX 5080 ($999) or 5090 ($1,999) for maxed settings.",
     },
     stepUpGpu: {
       id: "rtx-5080",
@@ -112,6 +125,12 @@ const RESOLUTION_TARGETS: Record<
       shortName: "RTX 5080",
       vram: "16GB",
       msrp: 999,
+    },
+    laptopTarget: {
+      id: "rtx-5080-laptop",
+      name: "NVIDIA GeForce RTX 5080 Laptop GPU",
+      shortName: "RTX 5080 Laptop",
+      vram: "16GB",
     },
   },
 };
@@ -162,15 +181,16 @@ export default function Dlss5CostCalculator() {
   const isRtx40 = setup === "rtx-40";
   const requiresFullSystem = setup === "console" || setup === "mac-mobile";
   const effectiveTradeIn = requiresFullSystem || alreadySupported ? 0 : tradeIn;
-  const netGpuCost = Math.max(0, gpu.msrp - effectiveTradeIn);
+  const signedNetGpuCost = gpu.msrp - effectiveTradeIn;
+  const netGpuCost = Math.max(0, signedNetGpuCost);
+  const tradeInSurplus = signedNetGpuCost < 0 ? Math.abs(signedNetGpuCost) : 0;
   const cloudTotal = Number((months * GFN_MONTHLY_USD).toFixed(2));
-  const breakEvenMonths = netGpuCost > 0 ? Math.ceil(netGpuCost / GFN_MONTHLY_USD) : 0;
-  const cloudCheaper = !alreadySupported && !requiresFullSystem && cloudTotal < netGpuCost;
-  const savings = Math.abs(netGpuCost - cloudTotal);
+  const breakEvenMonths = signedNetGpuCost > 0 ? Math.ceil(signedNetGpuCost / GFN_MONTHLY_USD) : 0;
+  const cloudCheaper = !alreadySupported && !requiresFullSystem && cloudTotal < signedNetGpuCost;
+  const savings = Number(Math.abs(signedNetGpuCost - cloudTotal).toFixed(2));
+  const laptopTarget = resConfig.laptopTarget;
   const laptopFallbackLinks = getGpuRetailerLinks(
-    resolution === "1080p"
-      ? { id: "rtx-5060-laptop", name: "NVIDIA GeForce RTX 5060 Laptop GPU" }
-      : { id: "rtx-5070-laptop", name: "NVIDIA GeForce RTX 5070 Laptop GPU" },
+    { id: laptopTarget.id, name: laptopTarget.name },
     "en",
   );
 
@@ -235,21 +255,30 @@ export default function Dlss5CostCalculator() {
   let verdictTitle = "";
   let verdictBody = "";
   if (alreadySupported) {
-    verdictTitle = "$0 required — your RTX 50 or RTX Spark PC already runs DLSS 5";
+    verdictTitle = "$0 to spend — your RTX 50 or RTX Spark PC already runs DLSS 5";
     verdictBody =
-      "You do not need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and enable Neural Rendering inside any of the 4 live games (War Thunder and Where Winds Meet are free-to-play).";
+      "You don't need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and turn on Neural Rendering inside any of the 4 live games (War Thunder and Where Winds Meet are free to play).";
   } else if (requiresFullSystem) {
-    verdictTitle = `No standalone GPU swap: stream via GeForce NOW (${formatUsd(cloudTotal)} for ${months} mo) or budget a full RTX 50 PC / laptop`;
-    verdictBody = `A ${setup === "console" ? "console (PS5, Xbox, or Switch 2)" : "Mac, phone, or handheld"} cannot install a standalone desktop ${gpu.shortName} (${formatUsd(gpu.msrp)} GPU-only MSRP). GeForce NOW Ultimate ($19.99/mo, 100h/mo cap) streams the 3 confirmed cloud titles (NBA 2K27, Hogwarts Legacy, Where Winds Meet) without buying a Windows PC; local play requires a full RTX 50 desktop build or RTX 50 gaming laptop.`;
+    verdictTitle = `Stream in the cloud (${formatUsd(cloudTotal)} for ${months} mo) — or budget for an ${laptopTarget.shortName} / full RTX 50 PC`;
+    verdictBody =
+      setup === "console"
+        ? `You can't install a desktop GPU inside a PS5, Xbox, or Switch 2, and DLSS 5 doesn't run on consoles. To try it without buying a gaming PC, stream the PC version of NBA 2K27, Hogwarts Legacy, or Where Winds Meet with GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) on another screen (laptop, Mac, Smart TV, or phone). For native ${resConfig.label} play, look at an ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full RTX 50 desktop build.`
+        : `You can't drop a standalone desktop card into a Mac, phone, or handheld. GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) lets you stream NBA 2K27, Hogwarts Legacy, and Where Winds Meet directly in the app or browser. For local ${resConfig.label} play (including War Thunder), you'll need a complete ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full Windows RTX 50 desktop.`;
   } else if (isRtx40) {
-    verdictTitle = `Wait for RTX 40 support ($0) — or sample on GeForce NOW for ${formatUsd(cloudTotal)} (${months} mo)`;
-    verdictBody = `NVIDIA has announced RTX 40 support after RTX 50 optimization, with no public date yet. Streaming for 1–3 months ($19.99–$59.97) lets you test the 3 confirmed cloud DLSS 5 titles (NBA 2K27, Hogwarts Legacy, Where Winds Meet) today without spending ${formatUsd(netGpuCost)} net on a ${gpu.shortName}.`;
+    verdictTitle = `Hold onto your RTX 40 ($0) — or sample DLSS 5 on GeForce NOW for ${formatUsd(cloudTotal)} (${months} mo)`;
+    verdictBody =
+      tradeInSurplus > 0
+        ? `Even if selling your old card covers the ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price) with ${formatUsd(tradeInSurplus)} left over, there's no rush to downgrade from an RTX 40 card when NVIDIA plans to add RTX 40 support later (no date yet). Try 1–3 months of GeForce NOW Ultimate ($19.99–$59.97) to test NBA 2K27, Hogwarts Legacy, or Where Winds Meet first.`
+        : `NVIDIA plans to bring DLSS 5 to RTX 40 cards after RTX 50 tuning, though there's no public date yet. Paying $19.99/mo for 1–3 months ($19.99–$59.97) lets you try the 3 confirmed cloud titles (NBA 2K27, Hogwarts Legacy, Where Winds Meet) today instead of spending ${formatUsd(netGpuCost)} out of pocket on an ${gpu.shortName}.`;
   } else if (cloudCheaper) {
-    verdictTitle = `GeForce NOW Ultimate saves ${formatUsd(savings)} over ${months} month${months === 1 ? "" : "s"}`;
-    verdictBody = `Paying $19.99/mo totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (subject to the 100-hour monthly playtime cap; covers NBA 2K27, Hogwarts Legacy, and Where Winds Meet), versus ${formatUsd(netGpuCost)} net for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch MSRP${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated trade-in` : ""}) in an existing compatible Windows PC. GPU-only break-even hits at Month ${breakEvenMonths}.`;
+    verdictTitle = `GeForce NOW Ultimate saves you ${formatUsd(savings)} over ${months} month${months === 1 ? "" : "s"}`;
+    verdictBody = `At $19.99/mo, cloud streaming totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (100 hrs/mo playtime cap; covers NBA 2K27, Hogwarts Legacy, and Where Winds Meet) — less than ${formatUsd(netGpuCost)} for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated resale` : ""}) in your existing Windows PC. Buying the card pays for itself in Month ${breakEvenMonths}.`;
+  } else if (tradeInSurplus > 0) {
+    verdictTitle = `Selling your old card covers the ${gpu.shortName} — you come out ${formatUsd(savings)} ahead of ${months} mo in the cloud`;
+    verdictBody = `Your $${effectiveTradeIn} resale estimate covers the ${formatUsd(gpu.msrp)} ${gpu.shortName} launch price with ${formatUsd(tradeInSurplus)} cash left over, while skipping ${formatUsd(cloudTotal)} in GeForce NOW fees over ${months} month${months === 1 ? "" : "s"}. Playing locally also removes the 100-hour monthly cap and lets you play War Thunder with DLSS 5.`;
   } else {
-    verdictTitle = `Upgrading to ${gpu.shortName} beats cloud streaming over ${months} months by ${formatUsd(savings)}`;
-    verdictBody = `Assuming you already have a compatible Windows PC, GeForce NOW Ultimate reaches ${formatUsd(cloudTotal)} over ${months} months — surpassing the ${formatUsd(netGpuCost)} net cost of an ${gpu.shortName} (GPU-only break-even at Month ${breakEvenMonths}). Local ownership also removes the 100-hour monthly cap and covers War Thunder locally.`;
+    verdictTitle = `Buying an ${gpu.shortName} beats cloud streaming over ${months} months by ${formatUsd(savings)}`;
+    verdictBody = `If you already own a compatible Windows PC, ${months} months of GeForce NOW Ultimate adds up to ${formatUsd(cloudTotal)} — more than the ${formatUsd(netGpuCost)} net cost of an ${gpu.shortName}${breakEvenMonths > 0 ? ` (pays for itself in Month ${breakEvenMonths})` : ""}. Running locally also removes the 100-hour monthly cap and unlocks War Thunder.`;
   }
 
   return (
@@ -260,22 +289,22 @@ export default function Dlss5CostCalculator() {
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Interactive Cost Simulator
+          <p className="text-xs font-semibold text-emerald-400">
+            Cost Calculator
           </p>
           <h2 id="calculator-heading" className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-            DLSS 5 Real Cost &amp; Break-Even Calculator
+            Cloud vs. RTX 50: What Will DLSS 5 Actually Cost You?
           </h2>
         </div>
         <p className="text-xs text-muted-foreground tabular-nums">
-          Software: $0 · Cloud: $19.99/mo · GPU: Official US MSRP
+          Software: $0 · Cloud: $19.99/mo · Cards: Official US launch prices
         </p>
       </div>
 
       {/* Step 1: Current hardware */}
       <div className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          1. What hardware do you already own?
+        <p className="text-xs font-semibold text-muted-foreground">
+          1. What do you game on right now?
         </p>
         <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {CURRENT_SETUPS.map((item) => {
@@ -307,8 +336,8 @@ export default function Dlss5CostCalculator() {
       {!alreadySupported && (
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              2. Target resolution for DLSS 5
+            <p className="text-xs font-semibold text-muted-foreground">
+              2. What resolution do you want to play at?
             </p>
             <div className="mt-2.5 grid grid-cols-3 gap-2">
               {(["1080p", "1440p", "4k"] as const).map((res) => {
@@ -327,7 +356,9 @@ export default function Dlss5CostCalculator() {
                   >
                     <span className="text-sm font-bold tabular-nums">{RESOLUTION_TARGETS[res].label}</span>
                     <span className="text-xs text-muted-foreground">
-                      {RESOLUTION_TARGETS[res].primaryGpu.shortName}
+                      {requiresFullSystem
+                        ? RESOLUTION_TARGETS[res].laptopTarget.shortName
+                        : RESOLUTION_TARGETS[res].primaryGpu.shortName}
                     </span>
                   </button>
                 );
@@ -337,7 +368,7 @@ export default function Dlss5CostCalculator() {
             {setup !== "console" && setup !== "mac-mobile" && (
               <div className="mt-4">
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Optional: Estimated resale / trade-in of old GPU
+                  Selling your old card? Subtract what you expect to get (optional)
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {TRADE_IN_PRESETS.map((val) => {
@@ -354,7 +385,7 @@ export default function Dlss5CostCalculator() {
                             : "border-white/10 bg-white/[0.02] text-muted-foreground [@media(hover:hover)]:hover:text-foreground"
                         }`}
                       >
-                        {val === 0 ? "No trade-in ($0)" : `-$${val}`}
+                        {val === 0 ? "Keep it ($0)" : `-$${val}`}
                       </button>
                     );
                   })}
@@ -367,7 +398,7 @@ export default function Dlss5CostCalculator() {
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="dlss5-months-slider"
-                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                className="text-xs font-semibold text-muted-foreground"
               >
                 3. How long do you plan to play?
               </label>
@@ -420,9 +451,9 @@ export default function Dlss5CostCalculator() {
           <>
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-white/[0.03] p-3.5">
-                <p className="text-xs text-muted-foreground">DLSS 5 software fee</p>
+                <p className="text-xs text-muted-foreground">DLSS 5 software</p>
                 <p className="mt-1 text-2xl font-extrabold text-emerald-400 tabular-nums">$0</p>
-                <p className="mt-1 text-xs text-muted-foreground">Included in Game Ready drivers</p>
+                <p className="mt-1 text-xs text-muted-foreground">Free inside NVIDIA Game Ready drivers</p>
               </div>
               <div className="rounded-xl bg-white/[0.03] p-3.5">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -433,26 +464,41 @@ export default function Dlss5CostCalculator() {
                   {formatUsd(cloudTotal)}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  $19.99/mo · RTX 5080 cloud rigs · 100h/mo cap
+                  $19.99/mo · RTX 5080 cloud PCs · 100 hrs/mo cap
                 </p>
               </div>
               <div className="rounded-xl bg-white/[0.03] p-3.5">
                 <p className="text-xs text-muted-foreground">
                   {requiresFullSystem
-                    ? `${gpu.shortName} (${gpu.vram}) GPU-only MSRP`
-                    : `${gpu.shortName} (${gpu.vram}) ${effectiveTradeIn > 0 ? "net cost" : "launch MSRP"}`}
+                    ? `Local PC / laptop pick (${resConfig.label})`
+                    : `${gpu.shortName} (${gpu.vram}) ${effectiveTradeIn > 0 ? "after resale" : "launch price"}`}
                 </p>
-                <p className="mt-1 text-2xl font-extrabold text-blue-300 tabular-nums">
-                  {formatUsd(netGpuCost)}
-                  {requiresFullSystem && (
-                    <span className="ml-1 text-xs font-semibold text-amber-300">+ PC</span>
-                  )}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                  {requiresFullSystem
-                    ? "Full Windows PC or RTX 50 laptop required"
-                    : `Break-even vs cloud: Month ${breakEvenMonths}`}
-                </p>
+                {requiresFullSystem ? (
+                  <>
+                    <p className="mt-1 text-xl font-extrabold text-blue-300">
+                      {laptopTarget.shortName}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {laptopTarget.vram} VRAM laptop · or desktop {gpu.shortName} ({formatUsd(gpu.msrp)} card) + PC
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-1 text-2xl font-extrabold text-blue-300 tabular-nums">
+                      {formatUsd(netGpuCost)}
+                      {tradeInSurplus > 0 && (
+                        <span className="ml-1.5 text-xs font-semibold text-emerald-300">
+                          +{formatUsd(tradeInSurplus)} left
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                      {tradeInSurplus > 0 || netGpuCost === 0
+                        ? "Pays for itself immediately vs. cloud"
+                        : `Pays for itself in Month ${breakEvenMonths}`}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
@@ -461,7 +507,7 @@ export default function Dlss5CostCalculator() {
             <figure className="mt-5 rounded-xl bg-black/35 p-2.5 sm:p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span className="font-semibold text-foreground/90">
-                  Cumulative cost curve (Months 1–36)
+                  Total cost over time (Months 1–36)
                 </span>
                 <span className="flex flex-wrap items-center gap-3 tabular-nums">
                   <span className="inline-flex items-center gap-1.5">
@@ -470,7 +516,7 @@ export default function Dlss5CostCalculator() {
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-blue-400" />
-                    {gpu.shortName} ({formatUsd(netGpuCost)})
+                    {gpu.shortName} ({tradeInSurplus > 0 ? `$0 · +${formatUsd(tradeInSurplus)} left` : formatUsd(netGpuCost)})
                   </span>
                 </span>
               </div>
@@ -478,7 +524,11 @@ export default function Dlss5CostCalculator() {
                 viewBox="0 0 560 230"
                 className="h-auto w-full"
                 role="img"
-                aria-label={`Break-even chart comparing GeForce NOW Ultimate cumulative cost ($19.99 per month, reaching ${formatUsd(cloudTotal)} at month ${months}) against ${gpu.shortName} net cost (${formatUsd(netGpuCost)}). Hardware breaks even at month ${breakEvenMonths}.`}
+                aria-label={
+                  tradeInSurplus > 0
+                    ? `Cost chart comparing GeForce NOW Ultimate ($19.99 per month, reaching ${formatUsd(cloudTotal)} at month ${months}) against an ${gpu.shortName} covered in full by your $${effectiveTradeIn} resale estimate with ${formatUsd(tradeInSurplus)} left over.`
+                    : `Cost chart comparing GeForce NOW Ultimate ($19.99 per month, reaching ${formatUsd(cloudTotal)} at month ${months}) against an ${gpu.shortName} net cost of ${formatUsd(netGpuCost)}. Buying the card pays for itself in month ${breakEvenMonths}.`
+                }
               >
                 {/* Horizontal grid lines */}
                 {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
@@ -603,7 +653,7 @@ export default function Dlss5CostCalculator() {
                 />
               </svg>
               <figcaption className="mt-1.5 text-xs text-muted-foreground">
-                {gpu.note} Launch MSRPs are NVIDIA reference baselines; live retail street prices fluctuate.
+                {gpu.note} Based on NVIDIA&apos;s official US launch prices — live store prices vary.
               </figcaption>
             </figure>
             )}
@@ -617,7 +667,7 @@ export default function Dlss5CostCalculator() {
                 onClick={() => trackRetailerClick(gfnLink.id, "dlss5-price-calculator", gfnLink.isAffiliate)}
                 className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/12 px-4 py-2 text-xs font-semibold text-emerald-200 transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-emerald-400"
               >
-                <span>Check GeForce NOW Ultimate ($19.99/mo)</span>
+                <span>Try GeForce NOW Ultimate ($19.99/mo)</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
               {(requiresFullSystem ? laptopFallbackLinks : primaryRetailLinks).map((item) => (
@@ -653,9 +703,9 @@ export default function Dlss5CostCalculator() {
               )}
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-              Affiliate disclosure: As an Amazon Associate we earn from qualifying purchases at no extra cost to you. Need model-by-model VRAM tiers? See our{" "}
+              Note: Amazon links are affiliate links — we may earn a small commission at no extra cost to you. Want model-by-model VRAM picks? See our{" "}
               <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
-                RTX 50 Series DLSS 5 buyer guide
+                RTX 50 Series buyer guide
               </Link>
               .
             </p>
@@ -668,13 +718,13 @@ export default function Dlss5CostCalculator() {
               href="/dlss-5-download"
               className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-500 px-4 text-xs font-bold text-black transition-transform active:scale-[0.98] [@media(hover:hover)]:hover:bg-emerald-400"
             >
-              Open official DLSS 5 setup steps →
+              See how to turn on DLSS 5 →
             </Link>
             <Link
               href="/dlss-5-games"
               className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-background px-4 text-xs font-semibold text-foreground transition-colors [@media(hover:hover)]:hover:border-blue-400"
             >
-              See the 4 live DLSS 5 games (2 are free-to-play)
+              Browse the 4 live games (2 are free)
             </Link>
           </div>
         )}

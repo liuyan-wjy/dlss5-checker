@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -25,11 +25,11 @@ type GameChoice = "hogwarts" | "nba2k27" | "warthunder" | "wwm" | "other";
 type IssueChoice = "first-setup" | "missing-greyed" | "fps-drop" | "laptop-igpu";
 
 const HARDWARE_OPTIONS: Array<{ id: HardwareChoice; label: string; tag: string }> = [
-  { id: "rtx-50", label: "RTX 50 / RTX Spark", tag: "Local officiel" },
-  { id: "rtx-40", label: "RTX 40 (4060–4090)", tag: "Planifié" },
-  { id: "rtx-30-old", label: "RTX 30 / 20 / GTX", tag: "Cloud requis" },
-  { id: "amd-intel", label: "AMD Radeon / Intel", tag: "Cloud requis" },
-  { id: "console-mobile", label: "PS5 / Xbox / Mac / Mobile", tag: "Cloud requis" },
+  { id: "rtx-50", label: "RTX 50 / RTX Spark", tag: "Compatible en local" },
+  { id: "rtx-40", label: "RTX 40 (4060–4090)", tag: "Prévu plus tard" },
+  { id: "rtx-30-old", label: "RTX 30 / 20 / GTX", tag: "Via le cloud" },
+  { id: "amd-intel", label: "AMD Radeon / Intel", tag: "Via le cloud" },
+  { id: "console-mobile", label: "PS5 / Xbox / Mac / Mobile", tag: "Via le cloud" },
 ];
 
 const GAME_OPTIONS: Record<
@@ -69,7 +69,7 @@ const GAME_OPTIONS: Record<
     menu: "Mettre à jour vers Eagle's Shadow → Options graphiques → Neural Rendering",
     hotkey: "Non documenté (interrupteur menu)",
     gfnConfirmed: false,
-    note: "Gratuit (Free-to-Play) sur PC ; idéal pour tester DLSS 5 en local sur RTX 50. GeForce NOW Ultimate non confirmé séparément pour ce titre.",
+    note: "Gratuit (Free-to-Play) sur PC : idéal pour tester DLSS 5 en local sur RTX 50. Pas encore confirmé pour DLSS 5 sur GeForce NOW Ultimate.",
   },
   wwm: {
     label: "Where Winds Meet",
@@ -93,16 +93,16 @@ const GAME_OPTIONS: Record<
 
 const ISSUE_OPTIONS: Array<{ id: IssueChoice; label: string }> = [
   { id: "missing-greyed", label: "Option absente / grisée" },
-  { id: "first-setup", label: "Première installation" },
+  { id: "first-setup", label: "Première mise en route" },
   { id: "fps-drop", label: "Chute de FPS" },
-  { id: "laptop-igpu", label: "PC portable (GPU intégré)" },
+  { id: "laptop-igpu", label: "PC portable (puce intégrée)" },
 ];
 
 const CHECKLIST_ITEMS = [
-  { id: "gpu", label: "Carte GeForce RTX 50 ou RTX Spark reconnue dans Windows" },
-  { id: "driver", label: "Pilote officiel NVIDIA Game Ready 621.24 WHQL (ou plus récent) installé" },
-  { id: "patch", label: "Jeu mis à jour (Steam / Epic / lanceur officiel) à la dernière version" },
-  { id: "upscaler", label: "Upscaler NVIDIA DLSS activé dans le menu vidéo avant Neural Rendering" },
+  { id: "gpu", label: "Carte GeForce RTX 50 ou RTX Spark bien détectée dans Windows" },
+  { id: "driver", label: "Pilote NVIDIA Game Ready 621.24 WHQL (ou plus récent) installé" },
+  { id: "patch", label: "Jeu à jour sur Steam, Epic ou son lanceur officiel" },
+  { id: "upscaler", label: "NVIDIA DLSS choisi comme upscaler avant d'activer Neural Rendering" },
 ] as const;
 
 const SHARED_STEP_IDS = new Set(["gpu", "driver"]);
@@ -111,7 +111,7 @@ export default function FrSetupWizard() {
   const [hardware, setHardware] = useState<HardwareChoice>("rtx-50");
   const [game, setGame] = useState<GameChoice>("hogwarts");
   const [issue, setIssue] = useState<IssueChoice>("missing-greyed");
-  const [sharedChecked, setSharedChecked] = useState<string[]>(["gpu"]);
+  const [sharedChecked, setSharedChecked] = useState<string[]>([]);
   const [gameChecked, setGameChecked] = useState<Record<GameChoice, string[]>>({
     hogwarts: [],
     nba2k27: [],
@@ -119,22 +119,42 @@ export default function FrSetupWizard() {
     wwm: [],
     other: [],
   });
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<{
+    status: "idle" | "copied" | "error";
+    game: GameChoice | null;
+  }>({ status: "idle", game: null });
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const gameData = GAME_OPTIONS[game];
   const isLocalReady = hardware === "rtx-50" && gameData.live;
   const isRtx40 = hardware === "rtx-40";
+  const isConsoleOrMobile = hardware === "console-mobile";
   const gfnLink = getGeForceNowLink("fr");
-  const rtx5060TiLink = getGpuRetailerLinks(
-    { id: "rtx-5060-ti", name: "NVIDIA GeForce RTX 5060 Ti" },
-    "fr",
-  )[0];
-  const rtx5070Link = getGpuRetailerLinks(
-    { id: "rtx-5070", name: "NVIDIA GeForce RTX 5070" },
-    "fr",
-  )[0];
+  const desktopCardLinks = [
+    getGpuRetailerLinks({ id: "rtx-5060-ti", name: "NVIDIA GeForce RTX 5060 Ti" }, "fr")[0],
+    getGpuRetailerLinks({ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070" }, "fr")[0],
+  ].filter(Boolean);
+  const laptopSystemLinks = [
+    getGpuRetailerLinks(
+      { id: "rtx-5060-laptop", name: "NVIDIA GeForce RTX 5060 Laptop GPU" },
+      "fr",
+    )[0],
+    getGpuRetailerLinks(
+      { id: "rtx-5070-laptop", name: "NVIDIA GeForce RTX 5070 Laptop GPU" },
+      "fr",
+    )[0],
+  ].filter(Boolean);
+  const hardwareLinks = isConsoleOrMobile ? laptopSystemLinks : desktopCardLinks;
 
   const checkedSteps = [...sharedChecked, ...(gameChecked[game] ?? [])];
+  const isCopiedForGame = copyState.status === "copied" && copyState.game === game;
+  const isCopyErrorForGame = copyState.status === "error" && copyState.game === game;
 
   function emitInteract(
     step: string,
@@ -166,6 +186,7 @@ export default function FrSetupWizard() {
   }
 
   async function handleCopySummary() {
+    const activeGame = game;
     const summary = [
       `DLSS 5 — ${gameData.label}`,
       `Pilote requis : ${gameData.driver}`,
@@ -173,13 +194,26 @@ export default function FrSetupWizard() {
       `Raccourci : ${gameData.hotkey}`,
       `Source : https://www.dlss5.net/fr/comment-activer-dlss-5`,
     ].join("\n");
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
       await navigator.clipboard.writeText(summary);
-      setCopied(true);
-      emitInteract("copy_checklist", game);
-      setTimeout(() => setCopied(false), 2200);
+      setCopyState({ status: "copied", game: activeGame });
+      emitInteract("copy_checklist", activeGame);
+      copyTimerRef.current = setTimeout(() => {
+        setCopyState((prev) =>
+          prev.game === activeGame ? { status: "idle", game: null } : prev,
+        );
+      }, 2400);
     } catch {
-      // Clipboard API unavailable in restricted contexts.
+      setCopyState({ status: "error", game: activeGame });
+      copyTimerRef.current = setTimeout(() => {
+        setCopyState((prev) =>
+          prev.game === activeGame ? { status: "idle", game: null } : prev,
+        );
+      }, 4000);
     }
   }
 
@@ -206,22 +240,22 @@ export default function FrSetupWizard() {
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Diagnostic interactif (30 secondes)
+          <p className="text-xs font-semibold text-emerald-400">
+            Vérification rapide (30 secondes)
           </p>
           <h2 id="assistant-heading" className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-            Assistant d&apos;activation &amp; dépannage DLSS 5
+            Vérifier votre PC et trouver le bon réglage DLSS 5
           </h2>
         </div>
         <p className="text-xs text-muted-foreground">
-          Sélectionnez votre matériel et votre jeu pour obtenir le chemin exact
+          Choisissez votre matériel et votre jeu : on vous donne la marche à suivre exacte.
         </p>
       </div>
 
       {/* Step 1: Hardware */}
       <div className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          1. Votre matériel actuel
+        <p className="text-xs font-semibold text-muted-foreground">
+          1. Sur quoi jouez-vous actuellement ?
         </p>
         <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {HARDWARE_OPTIONS.map((opt) => {
@@ -252,7 +286,7 @@ export default function FrSetupWizard() {
       {/* Step 2: Game */}
       <div className="mt-5">
         <p className="text-xs font-semibold text-muted-foreground">
-          2. Jeu dans lequel vous voulez activer DLSS 5
+          2. À quel jeu voulez-vous jouer avec DLSS 5 ?
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {(Object.keys(GAME_OPTIONS) as GameChoice[]).map((key) => {
@@ -265,6 +299,7 @@ export default function FrSetupWizard() {
                 aria-pressed={active}
                 onClick={() => {
                   setGame(key);
+                  setCopyState({ status: "idle", game: null });
                   emitInteract("game", key, { game: key });
                 }}
                 className={`min-h-11 rounded-xl border px-3.5 text-xs font-semibold transition-[transform,background-color,border-color] duration-150 touch-manipulation active:scale-[0.98] ${
@@ -283,8 +318,8 @@ export default function FrSetupWizard() {
       {/* Step 3: Symptom (only when RTX 50 + live game) */}
       {isLocalReady && (
         <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            3. Situation rencontrée
+          <p className="text-xs font-semibold text-muted-foreground">
+            3. Que se passe-t-il chez vous ?
           </p>
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {ISSUE_OPTIONS.map((opt) => {
@@ -321,48 +356,55 @@ export default function FrSetupWizard() {
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
                 <div>
                   <p className="text-base font-bold text-foreground">
-                    Activation locale prête — {gameData.label} sur RTX 50 / RTX Spark
+                    Bonne nouvelle : votre PC peut activer DLSS 5 dans {gameData.label}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {issueAdvice[issue]}
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={handleCopySummary}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-background px-3.5 text-xs font-semibold text-foreground transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] [@media(hover:hover)]:hover:border-blue-400"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                    <span>Récapitulatif copié</span>
-                  </>
-                ) : (
-                  <>
-                    <Clipboard className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copier le chemin menu</span>
-                  </>
+              <div className="flex flex-col items-start gap-1 sm:items-end">
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-background px-3.5 text-xs font-semibold text-foreground transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] [@media(hover:hover)]:hover:border-blue-400"
+                >
+                  {isCopiedForGame ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                      <span>Réglages copiés</span>
+                    </>
+                  ) : (
+                    <>
+                      <Clipboard className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copier le chemin menu</span>
+                    </>
+                  )}
+                </button>
+                {isCopyErrorForGame && (
+                  <p role="status" className="text-xs text-amber-300">
+                    Copie bloquée par le navigateur — sélectionnez le chemin ci-dessous.
+                  </p>
                 )}
-              </button>
+              </div>
             </div>
 
             <dl className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl bg-black/30 p-3.5">
                 <dt className="text-xs font-medium text-muted-foreground">
-                  Pilote minimal
+                  Pilote minimum
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-foreground">{gameData.driver}</dd>
               </div>
               <div className="rounded-xl bg-black/30 p-3.5">
                 <dt className="text-xs font-medium text-muted-foreground">
-                  Menu dans le jeu
+                  Où l&apos;activer dans le jeu
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-blue-300">{gameData.menu}</dd>
               </div>
               <div className="rounded-xl bg-black/30 p-3.5">
                 <dt className="text-xs font-medium text-muted-foreground">
-                  Raccourci avant / après
+                  Touche avant / après
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-semibold text-emerald-300">
                   {gameData.hotkey}
@@ -374,9 +416,9 @@ export default function FrSetupWizard() {
             {/* Interactive verification checklist */}
             <div className="mt-5 border-t border-white/10 pt-4">
               <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground/90">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground/90">
                   <Sliders className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
-                  <span>Liste de contrôle avant de lancer le jeu</span>
+                  <span>4 points rapides à vérifier avant de lancer le jeu</span>
                 </p>
                 <span className="text-xs font-bold text-emerald-300 tabular-nums">
                   {checkedSteps.length}/{CHECKLIST_ITEMS.length} vérifiés ({progressPct}%)
@@ -455,17 +497,31 @@ export default function FrSetupWizard() {
               <div>
                 <p className="text-base font-bold text-foreground">
                   {!gameData.gfnConfirmed
-                    ? `${gameData.label} : DLSS 5 confirmé uniquement en local sur RTX 50 / RTX Spark (pas sur GeForce NOW)`
-                    : isRtx40
-                      ? "RTX 40 : aucun bouton DLSS 5 local pour l'instant (support planifié sans date)"
-                      : "Pas d'activation locale officielle sur ce matériel — ne téléchargez aucun faux « .exe »"}
+                    ? `${gameData.label} : DLSS 5 fonctionne uniquement sur PC RTX 50 / RTX Spark (pas sur GeForce NOW)`
+                    : isConsoleOrMobile
+                      ? "Pas de DLSS 5 natif sur console, Mac ou mobile — passez par le cloud GeForce NOW"
+                      : isRtx40
+                        ? "RTX 40 : l'option DLSS 5 n'est pas encore arrivée en local (prévue sans date)"
+                        : "Pas de DLSS 5 en local sur cette carte — évitez les faux téléchargements"}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {!gameData.gfnConfirmed
-                    ? `Au 14 décembre 2026, DLSS 5 dans ${gameData.label} est officiellement confirmé uniquement en local sur GeForce RTX 50 et RTX Spark — pas séparément confirmé sur GeForce NOW Ultimate. Ne souscrivez pas à GeForce NOW en espérant DLSS 5 dans ${gameData.label} ; en cloud, GeForce NOW Ultimate (21,99 €/mois) prend en charge NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
-                    : isRtx40
-                      ? "NVIDIA a annoncé le support de la série RTX 40 après l'optimisation RTX 50, sans date publique au 14 décembre 2026. Vos fonctions DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent actives. Pour tester DLSS 5 dans ce jeu sans changer de carte, passez par GeForce NOW Ultimate (21,99 €/mois)."
-                      : "Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne proviennent pas de NVIDIA et exposent à des risques de malwares ou de sanctions anti-triche. Pour ce jeu sans RTX 50, le seul accès officiel est le streaming cloud GeForce NOW Ultimate (serveurs européens RTX 5080, 21,99 €/mois)."}
+                    ? isConsoleOrMobile
+                      ? `Une console (PS5, Xbox, Switch 2), un Mac ou un smartphone ne peut pas installer de carte graphique PC, et DLSS 5 dans ${gameData.label} n'est pas encore confirmé sur GeForce NOW Ultimate (au 14 décembre 2026). Pour y jouer avec DLSS 5, il faut un PC Windows ou un PC portable gamer RTX 50. En cloud (21,99 €/mois), GeForce NOW Ultimate prend en charge NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
+                      : `Au 14 décembre 2026, DLSS 5 dans ${gameData.label} n'est confirmé qu'en local sur GeForce RTX 50 et RTX Spark — il n'est pas encore confirmé sur GeForce NOW Ultimate. Inutile donc de prendre un abonnement cloud uniquement pour ce titre ; en cloud (21,99 €/mois), GeForce NOW Ultimate couvre NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
+                    : isConsoleOrMobile
+                      ? `Vous ne pouvez pas installer DLSS 5 (ni une carte RTX 50 de bureau) sur une console, un Mac ou un téléphone, et aucun APK Android officiel n'existe. Pour jouer à ${gameData.label} avec DLSS 5, passez par GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080) : sur Mac ou mobile via l'application ou Safari ; si vous jouez sur PS5, Xbox ou Switch 2, il vous faudra un autre écran compatible (PC, Mac, Smart TV ou smartphone) et posséder la version PC du jeu. Pour jouer en local, il faut un PC portable gamer RTX 50 ou un PC Windows complet.`
+                      : isRtx40
+                        ? `NVIDIA prévoit d'ajouter DLSS 5 sur les RTX 40 après l'optimisation des RTX 50, sans date annoncée au 14 décembre 2026. Vos options DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent disponibles. Pour tester DLSS 5 dans ${gameData.label} sans changer de carte, un mois de GeForce NOW Ultimate (21,99 €) suffit.`
+                        : `Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne viennent pas de NVIDIA et exposent votre PC à des malwares ou à des sanctions anti-triche. Pour jouer à ${gameData.label} avec DLSS 5 sans changer de carte, la seule solution officielle est GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080).`}
+                  {isConsoleOrMobile && (
+                    <>
+                      {" "}
+                      <Link href="/fr/dlss-5-ps5" className="text-blue-400 hover:underline">
+                        Voir notre guide complet PS5, Xbox, Switch 2 &amp; Mac →
+                      </Link>
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -484,37 +540,26 @@ export default function FrSetupWizard() {
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               )}
-              {rtx5060TiLink && (
+              {hardwareLinks.map((link, index) => (
                 <a
-                  href={rtx5060TiLink.href}
+                  key={link.id}
+                  href={link.href}
                   target="_blank"
-                  rel={linkRel(rtx5060TiLink.isAffiliate)}
-                  onClick={() =>
-                    trackRetailerClick(rtx5060TiLink.id, "fr-setup-wizard", rtx5060TiLink.isAffiliate)
-                  }
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-background px-4 py-2 text-xs font-semibold text-foreground transition-[transform,border-color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-blue-400"
+                  rel={linkRel(link.isAffiliate)}
+                  onClick={() => trackRetailerClick(link.id, "fr-setup-wizard", link.isAffiliate)}
+                  className={`inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border px-4 py-2 text-xs transition-[transform,border-color,color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-blue-400 ${
+                    index === 0
+                      ? "border-white/15 bg-background font-semibold text-foreground"
+                      : "border-white/10 bg-white/[0.02] font-medium text-muted-foreground [@media(hover:hover)]:hover:text-foreground"
+                  }`}
                 >
-                  <span>{rtx5060TiLink.label}</span>
+                  <span>{link.label}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
-              )}
-              {rtx5070Link && (
-                <a
-                  href={rtx5070Link.href}
-                  target="_blank"
-                  rel={linkRel(rtx5070Link.isAffiliate)}
-                  onClick={() =>
-                    trackRetailerClick(rtx5070Link.id, "fr-setup-wizard", rtx5070Link.isAffiliate)
-                  }
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-2 text-xs font-medium text-muted-foreground transition-[transform,border-color,color] duration-150 touch-manipulation active:scale-[0.98] sm:w-auto [@media(hover:hover)]:hover:border-blue-400 [@media(hover:hover)]:hover:text-foreground"
-                >
-                  <span>{rtx5070Link.label}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              )}
+              ))}
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-              Transparence : liens affiliés Amazon.fr susceptibles de générer une commission sans surcoût pour vous.
+              Info : les liens Amazon.fr sont des liens affiliés — nous pouvons recevoir une petite commission sans surcoût pour vous.
             </p>
           </div>
         )}

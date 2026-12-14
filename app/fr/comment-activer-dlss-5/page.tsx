@@ -84,7 +84,7 @@ const LIVE_GAMES_FR = [
     driver: "Game Ready à jour",
     menu: "Mettre à jour le client Eagle's Shadow → Options graphiques → Neural Rendering",
     hotkey: "Interrupteur menu",
-    gfn: "Non confirmé séparément",
+    gfn: "Pas encore confirmé",
   },
   {
     game: "Where Winds Meet",
@@ -125,8 +125,8 @@ const TROUBLESHOOTING_FR = [
   },
   {
     symptom: "Vous avez une RTX 40, RTX 30, AMD Radeon, PS5 ou Mac",
-    cause: "En local, DLSS 5 est limité aux RTX 50 et RTX Spark. RTX 40 est planifiée sans date ; RTX 30/20, AMD, consoles et Mac n'ont pas de support natif.",
-    fix: "N'installez aucun faux utilitaire « DLSS 5 Download ». Le seul accès officiel sans RTX 50 est le streaming sur GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080).",
+    cause: "En local, DLSS 5 est réservé aux RTX 50 et RTX Spark. Les RTX 40 sont prévues sans date ; les RTX 30/20, AMD, consoles et Mac ne le prennent pas en charge en natif.",
+    fix: "Évitez tout faux utilitaire « DLSS 5 Download ». Le seul accès officiel sans RTX 50 est GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080) — sur PS5, Xbox ou Switch 2, il faut passer par un autre écran compatible avec votre version PC du jeu.",
   },
 ];
 
@@ -254,7 +254,7 @@ export default function FrenchSetupGuidePage() {
         <header className="mb-5">
           <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-emerald-300">
-              Guide officiel vérifié · Pilote 621.24 WHQL+
+              Guide indépendant · Pilote 621.24 WHQL+
             </span>
             <span className="text-muted-foreground">
               Vérifié le <time dateTime={CHECKED}>{CHECKED_LABEL}</time>
@@ -264,35 +264,35 @@ export default function FrenchSetupGuidePage() {
             Comment télécharger et activer DLSS 5 sur PC
           </h1>
           <p className="mt-3 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
-            <strong>Il n&apos;existe aucun installateur indépendant ni fichier APK officiel pour télécharger DLSS 5.</strong>{" "}
-            Pour l&apos;activer officiellement sur PC Windows, trois conditions suffisent : une carte{" "}
-            <strong>GeForce RTX 50</strong> (ou PC portable RTX Spark), le pilote{" "}
+            <strong>Il n&apos;y a aucun installateur séparé ni fichier APK à télécharger pour DLSS 5.</strong>{" "}
+            Pour l&apos;activer sur votre PC Windows, il vous faut simplement trois choses : une carte{" "}
+            <strong>GeForce RTX 50</strong> (ou un PC portable RTX Spark), le pilote{" "}
             <strong>NVIDIA Game Ready 621.24 WHQL</strong> (ou plus récent) via NVIDIA App, et l&apos;un
-            des <strong>4 jeux officiellement patchés</strong> (<em>NBA 2K27</em>,{" "}
+            des <strong>4 jeux déjà mis à jour</strong> (<em>NBA 2K27</em>,{" "}
             <em>Hogwarts Legacy</em>, <em>War Thunder</em> ou <em>Where Winds Meet</em>).
           </p>
 
           {/* 3-Fact Summary Strip */}
           <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-              <p className="text-xs font-medium text-emerald-300">Où le « télécharger »</p>
+              <p className="text-xs font-medium text-emerald-300">Où récupérer DLSS 5</p>
               <p className="mt-0.5 text-base font-bold text-foreground">NVIDIA App / nvidia.fr</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Pilote Game Ready 621.24 WHQL+ + mise à jour officielle du jeu.
+                Gratuit avec le pilote 621.24 WHQL+ et la mise à jour du jeu.
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
               <p className="text-xs font-medium text-blue-300">Où l&apos;activer</p>
-              <p className="mt-0.5 text-base font-bold text-foreground">Dans le menu du jeu</p>
+              <p className="mt-0.5 text-base font-bold text-foreground">Dans les options du jeu</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                Pas d&apos;interrupteur global dans NVIDIA App (raccourcis F9 / Shift+Alt+B).
+                Pas de bouton global dans NVIDIA App (raccourcis F9 / Shift+Alt+B).
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-              <p className="text-xs font-medium text-amber-300">Sans carte RTX 50</p>
+              <p className="text-xs font-medium text-amber-300">Vous n&apos;avez pas de RTX 50 ?</p>
               <p className="mt-0.5 text-base font-bold text-foreground">GeForce NOW Ultimate</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                21,99 €/mois sur serveurs européens RTX 5080 (aucun mod requis).
+                21,99 €/mois sur serveurs européens RTX 5080, sans aucun mod.
               </p>
             </div>
           </div>
@@ -301,11 +301,11 @@ export default function FrenchSetupGuidePage() {
           <nav aria-label="Sommaire de la page" className="mt-4 flex flex-wrap gap-2 text-xs">
             {[
               { href: "#assistant", label: "Assistant" },
-              { href: "#chaine-officielle", label: "Officiel vs faux" },
+              { href: "#chaine-officielle", label: "Officiel vs pièges" },
               { href: "#jeux-menus", label: "4 jeux & menus" },
               { href: "#depannage", label: "Dépannage" },
               { href: "#faux-fichiers", label: "Risques mods" },
-              { href: "#alternatives", label: "Cloud & RTX 50" },
+              { href: "#alternatives", label: "Sans RTX 50" },
               { href: "#faq", label: "FAQ" },
             ].map((item) => (
               <a
@@ -325,13 +325,12 @@ export default function FrenchSetupGuidePage() {
         {/* Bespoke Static SVG Diagram: Official 3-Link Pipeline vs Fake Downloads */}
         <section id="chaine-officielle" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Chaîne officielle d&apos;activation vs pièges « DLSS 5 Download »
+            Comment obtenir DLSS 5 sans risque (et éviter les faux téléchargements)
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            De nombreux résultats francophones pour <em>« DLSS 5 download »</em> renvoient vers des
-            archives tierces (DLSS 5 Swapper, gestionnaires non officiels ou tutoriels basés sur des
-            fichiers fuités de septembre). Voici la différence exacte entre le circuit officiel NVIDIA et
-            les téléchargements à risque.
+            En tapant <em>« DLSS 5 download »</em> sur Google, on tombe vite sur des utilitaires tiers
+            (DLSS 5 Swapper, gestionnaires non officiels) ou des archives douteuses. Voici en un coup
+            d&apos;œil la vraie méthode NVIDIA face aux téléchargements à éviter.
           </p>
 
           <figure
@@ -343,18 +342,18 @@ export default function FrenchSetupGuidePage() {
               viewBox="0 0 680 250"
               className="hidden h-auto w-full sm:block"
               role="img"
-              aria-label="Schéma comparant la chaîne officielle NVIDIA en 3 étapes (GPU RTX 50 ou RTX Spark, pilote Game Ready 621.24 WHQL via NVIDIA App, puis patch et menu graphique du jeu) face aux faux fichiers DLSS 5 .exe, APK Android et mods non signés présentant des risques malware et anti-triche."
+              aria-label="Schéma comparant la méthode officielle NVIDIA en 3 étapes (GPU RTX 50 ou RTX Spark, pilote Game Ready 621.24 WHQL via NVIDIA App, puis patch et menu graphique du jeu) face aux faux fichiers DLSS 5 .exe, APK Android et mods non signés présentant des risques malware et anti-triche."
             >
               {/* Official Row Header */}
-              <text x="8" y="22" fill="#6ee7b7" fontSize="12" fontWeight="700">
-                CIRCUIT OFFICIEL NVIDIA (0 € · SÉCURISÉ)
+              <text x="8" y="22" fill="#6ee7b7" fontSize="13" fontWeight="700">
+                Méthode officielle NVIDIA (0 € · sans risque)
               </text>
 
               {/* Box 1 */}
               <rect x="8" y="34" width="196" height="78" rx="10" fill="rgba(16,185,129,0.10)" stroke="rgba(52,211,153,0.45)" strokeWidth="1.2" />
-              <text x="22" y="57" fill="#a7f3d0" fontSize="11" fontWeight="700">ÉTAPE 1 · MATÉRIEL</text>
+              <text x="22" y="57" fill="#a7f3d0" fontSize="12" fontWeight="700">Étape 1 · Matériel</text>
               <text x="22" y="76" fill="#f8fafc" fontSize="13" fontWeight="700">RTX 50 ou RTX Spark</text>
-              <text x="22" y="95" fill="rgba(255,255,255,0.72)" fontSize="11">Desktop, PC portable ou GFN</text>
+              <text x="22" y="95" fill="rgba(255,255,255,0.75)" fontSize="12">PC fixe, portable ou GFN</text>
 
               {/* Arrow 1 -> 2 */}
               <line x1="206" y1="73" x2="236" y2="73" stroke="#34d399" strokeWidth="2" />
@@ -362,9 +361,9 @@ export default function FrenchSetupGuidePage() {
 
               {/* Box 2 */}
               <rect x="246" y="34" width="196" height="78" rx="10" fill="rgba(59,130,246,0.10)" stroke="rgba(96,165,250,0.45)" strokeWidth="1.2" />
-              <text x="260" y="57" fill="#93c5fd" fontSize="11" fontWeight="700">ÉTAPE 2 · PILOTE</text>
+              <text x="260" y="57" fill="#93c5fd" fontSize="12" fontWeight="700">Étape 2 · Pilote</text>
               <text x="260" y="76" fill="#f8fafc" fontSize="13" fontWeight="700">Game Ready 621.24+</text>
-              <text x="260" y="95" fill="rgba(255,255,255,0.72)" fontSize="11">Via NVIDIA App ou nvidia.fr</text>
+              <text x="260" y="95" fill="rgba(255,255,255,0.75)" fontSize="12">Via NVIDIA App ou nvidia.fr</text>
 
               {/* Arrow 2 -> 3 */}
               <line x1="444" y1="73" x2="474" y2="73" stroke="#60a5fa" strokeWidth="2" />
@@ -372,24 +371,24 @@ export default function FrenchSetupGuidePage() {
 
               {/* Box 3 */}
               <rect x="484" y="34" width="188" height="78" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.55)" strokeWidth="1.2" />
-              <text x="498" y="57" fill="#a7f3d0" fontSize="11" fontWeight="700">ÉTAPE 3 · EN JEU</text>
+              <text x="498" y="57" fill="#a7f3d0" fontSize="12" fontWeight="700">Étape 3 · En jeu</text>
               <text x="498" y="76" fill="#f8fafc" fontSize="13" fontWeight="700">Menu Neural Rendering</text>
-              <text x="498" y="95" fill="rgba(255,255,255,0.72)" fontSize="11">4 jeux live (F9 / Shift+Alt+B)</text>
+              <text x="498" y="95" fill="rgba(255,255,255,0.75)" fontSize="12">4 jeux (F9 / Shift+Alt+B)</text>
 
               {/* Divider */}
               <line x1="8" y1="136" x2="672" y2="136" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
 
               {/* Warning Row */}
-              <text x="8" y="160" fill="#fca5a5" fontSize="12" fontWeight="700">
-                À ÉVITER : SOURCES NON OFFICIELLES FRÉQUENTES SUR GOOGLE
+              <text x="8" y="160" fill="#fca5a5" fontSize="13" fontWeight="700">
+                À éviter : faux fichiers et mods non officiels sur Google
               </text>
               <rect x="8" y="172" width="320" height="66" rx="10" fill="rgba(239,68,68,0.09)" stroke="rgba(248,113,113,0.38)" strokeWidth="1.2" />
               <text x="22" y="196" fill="#fecaca" fontSize="12.5" fontWeight="700">Faux « DLSS 5 Installer.exe » / APK Android</text>
-              <text x="22" y="216" fill="rgba(255,255,255,0.72)" fontSize="11">Aucun exécutable autonome n&apos;existe → risque malware</text>
+              <text x="22" y="216" fill="rgba(255,255,255,0.75)" fontSize="12">Aucun fichier autonome officiel → risque malware</text>
 
               <rect x="344" y="172" width="328" height="66" rx="10" fill="rgba(245,158,11,0.08)" stroke="rgba(251,191,36,0.38)" strokeWidth="1.2" />
               <text x="358" y="196" fill="#fde68a" fontSize="12.5" fontWeight="700">Mods tiers (DLSS 5 Swapper / Manager / forks)</text>
-              <text x="358" y="216" fill="rgba(255,255,255,0.72)" fontSize="11">DLL non signées · risque anti-triche &amp; forte chute FPS</text>
+              <text x="358" y="216" fill="rgba(255,255,255,0.75)" fontSize="12">DLL non signées · risque anti-triche &amp; chute FPS</text>
             </svg>
 
             {/* Mobile Vertical Pipeline Diagram */}
@@ -430,7 +429,7 @@ export default function FrenchSetupGuidePage() {
             </div>
 
             <figcaption id="fr-pipeline-caption" className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              Téléchargez uniquement vos pilotes depuis{" "}
+              Téléchargez toujours vos pilotes directement depuis{" "}
               <a
                 href={SOURCES.nvidiaAppFr}
                 target="_blank"
@@ -448,7 +447,7 @@ export default function FrenchSetupGuidePage() {
               >
                 page officielle des pilotes NVIDIA
               </a>
-              . Ce site est un guide indépendant et ne distribue aucun fichier binaire.
+              . Ce site est un guide indépendant et ne propose aucun fichier à télécharger.
             </figcaption>
           </figure>
         </section>
@@ -459,19 +458,20 @@ export default function FrenchSetupGuidePage() {
             Les 4 jeux compatibles DLSS 5 : pilote, menu exact et raccourci
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Installer le pilote seul ne crée pas l&apos;option dans un jeu qui n&apos;a pas reçu son patch
-            officiel. Au {CHECKED_LABEL}, quatre jeux PC proposent DLSS 5 Neural Rendering en direct — dont{" "}
-            <strong>deux gratuits (Free-to-Play)</strong> : <em>War Thunder</em> et <em>Where Winds Meet</em>.
+            Mettre le pilote à jour ne suffit pas si le jeu lui-même ne gère pas encore DLSS 5. Au{" "}
+            {CHECKED_LABEL}, quatre jeux PC l&apos;intègrent — dont{" "}
+            <strong>deux gratuits (Free-to-Play)</strong> pour tester sans rien payer :{" "}
+            <em>War Thunder</em> et <em>Where Winds Meet</em>.
           </p>
 
           {/* Desktop Table */}
           <div className="mt-5 hidden overflow-hidden rounded-xl border border-white/10 md:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/[0.04] text-xs uppercase tracking-wider text-muted-foreground">
+              <thead className="border-b border-white/10 bg-white/[0.04] text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Jeu</th>
                   <th className="px-4 py-3 font-semibold">Pilote requis</th>
-                  <th className="px-4 py-3 font-semibold">Chemin exact dans les options</th>
+                  <th className="px-4 py-3 font-semibold">Où l&apos;activer dans le jeu</th>
                   <th className="px-4 py-3 font-semibold">Raccourci</th>
                   <th className="px-4 py-3 font-semibold">GeForce NOW</th>
                 </tr>
@@ -531,7 +531,7 @@ export default function FrenchSetupGuidePage() {
         {/* Section: Troubleshooting */}
         <section id="depannage" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Dépannage : option DLSS 5 absente, grisée ou FPS trop bas
+            DLSS 5 absent, grisé ou FPS en baisse ? Les solutions rapides
           </h2>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {TROUBLESHOOTING_FR.map((item) => (
@@ -608,36 +608,38 @@ export default function FrenchSetupGuidePage() {
         {/* Section: Cloud & RTX 50 Alternatives in France */}
         <section id="alternatives" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Pas de RTX 50 ? Tester DLSS 5 en France via le cloud ou comparer les cartes
+            Pas de RTX 50 ? Comment tester DLSS 5 en France malgré tout
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Si votre PC possède une RTX 40 (support planifié sans date), une RTX 30/20, une carte AMD ou un
-            Mac, <strong>GeForce NOW Ultimate (21,99 €/mois en France/Europe)</strong> permet de streamer{" "}
-            <em>NBA 2K27</em>, <em>Hogwarts Legacy</em> et <em>Where Winds Meet</em> sur serveurs européens
-            RTX 5080 (forfait mensuel avec limite de 100 heures/mois). Si vous envisagez de passer sur une
-            carte locale, comparez d&apos;abord la VRAM (privilégiez 12 Go à 16 Go en 1440p).
+            Avec une RTX 40 (support prévu sans date), une RTX 30/20, une carte AMD ou un Mac,{" "}
+            <strong>GeForce NOW Ultimate (21,99 €/mois en France et en Europe)</strong> vous laisse
+            lancer <em>NBA 2K27</em>, <em>Hogwarts Legacy</em> et <em>Where Winds Meet</em> sur des
+            serveurs européens RTX 5080 (forfait mensuel limité à 100 heures/mois). Sur console (PS5,
+            Xbox, Switch 2), il faut utiliser un autre écran compatible avec votre version PC du jeu. Si
+            vous prévoyez d&apos;acheter une carte locale, visez 12 Go à 16 Go de VRAM pour être à
+            l&apos;aise en 1440p.
           </p>
 
           <UpgradeOptionsCard
             gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
             placement="fr-comment-activer-dlss-5"
             locale="fr"
-            heading="Profiter du DLSS 5 en France : GeForce NOW Ultimate ou RTX 50 sur Amazon.fr"
+            heading="Tester DLSS 5 en France : GeForce NOW Ultimate ou cartes RTX 50 sur Amazon.fr"
             featuredLinks={[...rtx5060TiLinks, ...rtx5070LaptopLinks]}
           />
 
           <UpdateAlertForm
             sourcePage="fr-comment-activer-dlss-5"
             locale="fr"
-            heading="Être averti dès le lancement officiel sur RTX 40 ou un nouveau jeu DLSS 5"
-            description="Un seul e-mail court lorsque NVIDIA confirme la date RTX 40 ou qu'un nouveau jeu reçoit son patch DLSS 5. Double opt-in, sans spam."
+            heading="Prévenu par e-mail dès que RTX 40 ou un nouveau jeu est compatible"
+            description="Un seul court message quand NVIDIA annonce la date RTX 40 ou qu'un nouveau jeu reçoit DLSS 5. Double opt-in, zéro spam."
           />
         </section>
 
         {/* FAQ Section */}
         <section id="faq" className="my-12">
           <h2 className="mb-4 text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Questions fréquentes sur le téléchargement et l&apos;activation de DLSS 5
+            Questions fréquentes sur DLSS 5
           </h2>
           <div className="space-y-2.5">
             {FAQ_FR.map((item) => (

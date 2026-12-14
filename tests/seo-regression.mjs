@@ -1051,6 +1051,8 @@ assert.match(frSetupHtml, /aria-labelledby="fr-pipeline-caption"/, "FR setup pag
 assert.match(frSetupHtml, /aria-label="Lire la vidéo: /, "FR setup page must include localized click-to-load video");
 assert.doesNotMatch(frSetupHtml, /<iframe/, "FR setup page must not preload YouTube iframe");
 assert.match(frSetupText, /621\.24 WHQL[\s\S]*Shift\+Alt\+B[\s\S]*F9/, "FR setup page must include exact driver and hotkeys");
+assert.match(frSetupText, /0\s*\/\s*4 vérifiés\s*\(\s*0\s*%\s*\)/, "FR setup checklist must start unchecked at 0/4");
+assert.doesNotMatch(frSetupText, /Guide officiel vérifié/, "FR setup badge must clearly state independent guide");
 assert.match(frSetupHtml, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR setup page must render ordered Amazon.fr upgrade links");
 assert.match(frSetupHtml, /Voir les offres GeForce NOW Ultimate/, "FR setup page must render French GeForce NOW Ultimate link");
 for (const setupRoute of ["dlss-5-download", "pt/como-ativar-dlss-5", "de/dlss-5-aktivieren", "fr/comment-activer-dlss-5"]) {

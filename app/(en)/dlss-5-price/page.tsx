@@ -158,7 +158,7 @@ const LIVE_GAMES_COST = [
     href: "/dlss-5-games",
     priceType: "Free-to-Play ($0)",
     badge: "border-emerald-500/35 bg-emerald-500/12 text-emerald-300",
-    gfnNote: "Local RTX 50 / RTX Spark live since Nov 12, 2026 (GFN Ultimate not separately confirmed).",
+    gfnNote: "Live locally on RTX 50 / RTX Spark since Nov 12, 2026 (not yet confirmed for DLSS 5 on GeForce NOW Ultimate).",
   },
   {
     game: "Where Winds Meet",
@@ -170,7 +170,7 @@ const LIVE_GAMES_COST = [
   {
     game: "Hogwarts Legacy",
     href: "/games/hogwarts-legacy-dlss-5",
-    priceType: "Paid game (frequent sales)",
+    priceType: "Paid game (often on sale)",
     badge: "border-blue-500/35 bg-blue-500/12 text-blue-300",
     gfnNote: "Live since Nov 5, 2026 on RTX 50, RTX Spark, and GeForce NOW Ultimate (driver 621.14+).",
   },
@@ -179,22 +179,22 @@ const LIVE_GAMES_COST = [
     href: "/games/nba-2k27-dlss-5",
     priceType: "Paid game",
     badge: "border-blue-500/35 bg-blue-500/12 text-blue-300",
-    gfnNote: "First live game (Sept 3, 2026; faster Oct 16 model) on RTX 50, RTX Spark, and GFN Ultimate.",
+    gfnNote: "First live game (Sept 3, 2026; faster Oct 16 model) on RTX 50, RTX Spark, and GeForce NOW Ultimate.",
   },
 ];
 
 const COST_TRAPS = [
   {
-    title: "1. Confusing free NVIDIA DLSS 5 with paid Patreon DLSS mods",
-    body: "Threads on Reddit (such as r/skyrimmods) often debate paying for third-party frame-generation or upscaler mods made by independent modders. Those paid mods are unrelated to NVIDIA's official DLSS 5 Neural Rendering feature, which ships at $0 inside official Game Ready drivers.",
+    title: "1. Mixing up free NVIDIA DLSS 5 with paid Patreon DLSS mods",
+    body: "You'll often see Reddit threads (especially in r/skyrimmods) arguing about paying for third-party DLSS or frame-gen mods made by independent modders. Those have nothing to do with NVIDIA's official DLSS 5 Neural Rendering, which is $0 inside regular Game Ready drivers.",
   },
   {
-    title: "2. Fake 'DLSS 5 Pro / Universal Unlocker' download sites",
-    body: "No site can sell you a legitimate standalone DLSS 5 installer or Android APK. Any page asking for payment or an executable download to unlock DLSS 5 on GTX, RTX 30, or AMD GPUs is unofficial and carries malware and anti-cheat risks.",
+    title: "2. Fake “DLSS 5 Pro” or “Universal Unlocker” download pages",
+    body: "Nobody can sell you a legitimate standalone DLSS 5 installer or Android APK. Any site asking for money — or telling you to run an .exe to unlock DLSS 5 on GTX, RTX 30, or AMD cards — is unofficial and puts your PC and game accounts at risk.",
   },
   {
-    title: "3. Upgrading a healthy RTX 40 card before NVIDIA ships RTX 40 support",
-    body: "NVIDIA has publicly stated that RTX 40 series support is planned after RTX 50 optimization (no release date as of December 14, 2026). Paying $549+ solely for the 4 currently live DLSS 5 games rarely makes financial sense when a single $19.99 month of GeForce NOW Ultimate lets you test the three confirmed cloud titles (NBA 2K27, Hogwarts Legacy, and Where Winds Meet) first.",
+    title: "3. Replacing a healthy RTX 40 card before NVIDIA ships RTX 40 support",
+    body: "NVIDIA says RTX 40 support is planned after RTX 50 tuning (no release date yet as of December 14, 2026). Spending $549+ just for the 4 currently live games rarely makes sense when one $19.99 month of GeForce NOW Ultimate lets you test NBA 2K27, Hogwarts Legacy, and Where Winds Meet first.",
   },
 ];
 
@@ -202,32 +202,32 @@ const FAQ_ITEMS = [
   {
     question: "Is NVIDIA DLSS 5 free, or do you have to pay for it?",
     answer:
-      "NVIDIA DLSS 5 software is completely free ($0). There is no license fee, DLC charge, or NVIDIA App subscription required to enable DLSS 5. It arrives automatically through official NVIDIA Game Ready drivers (621.24 WHQL or newer covers all four live games) and official game updates.",
+      "DLSS 5 software is 100% free ($0). There's no license fee, DLC charge, or NVIDIA App subscription. You get it automatically through NVIDIA Game Ready drivers (621.24 WHQL or newer covers all four live games) and normal game updates.",
   },
   {
     question: "What is the cheapest way to try DLSS 5 right now?",
     answer:
-      "If you do not own an RTX 50 PC, the cheapest official way to experience DLSS 5 is GeForce NOW Ultimate at $19.99 per month in the US (€21.99/month in Europe), which streams supported games on NVIDIA RTX 5080 cloud rigs with a 100-hour monthly playtime cap. You can pair it with a free-to-play live title like Where Winds Meet for $0 extra game spend.",
+      "If you don't own an RTX 50 PC, the cheapest official option is GeForce NOW Ultimate at $19.99/month in the US (€21.99/month in Europe), which streams supported games on RTX 5080 cloud PCs (100-hour monthly playtime cap). Pair it with free-to-play Where Winds Meet and you won't even need to buy a game.",
   },
   {
-    question: "What is the cheapest graphics card that supports DLSS 5 locally?",
+    question: "What is the cheapest graphics card that runs DLSS 5 locally?",
     answer:
-      "The GeForce RTX 5050 ($249 official US launch MSRP, 8GB VRAM) is the lowest-priced desktop card that natively supports DLSS 5, followed by the RTX 5060 ($299 MSRP, 8GB). For 1440p Neural Rendering without tight VRAM limits, the RTX 5060 Ti 16GB ($429 MSRP) and RTX 5070 ($549 MSRP) offer noticeably stronger value.",
+      "The GeForce RTX 5050 ($249 official US launch price, 8GB VRAM) is the cheapest desktop card with native DLSS 5, followed by the RTX 5060 ($299, 8GB). For 1440p without bumping into 8GB VRAM limits, the RTX 5060 Ti 16GB ($429) and RTX 5070 ($549) are much easier to recommend.",
   },
   {
-    question: "Is GeForce NOW Ultimate or buying an RTX 50 GPU cheaper long term?",
+    question: "Is GeForce NOW Ultimate or buying an RTX 50 card cheaper over time?",
     answer:
-      "GeForce NOW Ultimate ($19.99/mo) is cheaper for short-term testing or playing a handful of games: 12 months costs $239.88, which is still less than an RTX 5050 ($249 MSRP) or RTX 5060 ($299 MSRP). Buying an RTX 5060 breaks even at Month 15, an RTX 5060 Ti 16GB at Month 22, and an RTX 5070 at Month 28 — sooner if you resell your old GPU.",
+      "GeForce NOW Ultimate ($19.99/mo) wins for short-term testing or playing just a few titles: a full year costs $239.88 — still less than an RTX 5050 ($249) or RTX 5060 ($299). Buying an RTX 5060 pays for itself in Month 15, an RTX 5060 Ti 16GB in Month 22, and an RTX 5070 in Month 28 — or sooner if you sell your old GPU.",
   },
   {
     question: "Why do articles say DLSS 5 'costs' 50% to 70%?",
     answer:
-      "Those headlines refer to frame-rate (FPS) performance overhead, not a dollar price. In early September 2026 tests on NBA 2K27 without frame generation, GameGPU measured 162 FPS dropping to 68 FPS on an RTX 5090 at 4K (~58% lower) and PC Gamer measured 230 FPS dropping to 93 FPS on an RTX 5080 at 1440p (~60% lower). NVIDIA's October 2026 faster model cut GPU cost by roughly half and reduced 4K VRAM usage by ~20%.",
+      "They mean frame-rate (FPS) cost, not money. In early September 2026 NBA 2K27 tests without frame generation, GameGPU saw an RTX 5090 drop from 162 FPS to 68 FPS at 4K (~58% lower), and PC Gamer saw an RTX 5080 drop from 230 FPS to 93 FPS at 1440p (~60% lower). NVIDIA's faster October 2026 model cut GPU cost by roughly half and trimmed 4K VRAM use by ~20%.",
   },
   {
-    question: "Do I have to buy new games to test DLSS 5?",
+    question: "Do I have to buy new games to try DLSS 5?",
     answer:
-      "Not necessarily. Two of the four currently live DLSS 5 games — War Thunder (live November 12, 2026) and Where Winds Meet (live November 23, 2026) — are free-to-play on PC. Only NBA 2K27 and Hogwarts Legacy require purchasing the game.",
+      "Not if you don't want to. Two of the four live DLSS 5 games — War Thunder (live November 12, 2026) and Where Winds Meet (live November 23, 2026) — are free to play on PC. Only NBA 2K27 and Hogwarts Legacy are paid games.",
   },
 ];
 
@@ -311,48 +311,48 @@ export default function Dlss5PricePage() {
         <header className="mb-5">
           <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-emerald-300">
-              Software Cost: $0 Free
+              Free Software ($0)
             </span>
             <span className="text-muted-foreground">
-              Reviewed <time dateTime={REVIEWED}>December 14, 2026</time> · 4 Live Games
+              Checked <time dateTime={REVIEWED}>December 14, 2026</time> · 4 Live Games
             </span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-[-0.022em] text-foreground [text-wrap:balance] sm:text-4xl">
             DLSS 5 Price &amp; Real Cost: Is It Free or Paid?
           </h1>
           <p className="mt-3 text-base leading-relaxed text-foreground/90 [text-wrap:pretty] sm:text-lg">
-            <strong>The official DLSS 5 price is $0</strong> — NVIDIA DLSS 5 software is 100% free, with
-            no license, upgrade fee, or standalone purchase for 3D-Guided Neural Rendering. Your real
-            out-of-pocket cost is the hardware or cloud path required to run it: <strong>$0</strong> if
-            you already own a GeForce RTX 50 PC, <strong>$19.99/month</strong> via GeForce NOW Ultimate,
-            or <strong>$249–$1,999 official US launch MSRP</strong> for an RTX 50 desktop graphics card.
+            <strong>The real DLSS 5 price is $0</strong> — NVIDIA includes it free inside Game Ready
+            drivers, with no license fee, DLC, or subscription required. What actually costs money is the
+            hardware or cloud plan needed to run it: <strong>$0</strong> if you already have a GeForce
+            RTX 50 PC, <strong>$19.99/month</strong> on GeForce NOW Ultimate, or{" "}
+            <strong>$249–$1,999 (official US launch prices)</strong> for an RTX 50 desktop card.
           </p>
 
           {/* 3-Tier Real-Cost Strip */}
           <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
             <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-3.5">
-              <p className="text-xs font-medium text-emerald-300/90">1. Official Software</p>
+              <p className="text-xs font-medium text-emerald-300/90">1. DLSS 5 Software</p>
               <p className="mt-0.5 text-2xl font-extrabold text-emerald-300 tabular-nums">$0</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Included in Game Ready Driver 621.24 WHQL+ and supported game patches.
+                Free with Game Ready Driver 621.24 WHQL+ and supported game updates.
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-              <p className="text-xs font-medium text-foreground/80">2. Cheapest Non-RTX 50 Path</p>
+              <p className="text-xs font-medium text-foreground/80">2. Cheapest Without RTX 50</p>
               <p className="mt-0.5 text-2xl font-extrabold text-foreground tabular-nums">
                 $19.99<span className="text-sm font-semibold text-muted-foreground">/mo</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                GeForce NOW Ultimate (RTX 5080 cloud rigs, 100h/mo cap, €21.99/mo in EU).
+                GeForce NOW Ultimate (RTX 5080 cloud PCs, 100 hrs/mo cap; €21.99/mo in EU).
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
-              <p className="text-xs font-medium text-foreground/80">3. Local GPU Entry</p>
+              <p className="text-xs font-medium text-foreground/80">3. Cheapest RTX 50 Card</p>
               <p className="mt-0.5 text-2xl font-extrabold text-blue-300 tabular-nums">
-                $249<span className="text-sm font-semibold text-muted-foreground">+ MSRP</span>
+                $249<span className="text-sm font-semibold text-muted-foreground">+ launch</span>
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                RTX 5050 ($249) / RTX 5060 ($299) for 1080p; RTX 5060 Ti 16GB ($429) for 1440p.
+                RTX 5050 ($249) or RTX 5060 ($299) for 1080p; RTX 5060 Ti 16GB ($429) for 1440p.
               </p>
             </div>
           </div>
@@ -360,12 +360,12 @@ export default function Dlss5PricePage() {
           {/* Quick Jump Navigation */}
           <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-2 text-xs">
             {[
-              { href: "#calculator", label: "Calculator" },
-              { href: "#gpu-ladder", label: "VRAM Ladder" },
-              { href: "#price-matrix", label: "Price Table" },
-              { href: "#fps-cost", label: "FPS vs $ Cost" },
+              { href: "#calculator", label: "Cost Calculator" },
+              { href: "#gpu-ladder", label: "VRAM Value" },
+              { href: "#price-matrix", label: "Full Price Table" },
+              { href: "#fps-cost", label: "FPS vs. Dollar Cost" },
               { href: "#myths", label: "Paid-Mod Traps" },
-              { href: "#hidden-costs", label: "$0 F2P Test" },
+              { href: "#hidden-costs", label: "Free Games & Extras" },
               { href: "#faq", label: "FAQ" },
             ].map((item) => (
               <a
@@ -385,12 +385,12 @@ export default function Dlss5PricePage() {
         {/* Static Bespoke SVG Visual: Price-to-VRAM Value Ladder */}
         <section id="gpu-ladder" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            DLSS 5 Price-to-VRAM Ladder: Where Your Dollar Buys Real Headroom
+            Which RTX 50 Card Gives You the Most VRAM per Dollar?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Because DLSS 5 Neural Rendering stacks on top of ray tracing, VRAM capacity matters almost as
-            much as raw MSRP. The chart below plots NVIDIA&apos;s official US launch MSRP alongside VRAM
-            capacity and dollars per gigabyte across all eight RTX 50 desktop SKUs.
+            DLSS 5 Neural Rendering runs alongside ray tracing, so running short on VRAM hurts just as
+            much as overspending. Here&apos;s how all eight RTX 50 desktop cards stack up by NVIDIA&apos;s
+            official US launch price and cost per gigabyte of VRAM.
           </p>
 
           <figure
@@ -484,10 +484,10 @@ export default function Dlss5PricePage() {
             </div>
 
             <figcaption id="price-ladder-caption" className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              <strong>Standout pricing gap:</strong> Stepping from the RTX 5060 Ti 8GB ($379) to the{" "}
-              <strong className="text-emerald-300">RTX 5060 Ti 16GB ($429)</strong> adds only $50 MSRP
-              (+13%) while doubling VRAM to 16GB ($26.81/GB — the lowest cost per GB in the lineup).
-              Actual street prices vary by partner card and stock.
+              <strong>Best value jump:</strong> Moving from the RTX 5060 Ti 8GB ($379) to the{" "}
+              <strong className="text-emerald-300">RTX 5060 Ti 16GB ($429)</strong> costs just $50 more
+              (+13%) and doubles your VRAM to 16GB ($26.81/GB — the lowest cost per GB in the whole lineup).
+              Actual store prices vary by brand and stock.
             </figcaption>
           </figure>
         </section>
@@ -495,11 +495,12 @@ export default function Dlss5PricePage() {
         {/* Full Price Matrix: Desktop Table + Mobile Stacked Cards */}
         <section id="price-matrix" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Complete DLSS 5 Hardware, Laptop &amp; Cloud Price Breakdown
+            DLSS 5 Price Comparison: Cloud vs. Desktop Cards &amp; Laptops
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Compare official US launch MSRPs alongside each tier&apos;s GeForce NOW Ultimate break-even
-            timeline ($19.99/month). For detailed benchmarks and laptop TGP cautions, see our{" "}
+            Compare NVIDIA&apos;s official US launch prices with how many months of GeForce NOW Ultimate
+            ($19.99/month) it takes to match each card. Want model-by-model benchmarks and laptop power
+            limits? See our{" "}
             <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
               RTX 50 Series DLSS 5 guide
             </Link>
@@ -509,14 +510,14 @@ export default function Dlss5PricePage() {
           {/* Desktop Table */}
           <div className="mt-5 hidden overflow-hidden rounded-xl border border-white/10 md:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/[0.04] text-xs uppercase tracking-wider text-muted-foreground">
+              <thead className="border-b border-white/10 bg-white/[0.04] text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Option / Model</th>
-                  <th className="px-4 py-3 font-semibold">Official MSRP</th>
+                  <th className="px-4 py-3 font-semibold">Launch Price</th>
                   <th className="px-4 py-3 font-semibold">VRAM</th>
-                  <th className="px-4 py-3 font-semibold">Target Tier</th>
-                  <th className="px-4 py-3 font-semibold">vs. GFN Break-Even</th>
-                  <th className="px-4 py-3 font-semibold">Buying Note</th>
+                  <th className="px-4 py-3 font-semibold">Best For</th>
+                  <th className="px-4 py-3 font-semibold">Cloud Break-Even</th>
+                  <th className="px-4 py-3 font-semibold">Quick Take</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.07]">
@@ -609,18 +610,18 @@ export default function Dlss5PricePage() {
         {/* Section: Dollar Cost vs FPS Cost */}
         <section id="fps-cost" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            The Two &ldquo;Costs&rdquo; of DLSS 5: Dollar Price vs. Frame-Rate (FPS) Cost
+            Dollar Price vs. FPS Cost: Why Headlines Say DLSS 5 &ldquo;Costs&rdquo; 50%–70%
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Many search results for &ldquo;DLSS 5 cost&rdquo; talk about losing 50%–73% of raw FPS rather
-            than paying dollars. Unlike earlier DLSS upscalers that exist to boost frame rates, DLSS 5
-            Neural Rendering adds a real-time AI lighting pass on top of the rendered frame — so it trades
-            GPU compute for visual fidelity.
+            If you searched &ldquo;DLSS 5 cost,&rdquo; you&apos;ve probably seen headlines about a
+            50%–73% hit. That&apos;s frame-rate overhead, not a price tag. Older DLSS features exist to
+            boost FPS; DLSS 5 Neural Rendering adds a real-time AI lighting pass on top of the frame,
+            trading GPU power for more realistic lighting and materials.
           </p>
 
           <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-6">
             <p className="text-xs font-semibold text-muted-foreground">
-              Published NBA 2K27 Launch Benchmarks (September Model, Before October Speedup)
+              Early NBA 2K27 launch tests (September model, before NVIDIA&apos;s October speedup)
             </p>
             {fpsBenchmarks.map((row) => {
               const off = row.fpsOff ?? 100;
@@ -674,7 +675,7 @@ export default function Dlss5PricePage() {
         {/* Section: 3 Paid DLSS 5 Traps */}
         <section id="myths" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Why People Think DLSS 5 Costs Money (3 Common Traps)
+            Why Some Gamers Think DLSS 5 Costs Money (3 Traps to Avoid)
           </h2>
           <div className="mt-5 space-y-4">
             {COST_TRAPS.map((trap) => (
@@ -691,7 +692,7 @@ export default function Dlss5PricePage() {
             ))}
           </div>
           <p className="mt-4 text-sm text-muted-foreground">
-            Curious about unofficial tools like DLSS 5 Swapper or DLSS 5 for All? Read our risk breakdown in{" "}
+            Wondering about unofficial tools like DLSS 5 Swapper or DLSS 5 for All? See our breakdown in{" "}
             <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">
               DLSS 5 mods: what they are and what they risk
             </Link>
@@ -702,11 +703,11 @@ export default function Dlss5PricePage() {
         {/* Section: Free-to-Play Shortcut & Hidden Upgrade Costs */}
         <section id="hidden-costs" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Hidden Costs &amp; The $0 Game-Test Shortcut
+            Can You Test DLSS 5 for $0? Free Games &amp; Hidden Upgrade Costs
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
-            Before budgeting for a GPU or cloud subscription, check the software and system costs people
-            often forget — starting with the good news: <strong>two of the four live DLSS 5 games are free-to-play</strong>.
+            Before budgeting for a card or cloud plan, check two things people often forget — starting
+            with the good news: <strong>two of the four live DLSS 5 games are completely free to play</strong>.
           </p>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -731,31 +732,29 @@ export default function Dlss5PricePage() {
           <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
             <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
               <ShieldCheck className="h-4 w-4 text-blue-400" aria-hidden="true" />
-              <span>Other PC upgrade costs to factor in</span>
+              <span>Extra PC costs to check before buying a card</span>
             </h3>
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span>
                   <strong>Power supply &amp; 12V-2x6 cable:</strong> Moving from an RTX 3060 or GTX card
-                  to an RTX 5070 Ti, 5080, or 5090 may require a newer ATX 3.0/3.1 PSU ($90–$180).
+                  to an RTX 5070 Ti, 5080, or 5090 may mean upgrading to a newer ATX 3.0/3.1 PSU ($90–$180).
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span>
-                  <strong>Windows 10 vs. Windows 11:</strong> NVIDIA&apos;s Game Ready 621.47 WHQL driver
-                  (December 1, 2026) still lists Windows 10 64-bit and Windows 11, so you do not
-                  automatically need a paid OS upgrade — though individual games set their own Windows
-                  requirements.
+                  <strong>No Windows 11 upgrade required for the driver:</strong> NVIDIA&apos;s Game Ready
+                  621.47 WHQL driver (December 1, 2026) still supports Windows 10 64-bit and Windows 11 —
+                  just check whether the specific game you want requires Windows 11.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span>
-                  <strong>GeForce NOW playtime limit:</strong> Paid GeForce NOW Ultimate plans include a
-                  100-hour monthly playtime cap (extra hour blocks cost more if you play over ~3.3 hours
-                  every single day).
+                  <strong>GeForce NOW 100-hour monthly cap:</strong> Paid Ultimate plans include 100 hours
+                  per month (~3.3 hours a day); heavier players have to pay extra for additional hour blocks.
                 </span>
               </li>
             </ul>
@@ -767,7 +766,7 @@ export default function Dlss5PricePage() {
           gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "confirmed" }}
           placement="dlss-5-price-bottom"
           locale="en"
-          heading="Compare current RTX 50 retail prices or try DLSS 5 in the cloud"
+          heading="Compare live RTX 50 prices or try GeForce NOW Ultimate"
           featuredLinks={[...rtx5060Links.slice(0, 1), ...rtx5060TiLinks.slice(0, 1)]}
         />
 
@@ -775,14 +774,14 @@ export default function Dlss5PricePage() {
         <UpdateAlertForm
           sourcePage="dlss-5-price"
           locale="en"
-          heading="Waiting on RTX 40 support instead of paying for an RTX 50?"
-          description="Get one short email only when NVIDIA publishes an official RTX 40 DLSS 5 date or adds a newly verified live DLSS 5 game. Double opt-in, zero marketing spam."
+          heading="Waiting for RTX 40 support instead of buying an RTX 50?"
+          description="Get one quick email only when NVIDIA announces an RTX 40 DLSS 5 date or adds a new live DLSS 5 game. Double opt-in, zero spam."
         />
 
         {/* FAQ Section */}
         <section id="faq" className="my-12">
           <h2 className="mb-4 text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Frequently asked questions about DLSS 5 pricing
+            Quick answers about DLSS 5 pricing
           </h2>
           <div className="space-y-2.5">
             {FAQ_ITEMS.map((item) => (
