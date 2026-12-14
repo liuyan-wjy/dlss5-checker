@@ -414,7 +414,7 @@ export default function Dlss5CostCalculator() {
               step={1}
               value={months}
               onChange={(e) => handleMonthsChange(Number(e.target.value))}
-              className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-white/10 accent-emerald-400"
+              className="-mt-1.5 -mb-[18px] h-11 w-full cursor-pointer appearance-none bg-transparent bg-[linear-gradient(rgba(255,255,255,0.1),rgba(255,255,255,0.1))] bg-[length:100%_8px] bg-center bg-no-repeat accent-emerald-400"
             />
             <div className="mt-2.5 flex flex-wrap gap-2">
               {MONTH_PRESETS.map((m) => (
