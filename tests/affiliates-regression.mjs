@@ -108,8 +108,9 @@ for (const tc of tableCases) {
   assert.equal(res.href, tc.expectedHref, `${tc.name}: unexpected href`);
 }
 
-// Non-affiliate fallback rel must not be sponsored.
-const unconfigured = getGeForceNowLink("fr", undefined);
+// Non-affiliate fallback rel must not be sponsored (pass "" explicitly so tests remain deterministic
+// even when NEXT_PUBLIC_GEFORCE_NOW_AFF_URL is set in CI / Cloudflare Pages).
+const unconfigured = getGeForceNowLink("fr", "");
 assert.equal(unconfigured.href, officialFr);
 assert.equal(unconfigured.isAffiliate, false);
 assert.equal(linkRel(unconfigured.isAffiliate), "noopener noreferrer");

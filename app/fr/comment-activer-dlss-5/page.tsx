@@ -104,7 +104,7 @@ const TROUBLESHOOTING_FR = [
   {
     symptom: "L'option « Neural Rendering » n'apparaît pas du tout",
     cause: "L'un des 3 maillons officiels manque : carte non RTX 50 / RTX Spark, jeu non patché, ou titre absent des 4 jeux live.",
-    fix: "Vérifiez d'abord que le jeu figure bien dans le tableau ci-dessus, que son téléchargement Steam / Epic est terminé, et que votre pilote est au minimum en version 621.24 WHQL.",
+    fix: "Vérifiez d'abord que le jeu figure bien dans le tableau ci-dessus, que son téléchargement Steam / Epic est terminé, et que votre pilote respecte le minimum requis par le jeu (616.64+, 621.14+ ou 621.24 WHQL+ recommandé pour couvrir les 4 jeux live).",
   },
   {
     symptom: "Le bouton est présent mais grisé sur une RTX 50",
@@ -137,7 +137,7 @@ const FAQ_FR = [
   {
     question: "Où télécharger DLSS 5 officiellement sur PC ?",
     answer:
-      "Il n'existe aucun installateur séparé à télécharger pour DLSS 5. Vous l'obtenez uniquement en installant le pilote officiel NVIDIA Game Ready 621.24 WHQL (ou plus récent) via NVIDIA App ou nvidia.fr, puis en mettant à jour un jeu compatible (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet).",
+      "Il n'existe aucun installateur séparé à télécharger pour DLSS 5. Vous l'obtenez uniquement en installant le pilote officiel NVIDIA Game Ready requis par le jeu (621.24 WHQL ou plus récent recommandé pour couvrir les 4 jeux) via NVIDIA App ou nvidia.fr, puis en mettant à jour un titre compatible (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet).",
   },
   {
     question: "Comment activer DLSS 5 dans un jeu compatible ?",
@@ -147,7 +147,7 @@ const FAQ_FR = [
   {
     question: "Quel pilote NVIDIA faut-il pour tous les jeux DLSS 5 ?",
     answer:
-      "Le pilote Game Ready 621.24 WHQL (ou plus récent, comme le 621.47 WHQL du 1er décembre 2026) couvre l'ensemble des 4 jeux DLSS 5 disponibles. NBA 2K27 demandait au minimum le 616.64 WHQL et Hogwarts Legacy le 621.14 WHQL.",
+      "Le pilote Game Ready 621.24 WHQL (ou plus récent, comme le 621.47 WHQL du 1er décembre 2026) couvre l'ensemble des 4 jeux DLSS 5 disponibles. NBA 2K27 demande au minimum le 616.64 WHQL, tandis que Hogwarts Legacy et War Thunder demandent au minimum le 621.14 WHQL.",
   },
   {
     question: "Existe-t-il un DLSS 5 APK pour Android ou un téléchargement pour PS5 et Mac ?",
