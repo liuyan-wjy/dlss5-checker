@@ -27,6 +27,9 @@ const SOURCES = {
     "https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/",
   gfnFr: "https://www.nvidia.com/fr-fr/geforce-now/memberships/",
   gfnReqsFr: "https://www.nvidia.com/fr-fr/geforce-now/system-reqs/",
+  gfnWarThunder: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  wtEagleShadow: "https://warthunder.com/en/game/changelog/current/1915",
+  wtPatch261: "https://warthunder.com/en/game/changelog/current/1924",
 };
 
 export const metadata: Metadata = {
@@ -713,6 +716,39 @@ export default function FrenchSetupGuidePage() {
                 className="inline-flex items-center gap-1 text-blue-400 hover:underline"
               >
                 Offres GeForce NOW Ultimate en France (21,99 €/mois)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.gfnWarThunder}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                NVIDIA GeForce NOW Thursday : confirmation War Thunder DLSS 5 (26 nov. 2026)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.wtEagleShadow}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                War Thunder : notes de mise à jour Eagle&apos;s Shadow (11 nov. 2026)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.wtPatch261}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                War Thunder : correctif 2.61.0.42 — modèle Neural Rendering mis à jour (25 nov. 2026)
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </li>

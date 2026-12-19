@@ -7,13 +7,17 @@ import { OG_IMAGE_DE } from "@/lib/og-image";
 const PAGE_URL = "https://www.dlss5.net/de/dlss-5-spiele";
 const TITLE = "DLSS 5 Spiele-Liste: Welche Games unterstützen DLSS 5? [2026]";
 const DESCRIPTION = "Alle DLSS-5-Spiele im Überblick: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet sind live auf RTX 50 und RTX Spark. Dazu alle angekündigten Titel.";
-const CHECKED = "2026-11-24";
-const CHECKED_LABEL = "24. November 2026";
+const PUBLISHED = "2026-11-24";
+const CHECKED = "2026-12-19";
+const CHECKED_LABEL = "19. Dezember 2026";
 
 const SOURCES = {
   launch: "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/",
   november: "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/",
   warThunder: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/",
+  gfnWarThunder: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  wtEagleShadow: "https://warthunder.com/en/game/changelog/current/1915",
+  wtPatch261: "https://warthunder.com/en/game/changelog/current/1924",
   driver62124: "https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/",
   wwmOfficial: "https://www.wherewindsmeetgame.com/news/official/1123DLSS5.html",
   rtx40Faq: "https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/",
@@ -97,7 +101,7 @@ const faqs = [
   {
     question: "Welche Spiele unterstützen DLSS 5 aktuell schon?",
     answer:
-      "Stand 24. November 2026 laufen vier Spiele offiziell mit DLSS 5 Neural Rendering: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 12. November) und Where Winds Meet (seit 23./24. November). Alle vier setzen lokal eine GeForce RTX 50 oder einen RTX-Spark-Laptop voraus.",
+      "Stand 19. Dezember 2026 laufen vier Spiele offiziell mit DLSS 5 Neural Rendering: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 11./12. November; aktualisiertes Modell am 25. Nov.) und Where Winds Meet (seit 23./24. November). Alle vier setzen lokal eine GeForce RTX 50 oder einen RTX-Spark-Laptop voraus.",
   },
   {
     question: "Kann ich DLSS-5-Spiele auf einer RTX 40 oder RTX 30 mit Neural Rendering spielen?",
@@ -112,7 +116,7 @@ const faqs = [
   {
     question: "Gibt es DLSS-5-Spiele über die Cloud ohne RTX 50?",
     answer:
-      "Ja. Über GeForce NOW Ultimate auf NVIDIA-Servern der RTX-5080-Klasse lassen sich unterstützte Titel wie NBA 2K27, Hogwarts Legacy und Where Winds Meet streamen. Voraussetzung sind das Ultimate-Abo, die PC-Lizenz des Spiels und ein unterstützter Server-Standort.",
+      "Ja. Über GeForce NOW Ultimate auf NVIDIA-Servern der RTX-5080-Klasse lassen sich alle vier Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder (seit 26. Nov.) und Where Winds Meet — streamen. Voraussetzung sind das Ultimate-Abo, die PC-Lizenz des Spiels und ein unterstützter Server-Standort.",
   },
   {
     question: "Ersetzt DLSS 5 in diesen Spielen DLSS Super Resolution oder Multi Frame Generation?",
@@ -129,7 +133,7 @@ export default function GermanGamesPage() {
       headline: TITLE,
       description: DESCRIPTION,
       inLanguage: "de",
-      datePublished: CHECKED,
+      datePublished: PUBLISHED,
       dateModified: CHECKED,
       mainEntityOfPage: PAGE_URL,
       author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
@@ -351,6 +355,9 @@ export default function GermanGamesPage() {
             <li><a href={SOURCES.launch} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: Offizielle DLSS-5-Vorstellung</a></li>
             <li><a href={SOURCES.november} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: Hogwarts Legacy, War Thunder &amp; Where Winds Meet Update (5. Nov. 2026)</a></li>
             <li><a href={SOURCES.warThunder} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: War Thunder DLSS 5 Launch-Artikel</a></li>
+            <li><a href={SOURCES.gfnWarThunder} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: GeForce NOW Thursday — War Thunder DLSS 5 (26. Nov. 2026)</a></li>
+            <li><a href={SOURCES.wtEagleShadow} className="text-blue-400 hover:underline" rel="noreferrer">War Thunder: Eagle&apos;s Shadow Changelog (11. Nov. 2026)</a></li>
+            <li><a href={SOURCES.wtPatch261} className="text-blue-400 hover:underline" rel="noreferrer">War Thunder: Update 2.61.0.42 — neues DLSS-Neural-Rendering-Modell (25. Nov. 2026)</a></li>
             <li><a href={SOURCES.driver62124} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: Game Ready Driver 621.24 WHQL für Where Winds Meet</a></li>
             <li><a href={SOURCES.wwmOfficial} className="text-blue-400 hover:underline" rel="noreferrer">Where Winds Meet: Offizielle DLSS-5-Ankündigung (23. Nov. 2026)</a></li>
             <li><a href={SOURCES.rtx40Faq} className="text-blue-400 hover:underline" rel="noreferrer">NVIDIA: RTX-40-Status in der DLSS-5-FAQ</a></li>

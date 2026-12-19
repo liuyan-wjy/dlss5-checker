@@ -142,6 +142,14 @@ const timelineRows = [
     proof: "DSOGaming first test",
     href: "https://www.dsogaming.com/articles/where-winds-meet-has-the-best-official-dlss-5-implementation/",
   },
+  {
+    date: "November 26, 2026",
+    signal: "War Thunder confirmed on GeForce NOW Ultimate",
+    meaning:
+      "NVIDIA confirmed War Thunder DLSS 5 for GeForce NOW Ultimate members (following Gaijin's Nov 25 patch 2.61.0.42 model update), putting all four live games on GFN Ultimate.",
+    proof: "NVIDIA GFN Thursday blog",
+    href: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  },
 ];
 
 
@@ -227,7 +235,7 @@ const faqItems = [
   {
     question: "When does Starfield or Resident Evil Requiem get DLSS 5?",
     answer:
-      "Neither has a date. Both were named by NVIDIA in March 2026, but as of November 26, 2026 neither game has shipped a DLSS 5 patch or announced one.",
+      "Neither has a date. Both were named by NVIDIA in March 2026, but as of December 19, 2026 neither game has shipped a DLSS 5 patch or announced one.",
   },
 ];
 
@@ -286,7 +294,7 @@ export default function Dlss5ReleaseDatePage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Last checked November 26, 2026
+            Last checked December 19, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Release Date: 2026 Launch &amp; Game Rollout Status
@@ -483,7 +491,7 @@ export default function Dlss5ReleaseDatePage() {
             ))}
           </div>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-11-26" />
+        <ArticleTrustBlock reviewedAt="2026-12-19" />
       </main>
     </>
   );

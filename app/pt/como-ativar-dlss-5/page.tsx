@@ -27,12 +27,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-const REVIEWED = "2026-11-24";
+const REVIEWED = "2026-12-19";
 
 const jogos = [
   { jogo: "NBA 2K27", href: "/games/nba-2k27-dlss-5", desde: "3 de setembro de 2026", menu: "Features → Video Settings → DLSS Neural Rendering", atalho: "F9", driver: "616.64 WHQL ou mais novo" },
   { jogo: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", desde: "5 de novembro de 2026", menu: "Game Settings → Display Settings → Upscale Type: NVIDIA DLSS → Neural Rendering", atalho: "Shift+Alt+B", driver: "621.14 WHQL ou mais novo" },
-  { jogo: "War Thunder", desde: "11–12 de novembro de 2026", menu: "Settings → Graphics → Display → Neural Rendering (Eagle's Shadow)", atalho: "Não documentado", driver: "621.14 WHQL ou mais novo" },
+  { jogo: "War Thunder", desde: "11–12 de novembro de 2026", menu: "Settings → Graphics → Display → Neural Rendering (Eagle's Shadow)", atalho: "Interruptor no menu (atalho não documentado)", driver: "621.14 WHQL ou mais novo" },
   { jogo: "Where Winds Meet", desde: "23 de novembro de 2026 (24 fora da América do Norte)", menu: "Atualize o jogo e ative Neural Rendering nas opções gráficas", atalho: "Não documentado", driver: "621.24 WHQL ou mais novo" },
 ];
 
@@ -141,7 +141,8 @@ export default function ComoAtivarDlss5Page() {
         <p className="mb-4 leading-relaxed text-foreground/80">
           Cada jogo coloca a opção num lugar diferente. Os nomes abaixo são os do menu em inglês; em português a tradução pode variar.
           Fontes: artigos da NVIDIA sobre <a href="https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/" className="text-blue-400 hover:underline">Hogwarts Legacy</a> e{" "}
-          <a href="https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" className="text-blue-400 hover:underline">War Thunder</a> e instruções de cada editora.
+          <a href="https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" className="text-blue-400 hover:underline">War Thunder</a>,{" "}
+          <a href="https://warthunder.com/en/game/changelog/current/1915" className="text-blue-400 hover:underline">changelog Eagle&apos;s Shadow da Gaijin</a> e instruções de cada editora.
         </p>
         <div className="space-y-3">
           {jogos.map((g) => (

@@ -44,6 +44,8 @@ const SOURCES = {
     "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/",
   gfnMemberships: "https://www.nvidia.com/en-us/geforce-now/memberships/",
   gfnReqs: "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+  gfnWarThunder: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  wtPatch261: "https://warthunder.com/en/game/changelog/current/1924",
 };
 
 type GpuPriceRow = {
@@ -825,6 +827,28 @@ export default function Dlss5PricePage() {
                 className="inline-flex items-center gap-1 text-blue-400 hover:underline"
               >
                 NVIDIA GeForce NOW Ultimate membership plans ($19.99/mo US)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.gfnWarThunder}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                NVIDIA GeForce NOW Thursday: War Thunder DLSS 5 confirmation (Nov 26, 2026)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.wtPatch261}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                War Thunder Update 2.61.0.42: DLSS Neural Rendering model update (Nov 25, 2026)
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </li>

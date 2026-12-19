@@ -44,7 +44,7 @@ const checkedOn: Record<string, string> = {
   "NBA 2K27": "2026-10-18",
   "Hogwarts Legacy": "2026-11-06",
   "Where Winds Meet": "2026-11-24",
-  "War Thunder": "2026-11-17",
+  "War Thunder": "2026-12-19",
   Starfield: "2026-10-01",
   "Resident Evil Requiem": "2026-10-01",
   "Assassin's Creed Shadows": "2026-10-01",
@@ -377,7 +377,7 @@ export default function Dlss5GamesPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet checked November 24, 2026
+            NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet checked December 19, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Games Tracker
@@ -522,6 +522,9 @@ export default function Dlss5GamesPage() {
             <a href={HOGWARTS_SUPPORT} className="text-blue-400 hover:underline">WB Games support</a>,{" "}
             <a href={NVIDIA_NOVEMBER_UPDATE} className="text-blue-400 hover:underline">NVIDIA Hogwarts Legacy article</a>,{" "}
             <a href={NVIDIA_WAR_THUNDER} className="text-blue-400 hover:underline">NVIDIA War Thunder article</a>,{" "}
+            <a href="https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/" className="text-blue-400 hover:underline">NVIDIA GFN Thursday (Nov 26)</a>,{" "}
+            <a href="https://warthunder.com/en/game/changelog/current/1915" className="text-blue-400 hover:underline">War Thunder Eagle&apos;s Shadow changelog</a>,{" "}
+            <a href="https://warthunder.com/en/game/changelog/current/1924" className="text-blue-400 hover:underline">War Thunder patch 2.61.0.42</a>,{" "}
             <a href="https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/" className="text-blue-400 hover:underline">NVIDIA 621.24 driver</a>,{" "}
             <a href="https://www.dsogaming.com/articles/where-winds-meet-has-the-best-official-dlss-5-implementation/" className="text-blue-400 hover:underline">DSOGaming on Where Winds Meet</a>,{" "}
             <a href="https://en.gamegpu.com/test-gpu/action-fps-tps/where-winds-meet-benchmarki-videokart-geforce-rtx-50-s-dlss-5" className="text-blue-400 hover:underline">GameGPU benchmarks</a>.
@@ -543,8 +546,9 @@ export default function Dlss5GamesPage() {
             The table below uses NVIDIA&apos;s announcement as the source of truth. The
             important distinction is evidence level: announced support is useful, but
             verified support requires public game notes or a graphics menu that players can
-            actually inspect. On November 24 we rechecked the four live games after Where
-            Winds Meet&apos;s patch went live. Earlier, we rechecked Starfield, Resident Evil Requiem, and
+            actually inspect. On December 19 we rechecked War Thunder&apos;s November 25 model
+            update and November 26 GeForce NOW Ultimate confirmation (following our November 24
+            recheck of all four live games after Where Winds Meet&apos;s patch went live). Earlier, we rechecked Starfield, Resident Evil Requiem, and
             Assassin&apos;s Creed Shadows on October 1: their announcements are confirmed,
             but we did not find public DLSS 5 activation instructions in the official sources
             searched. That is not proof that no update exists elsewhere. Other announced
@@ -799,7 +803,7 @@ export default function Dlss5GamesPage() {
             Back to GPU Checker
           </Link>
         </div>
-        <ArticleTrustBlock reviewedAt="2026-10-18" />
+        <ArticleTrustBlock reviewedAt="2026-12-19" />
       </main>
     </>
   );

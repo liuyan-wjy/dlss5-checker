@@ -606,6 +606,13 @@ for (const game of ["NBA 2K27", "Hogwarts Legacy", "War Thunder", "Where Winds M
   assert.ok(gamesHtml.includes(`"name":"${game}"`), `live games list must include ${game}`);
 }
 assert.match(visibleText(gamesHtml), /War Thunder \(since November 12\)/);
+assert.match(visibleText(gamesHtml), /GeForce NOW Ultimate \(confirmed November 26, 2026\)/, "games tracker must confirm War Thunder on GeForce NOW Ultimate");
+assert.match(visibleText(gamesHtml), /Settings → Graphics → Display → Neural Rendering/, "games tracker must list War Thunder official menu path");
+assert.match(visibleText(gamesHtml), /2\.61\.0\.42/, "games tracker must reference War Thunder patch 2.61.0.42");
+assert.match(visibleText(gamesHtml), /December 19, 2026/, "games tracker must reflect December 19 review date");
+assert.ok(gamesHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "games tracker must cite NVIDIA Nov 26 GFN Thursday post");
+assert.ok(gamesHtml.includes("https://warthunder.com/en/game/changelog/current/1915"), "games tracker must cite War Thunder Eagle's Shadow changelog");
+assert.ok(gamesHtml.includes("https://warthunder.com/en/game/changelog/current/1924"), "games tracker must cite War Thunder patch 2.61.0.42 changelog");
 // Model searches and other languages get a direct path from the homepage.
 const homeHtml = readRoute("index");
 for (const anchor of ["rtx-3060", "rtx-4070", "rtx-4090", "rtx-5070"]) {
@@ -635,13 +642,26 @@ for (const route of ["dlss-4-5-dynamic-mfg-settings", "dlss-4-5-dynamic-mfg-6x"]
 
 const redirects = fs.readFileSync(path.join(appOutput, "_redirects"), "utf8");
 assert.doesNotMatch(redirects, /^\/de\/dlss-5-grafikkarten\s/m, "Only the restored German route must lose its 301");
-assert.deepEqual(redirects.split(/\r?\n/).filter((line) => line && !line.startsWith("#")), [
+const redirectLines = redirects.split(/\r?\n/).filter((line) => line && !line.startsWith("#"));
+assert.deepEqual(redirectLines, [
   ...Object.entries(removedRoutes).map(([route, target]) => `/${route} ${target} 301`),
   "/dlss5-games /dlss-5-games 301",
   "/gpu/rtx-2060 /dlss-5-rtx-30-series 301",
   "/dlss-5-release-and-setup-guide /dlss-5-download 301",
   "/pricing /dlss-5-price 301",
 ], "Every other existing redirect must remain intact");
+const redirectSources = new Set();
+for (const line of redirectLines) {
+  const [source, target, status] = line.split(/\s+/);
+  assert.equal(status, "301", `${line} must use 301`);
+  redirectSources.add(source);
+  assert.ok(!fs.existsSync(routePath(source.slice(1))), `${source} redirect source must not collide with exported page`);
+  assert.ok(fs.existsSync(routePath(target.slice(1))), `${source} redirect target ${target} must exist`);
+}
+for (const line of redirectLines) {
+  const [, target] = line.split(/\s+/);
+  assert.ok(!redirectSources.has(target), `Redirect target ${target} must not chain to another redirect`);
+}
 for (const [route, target] of Object.entries(removedRoutes)) {
   assert.ok(!fs.existsSync(routePath(route)), `${route} must not be exported`);
   assert.match(redirects, new RegExp(`^/${route} ${target} 301$`, "m"), `${route} must 301 to ${target}`);
@@ -1036,6 +1056,8 @@ assert.match(priceHtml, /aria-labelledby="price-ladder-caption"/, "Price page mu
 assert.match(priceText, /\$19\.99/, "Price page must cite GeForce NOW Ultimate US monthly price");
 assert.match(priceText, /\$249[\s\S]*\$299[\s\S]*\$429[\s\S]*\$549/, "Price page must list official RTX 50 MSRP ladder");
 assert.doesNotMatch(priceText, /not yet confirmed for DLSS 5 on GeForce NOW/i, "Price page must reflect War Thunder GeForce NOW Ultimate confirmation");
+assert.match(priceText, /War Thunder[\s\S]*GeForce NOW Ultimate since Nov 26, 2026[\s\S]*621\.14\+/, "Price page must affirmatively state War Thunder GFN Ultimate date and 621.14+ driver");
+assert.ok(priceHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "Price page must cite NVIDIA Nov 26 GFN Thursday post");
 assert.match(priceHtml, /Check RTX 5060 on Amazon[\s\S]*Check RTX 5060 Ti on Amazon[\s\S]*Check RTX 5070 on Amazon/, "Price page must render ordered US retailer links");
 assert.doesNotMatch(priceText, /Your current GPU does not run DLSS 5 locally/, "Price page must not assume every visitor owns an unsupported GPU");
 assert.match(priceHtml, /href="\/dlss-5-rtx-50-series"/, "Price page must cross-link to RTX 50 guide");
@@ -1057,6 +1079,20 @@ assert.doesNotMatch(frSetupHtml, /<iframe/, "FR setup page must not preload YouT
 assert.match(frSetupText, /621\.24 WHQL[\s\S]*Shift\+Alt\+B[\s\S]*F9/, "FR setup page must include exact driver and hotkeys");
 assert.match(frSetupText, /0\s*\/\s*4 vérifiés\s*\(\s*0\s*%\s*\)/, "FR setup checklist must start unchecked at 0/4");
 assert.doesNotMatch(frSetupText, /Pas encore confirmé/, "FR setup page must reflect War Thunder GeForce NOW Ultimate confirmation");
+assert.match(frSetupText, /War Thunder[\s\S]*621\.14 WHQL\+[\s\S]*Settings → Graphics → Display → Neural Rendering[\s\S]*Oui \(GFN Ultimate, 26 nov\.\)/, "FR setup page must affirmatively state War Thunder driver, menu, and GFN confirmation");
+assert.ok(frSetupHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "FR setup page must cite NVIDIA Nov 26 GFN Thursday post");
+assert.ok(frSetupHtml.includes("https://warthunder.com/en/game/changelog/current/1915"), "FR setup page must cite War Thunder Eagle's Shadow changelog");
+const deSpieleHtml = readRoute("de/dlss-5-spiele");
+const deSpieleText = visibleText(deSpieleHtml);
+assert.match(deSpieleHtml, /"datePublished":"2026-11-24"/, "DE games page must preserve original datePublished");
+assert.match(deSpieleHtml, /"dateModified":"2026-12-19"/, "DE games page must update dateModified independently");
+assert.match(deSpieleText, /GeForce NOW Ultimate \(seit 26\. Nov\.\)[\s\S]*Settings → Graphics → Display → Neural Rendering/, "DE games page must affirmatively list War Thunder GFN and menu");
+assert.match(deSpieleText, /alle vier Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder \(seit 26\. Nov\.\) und Where Winds Meet/, "DE games cloud FAQ must include War Thunder");
+const releaseDateHtml = readRoute("dlss-5-release-date");
+assert.match(visibleText(releaseDateHtml), /Last checked December 19, 2026/, "Release date page must reflect December 19 review date");
+assert.ok(releaseDateHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "Release date page must cite NVIDIA Nov 26 GFN Thursday post");
+const enDownloadText = visibleText(readRoute("dlss-5-download"));
+assert.match(enDownloadText, /Settings → Graphics → Display → Neural Rendering[\s\S]*In-game toggle \(no documented hotkey\)[\s\S]*621\.14 WHQL or newer/, "Download page must list War Thunder menu, toggle clarity, and 621.14 driver");
 assert.doesNotMatch(frSetupText, /Guide officiel vérifié/, "FR setup badge must clearly state independent guide");
 assert.match(frSetupHtml, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR setup page must render ordered Amazon.fr upgrade links");
 assert.match(frSetupHtml, /Voir les offres GeForce NOW Ultimate/, "FR setup page must render French GeForce NOW Ultimate link");
@@ -1072,5 +1108,7 @@ for (const sourceRoute of ["fr/dlss-5-cartes-compatibles", "fr/dlss-5-ps5", "dls
 }
 assert.doesNotMatch(frSetupHtml, /href="[^"]*(?:\.dll|huggingface\.co|\/releases\/)/i, "FR setup page must not link to unofficial downloads");
 assert.match(llms, /https:\/\/www\.dlss5\.net\/fr\/comment-activer-dlss-5\)/, "llms.txt must list /fr/comment-activer-dlss-5");
+assert.ok(llms.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "llms.txt must cite NVIDIA Nov 26 GFN Thursday post");
+await import("./affiliates-regression.mjs");
 
 console.log("SEO regression checks passed.");

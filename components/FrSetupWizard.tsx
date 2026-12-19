@@ -100,7 +100,7 @@ const ISSUE_OPTIONS: Array<{ id: IssueChoice; label: string }> = [
 
 const CHECKLIST_ITEMS = [
   { id: "gpu", label: "Carte GeForce RTX 50 ou RTX Spark bien détectée dans Windows" },
-  { id: "driver", label: "Pilote NVIDIA Game Ready 621.24 WHQL (ou plus récent) installé" },
+  { id: "driver", label: "Pilote NVIDIA Game Ready requis installé (621.24 WHQL+ couvre les 4 jeux live)" },
   { id: "patch", label: "Jeu à jour sur Steam, Epic ou son lanceur officiel" },
   { id: "upscaler", label: "NVIDIA DLSS choisi comme upscaler avant d'activer Neural Rendering" },
 ] as const;
@@ -219,11 +219,11 @@ export default function FrSetupWizard() {
 
   const issueAdvice: Record<IssueChoice, string> = {
     "first-setup":
-      "Installez le pilote 621.24 WHQL (ou plus récent) via NVIDIA App ou nvidia.fr, mettez le jeu à jour via son lanceur, puis activez Neural Rendering directement dans les options graphiques du jeu.",
+      `Installez le pilote requis pour ${gameData.label} (${gameData.driver} ; 621.24 WHQL+ couvre les 4 jeux live) via NVIDIA App ou nvidia.fr, mettez le jeu à jour via son lanceur, puis activez Neural Rendering directement dans les options graphiques du jeu.`,
     "missing-greyed":
       game === "hogwarts"
         ? "Dans Hogwarts Legacy, l'interrupteur Neural Rendering reste grisé tant que « Upscale Type » n'est pas réglé sur NVIDIA DLSS. Sélectionnez NVIDIA DLSS, appliquez, puis redémarrez le jeu."
-        : "Vérifiez dans l'ordre : (1) le jeu figure bien parmi les 4 titres live, (2) la mise à jour est terminée, (3) votre pilote est bien en 621.24 WHQL+, et (4) l'upscaler NVIDIA DLSS est actif dans le menu.",
+        : `Vérifiez dans l'ordre : (1) le jeu figure bien parmi les 4 titres live, (2) la mise à jour est terminée, (3) votre pilote correspond au minimum requis (${gameData.driver} ; 621.24 WHQL+ recommandé pour les 4 jeux), et (4) l'upscaler NVIDIA DLSS est actif dans le menu.`,
     "fps-drop":
       "C'est le comportement normal du rendu neuronal : il améliore l'éclairage et les matériaux mais consomme du temps GPU. Associez-le à DLSS Super Resolution (Équilibré ou Performance) et au Multi Frame Generation de votre RTX 50.",
     "laptop-igpu":
