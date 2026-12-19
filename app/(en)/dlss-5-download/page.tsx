@@ -27,9 +27,10 @@ export const metadata: Metadata = {
 };
 
 
-const REVIEWED = "2026-11-24";
+const REVIEWED = "2026-12-19";
 const NVIDIA_HOGWARTS = "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/";
 const NVIDIA_WAR_THUNDER = "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/";
+const WT_EAGLES_SHADOW = "https://warthunder.com/en/game/changelog/current/1915";
 const NVIDIA_621_24 = "https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/";
 
 const gameSettings = [
@@ -51,10 +52,10 @@ const gameSettings = [
   },
   {
     game: "War Thunder",
-    since: "November 12, 2026",
-    path: "Update to the Eagle's Shadow client, then look for Neural Rendering in the graphics settings",
-    toggle: "Not documented",
-    driver: "Current Game Ready driver",
+    since: "November 11–12, 2026",
+    path: "Settings → Graphics → Display → Neural Rendering",
+    toggle: "In-game toggle (no documented hotkey)",
+    driver: "621.14 WHQL or newer",
   },
   {
     game: "Where Winds Meet",
@@ -186,9 +187,10 @@ export default function Dlss5DownloadPage() {
       <section id="game-settings" className="mb-10 scroll-mt-24">
         <h2 className="text-2xl font-bold mb-3">Where to turn on DLSS 5 in each game</h2>
         <p className="mb-4 leading-relaxed text-foreground/80">
-          Every game names and places the setting differently. These are the live games as of November 24, 2026,
+          Every game names and places the setting differently. These are the live games as of December 19, 2026,
           taken from NVIDIA&apos;s <a href={NVIDIA_HOGWARTS} className="text-blue-400 hover:underline">Hogwarts Legacy</a> and{" "}
-          <a href={NVIDIA_WAR_THUNDER} className="text-blue-400 hover:underline">War Thunder</a> articles and each publisher&apos;s instructions.
+          <a href={NVIDIA_WAR_THUNDER} className="text-blue-400 hover:underline">War Thunder</a> articles,{" "}
+          <a href={WT_EAGLES_SHADOW} className="text-blue-400 hover:underline">Gaijin&apos;s Eagle&apos;s Shadow changelog</a>, and each publisher&apos;s instructions.
         </p>
         <div className="space-y-3">
           {gameSettings.map((g) => (
@@ -336,7 +338,7 @@ export default function Dlss5DownloadPage() {
           </li>
           <li>
             <strong>&quot;Update your driver and DLSS 5 appears in every game.&quot;</strong> The
-            driver is only one of three requirements. As of November 24, 2026, NBA 2K27,
+            driver is only one of three requirements. As of December 19, 2026, NBA 2K27,
             Hogwarts Legacy, War Thunder and Where Winds Meet are the only live games.
           </li>
         </ul>

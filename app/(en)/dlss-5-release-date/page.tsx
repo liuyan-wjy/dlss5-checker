@@ -131,7 +131,7 @@ const timelineRows = [
     date: "November 12, 2026",
     signal: "War Thunder goes live",
     meaning:
-      "The third live DLSS 5 game, added with the Eagle's Shadow major update on RTX 50 and RTX Spark. Where Winds Meet is next, on November 23.",
+      "The third live DLSS 5 game, added in Gaijin's Eagle's Shadow update (Nov 11 changelog; Nov 12 NVIDIA launch; patch 2.61.0.42 updated model Nov 25) on RTX 50 and RTX Spark, with GeForce NOW Ultimate confirmed November 26.",
     proof: "NVIDIA War Thunder article",
     href: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/",
   },
@@ -141,6 +141,14 @@ const timelineRows = [
     meaning: "The fourth live DLSS 5 game: November 23 in North America, November 24 elsewhere. RTX 50, RTX Spark and GeForce NOW Ultimate, with driver 621.24.",
     proof: "DSOGaming first test",
     href: "https://www.dsogaming.com/articles/where-winds-meet-has-the-best-official-dlss-5-implementation/",
+  },
+  {
+    date: "November 26, 2026",
+    signal: "War Thunder confirmed on GeForce NOW Ultimate",
+    meaning:
+      "NVIDIA confirmed War Thunder DLSS 5 for GeForce NOW Ultimate members (following Gaijin's Nov 25 patch 2.61.0.42 model update), putting all four live games on GFN Ultimate.",
+    proof: "NVIDIA GFN Thursday blog",
+    href: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
   },
 ];
 
@@ -160,7 +168,7 @@ const gameDates = [
 const gpuDates = [
   { gpu: "GeForce RTX 50 desktop and laptop", date: "September 3, 2026", note: "Available now in every live DLSS 5 game." },
   { gpu: "RTX Spark laptops", date: "October 2026", note: "Listed by NVIDIA from the faster October model onward." },
-  { gpu: "GeForce NOW Ultimate (cloud RTX 5080)", date: "September 3, 2026", note: "Confirmed for NBA 2K27, Hogwarts Legacy, and Where Winds Meet." },
+  { gpu: "GeForce NOW Ultimate (cloud RTX 5080)", date: "September 3, 2026", note: "Confirmed for all four live games: NBA 2K27, Hogwarts Legacy, War Thunder (added Nov 26), and Where Winds Meet." },
   { gpu: "GeForce RTX 40", date: "No date", note: "Planned by NVIDIA; not in any update so far." },
   { gpu: "RTX 30, RTX 20, GTX, AMD, Intel", date: "None announced", note: "No official plan. See the RTX 30 and AMD guides." },
 ];
@@ -217,7 +225,7 @@ const faqItems = [
   {
     question: "When do more games get DLSS 5?",
     answer:
-      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 12 and Where Winds Meet on November 23. All use the faster October model on RTX 50 GPUs and RTX Spark laptops. GeForce NOW Ultimate is confirmed for NBA 2K27, Hogwarts Legacy, and Where Winds Meet, but not yet for War Thunder. Other announced titles have no public date yet.",
+      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 11–12 (Eagle's Shadow; updated model November 25) and Where Winds Meet on November 23. All four run on RTX 50 GPUs, RTX Spark laptops, and GeForce NOW Ultimate (War Thunder added November 26). Other announced titles have no public date yet.",
   },
   {
     question: "Is there a release date for DLSS 5 on RTX 40?",
@@ -227,7 +235,7 @@ const faqItems = [
   {
     question: "When does Starfield or Resident Evil Requiem get DLSS 5?",
     answer:
-      "Neither has a date. Both were named by NVIDIA in March 2026, but as of November 26, 2026 neither game has shipped a DLSS 5 patch or announced one.",
+      "Neither has a date. Both were named by NVIDIA in March 2026, but as of December 19, 2026 neither game has shipped a DLSS 5 patch or announced one.",
   },
 ];
 
@@ -286,7 +294,7 @@ export default function Dlss5ReleaseDatePage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Last checked November 26, 2026
+            Last checked December 19, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Release Date: 2026 Launch &amp; Game Rollout Status
@@ -483,7 +491,7 @@ export default function Dlss5ReleaseDatePage() {
             ))}
           </div>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-11-26" />
+        <ArticleTrustBlock reviewedAt="2026-12-19" />
       </main>
     </>
   );

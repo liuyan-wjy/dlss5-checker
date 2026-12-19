@@ -93,7 +93,40 @@ export function getGpuRetailerLinks(gpu: Pick<GPU, "id" | "name">, locale: Retai
   return links;
 }
 
-export function getGeForceNowLink(locale: RetailerLocale = "en"): RetailerLink {
+export function resolveGeForceNowAffiliateUrl(
+  rawConfig: string | undefined,
+  officialUrl: string,
+): { href: string; isAffiliate: boolean } {
+  const trimmed = rawConfig?.trim();
+  if (!trimmed) {
+    return { href: officialUrl, isAffiliate: false };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { href: officialUrl, isAffiliate: false };
+  }
+  if (parsed.protocol !== "https:") {
+    return { href: officialUrl, isAffiliate: false };
+  }
+  const updatedSearch = parsed.search.replace(
+    /([?&](?:murl|u|url)=)(?=&|$)/i,
+    (_, prefix: string) => `${prefix}${encodeURIComponent(officialUrl)}`,
+  );
+  if (updatedSearch !== parsed.search) {
+    return {
+      href: `${parsed.origin}${parsed.pathname}${updatedSearch}${parsed.hash}`,
+      isAffiliate: true,
+    };
+  }
+  return { href: trimmed, isAffiliate: true };
+}
+
+export function getGeForceNowLink(
+  locale: RetailerLocale = "en",
+  affiliateUrlOverride: string | undefined = GEFORCE_NOW_AFF_URL,
+): RetailerLink {
   const official =
     locale === "de"
       ? "https://www.nvidia.com/de-de/geforce-now/memberships/"
@@ -112,12 +145,13 @@ export function getGeForceNowLink(locale: RetailerLocale = "en"): RetailerLink {
           : locale === "pt"
             ? "Ver planos do GeForce NOW Ultimate"
             : "Check GeForce NOW Ultimate plans";
+  const resolved = resolveGeForceNowAffiliateUrl(affiliateUrlOverride, official);
   return {
     id: "geforce-now-ultimate",
     label,
     retailer: "GeForce NOW",
-    href: GEFORCE_NOW_AFF_URL || official,
-    isAffiliate: Boolean(GEFORCE_NOW_AFF_URL),
+    href: resolved.href,
+    isAffiliate: resolved.isAffiliate,
   };
 }
 

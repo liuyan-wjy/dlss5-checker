@@ -14,7 +14,7 @@ const TITLE = "DLSS 5 Price & Real Cost: Is It Free? GPU & Cloud Breakdown";
 const DESCRIPTION =
   "The real DLSS 5 price is $0 for software. Compare GeForce NOW Ultimate ($19.99/mo), RTX 5050–5090 MSRPs ($249–$1,999), break-even math, and paid-mod traps.";
 const PUBLISHED = "2026-12-14";
-const REVIEWED = "2026-12-14";
+const REVIEWED = "2026-12-19";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -44,6 +44,8 @@ const SOURCES = {
     "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/",
   gfnMemberships: "https://www.nvidia.com/en-us/geforce-now/memberships/",
   gfnReqs: "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+  gfnWarThunder: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  wtPatch261: "https://warthunder.com/en/game/changelog/current/1924",
 };
 
 type GpuPriceRow = {
@@ -158,7 +160,7 @@ const LIVE_GAMES_COST = [
     href: "/dlss-5-games",
     priceType: "Free-to-Play ($0)",
     badge: "border-emerald-500/35 bg-emerald-500/12 text-emerald-300",
-    gfnNote: "Live locally on RTX 50 / RTX Spark since Nov 12, 2026 (not yet confirmed for DLSS 5 on GeForce NOW Ultimate).",
+    gfnNote: "Live on RTX 50 / RTX Spark since Nov 11–12, 2026 (Eagle's Shadow; updated model Nov 25) and on GeForce NOW Ultimate since Nov 26, 2026 (driver 621.14+).",
   },
   {
     game: "Where Winds Meet",
@@ -194,7 +196,7 @@ const COST_TRAPS = [
   },
   {
     title: "3. Replacing a healthy RTX 40 card before NVIDIA ships RTX 40 support",
-    body: "NVIDIA says RTX 40 support is planned after RTX 50 tuning (no release date yet as of December 14, 2026). Spending $549+ just for the 4 currently live games rarely makes sense when one $19.99 month of GeForce NOW Ultimate lets you test NBA 2K27, Hogwarts Legacy, and Where Winds Meet first.",
+    body: "NVIDIA says RTX 40 support is planned after RTX 50 tuning (no release date yet as of December 19, 2026). Spending $549+ just for the 4 currently live games rarely makes sense when one $19.99 month of GeForce NOW Ultimate lets you test all four live titles (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) first.",
   },
 ];
 
@@ -207,7 +209,7 @@ const FAQ_ITEMS = [
   {
     question: "What is the cheapest way to try DLSS 5 right now?",
     answer:
-      "If you don't own an RTX 50 PC, the cheapest official option is GeForce NOW Ultimate at $19.99/month in the US (€21.99/month in Europe), which streams supported games on RTX 5080 cloud PCs (100-hour monthly playtime cap). Pair it with free-to-play Where Winds Meet and you won't even need to buy a game.",
+      "If you don't own an RTX 50 PC, the cheapest official option is GeForce NOW Ultimate at $19.99/month in the US (€21.99/month in Europe), which streams all four live DLSS 5 games on RTX 5080 cloud PCs (100-hour monthly playtime cap). Pair it with free-to-play War Thunder or Where Winds Meet and you won't even need to buy a game.",
   },
   {
     question: "What is the cheapest graphics card that runs DLSS 5 locally?",
@@ -314,7 +316,7 @@ export default function Dlss5PricePage() {
               Free Software ($0)
             </span>
             <span className="text-muted-foreground">
-              Checked <time dateTime={REVIEWED}>December 14, 2026</time> · 4 Live Games
+              Checked <time dateTime={REVIEWED}>December 19, 2026</time> · 4 Live Games
             </span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-[-0.022em] text-foreground [text-wrap:balance] sm:text-4xl">
@@ -528,7 +530,7 @@ export default function Dlss5PricePage() {
                   <td className="px-4 py-3 text-foreground/90">Any PC / Mac / Phone</td>
                   <td className="px-4 py-3 tabular-nums text-emerald-300">Baseline ($0 upfront)</td>
                   <td className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-                    100h/mo playtime cap. Streams NBA 2K27, Hogwarts Legacy &amp; Where Winds Meet.
+                    100h/mo playtime cap. Streams all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder &amp; Where Winds Meet).
                   </td>
                 </tr>
                 {DESKTOP_PRICE_ROWS.map((row) => (
@@ -575,7 +577,7 @@ export default function Dlss5PricePage() {
                 <dd className="font-medium text-foreground">100 hours / month</dd>
               </dl>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Zero hardware purchase; streams NBA 2K27, Hogwarts Legacy, and Where Winds Meet.
+                Zero hardware purchase; streams all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet).
               </p>
             </div>
             {DESKTOP_PRICE_ROWS.map((row) => (
@@ -825,6 +827,28 @@ export default function Dlss5PricePage() {
                 className="inline-flex items-center gap-1 text-blue-400 hover:underline"
               >
                 NVIDIA GeForce NOW Ultimate membership plans ($19.99/mo US)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.gfnWarThunder}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                NVIDIA GeForce NOW Thursday: War Thunder DLSS 5 confirmation (Nov 26, 2026)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOURCES.wtPatch261}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-blue-400 hover:underline"
+              >
+                War Thunder Update 2.61.0.42: DLSS Neural Rendering model update (Nov 25, 2026)
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </li>

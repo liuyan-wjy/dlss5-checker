@@ -13,5 +13,8 @@
 /games/starfield-dlss-5 /dlss-5-games 301
 /games/assassins-creed-shadows-dlss-5 /dlss-5-games 301
 
-# Mistyped URL that Google has seen.
+# Mistyped or legacy URLs with real human 404 traffic.
 /dlss5-games /dlss-5-games 301
+/gpu/rtx-2060 /dlss-5-rtx-30-series 301
+/dlss-5-release-and-setup-guide /dlss-5-download 301
+/pricing /dlss-5-price 301

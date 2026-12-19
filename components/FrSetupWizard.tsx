@@ -65,11 +65,11 @@ const GAME_OPTIONS: Record<
   warthunder: {
     label: "War Thunder",
     live: true,
-    driver: "Pilote Game Ready à jour (621.24 WHQL+ recommandé)",
-    menu: "Mettre à jour vers Eagle's Shadow → Options graphiques → Neural Rendering",
+    driver: "621.14 WHQL ou plus récent (621.24+ recommandé)",
+    menu: "Settings → Graphics → Display → Neural Rendering",
     hotkey: "Non documenté (interrupteur menu)",
-    gfnConfirmed: false,
-    note: "Gratuit (Free-to-Play) sur PC : idéal pour tester DLSS 5 en local sur RTX 50. Pas encore confirmé pour DLSS 5 sur GeForce NOW Ultimate.",
+    gfnConfirmed: true,
+    note: "Gratuit (Free-to-Play) sur PC (modèle amélioré le 25 nov.) ; disponible en local sur RTX 50 / RTX Spark et en streaming sur GeForce NOW Ultimate depuis le 26 nov. 2026.",
   },
   wwm: {
     label: "Where Winds Meet",
@@ -100,7 +100,7 @@ const ISSUE_OPTIONS: Array<{ id: IssueChoice; label: string }> = [
 
 const CHECKLIST_ITEMS = [
   { id: "gpu", label: "Carte GeForce RTX 50 ou RTX Spark bien détectée dans Windows" },
-  { id: "driver", label: "Pilote NVIDIA Game Ready 621.24 WHQL (ou plus récent) installé" },
+  { id: "driver", label: "Pilote NVIDIA Game Ready requis installé (621.24 WHQL+ couvre les 4 jeux live)" },
   { id: "patch", label: "Jeu à jour sur Steam, Epic ou son lanceur officiel" },
   { id: "upscaler", label: "NVIDIA DLSS choisi comme upscaler avant d'activer Neural Rendering" },
 ] as const;
@@ -219,11 +219,11 @@ export default function FrSetupWizard() {
 
   const issueAdvice: Record<IssueChoice, string> = {
     "first-setup":
-      "Installez le pilote 621.24 WHQL (ou plus récent) via NVIDIA App ou nvidia.fr, mettez le jeu à jour via son lanceur, puis activez Neural Rendering directement dans les options graphiques du jeu.",
+      `Installez le pilote requis pour ${gameData.label} (${gameData.driver} ; 621.24 WHQL+ couvre les 4 jeux live) via NVIDIA App ou nvidia.fr, mettez le jeu à jour via son lanceur, puis activez Neural Rendering directement dans les options graphiques du jeu.`,
     "missing-greyed":
       game === "hogwarts"
         ? "Dans Hogwarts Legacy, l'interrupteur Neural Rendering reste grisé tant que « Upscale Type » n'est pas réglé sur NVIDIA DLSS. Sélectionnez NVIDIA DLSS, appliquez, puis redémarrez le jeu."
-        : "Vérifiez dans l'ordre : (1) le jeu figure bien parmi les 4 titres live, (2) la mise à jour est terminée, (3) votre pilote est bien en 621.24 WHQL+, et (4) l'upscaler NVIDIA DLSS est actif dans le menu.",
+        : `Vérifiez dans l'ordre : (1) le jeu figure bien parmi les 4 titres live, (2) la mise à jour est terminée, (3) votre pilote correspond au minimum requis (${gameData.driver} ; 621.24 WHQL+ recommandé pour les 4 jeux), et (4) l'upscaler NVIDIA DLSS est actif dans le menu.`,
     "fps-drop":
       "C'est le comportement normal du rendu neuronal : il améliore l'éclairage et les matériaux mais consomme du temps GPU. Associez-le à DLSS Super Resolution (Équilibré ou Performance) et au Multi Frame Generation de votre RTX 50.",
     "laptop-igpu":
@@ -475,9 +475,10 @@ export default function FrSetupWizard() {
                 ) : (
                   <>
                     Ne prenez pas d&apos;abonnement GeForce NOW ni de nouvelle carte uniquement pour ce
-                    titre avant son patch officiel. Pour tester DLSS 5 aujourd&apos;hui en cloud, seuls{" "}
-                    <strong>NBA 2K27</strong>, <strong>Hogwarts Legacy</strong> et{" "}
-                    <strong>Where Winds Meet</strong> sont confirmés sur GeForce NOW Ultimate — voir la{" "}
+                    titre avant son patch officiel. Pour tester DLSS 5 aujourd&apos;hui en cloud, les 4
+                    jeux live (<strong>NBA 2K27</strong>, <strong>Hogwarts Legacy</strong>,{" "}
+                    <strong>War Thunder</strong> et <strong>Where Winds Meet</strong>) sont confirmés sur
+                    GeForce NOW Ultimate — voir la{" "}
                   </>
                 )}
                 <Link href="/dlss-5-games" lang="en" className="text-blue-400 hover:underline">
@@ -507,12 +508,12 @@ export default function FrSetupWizard() {
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {!gameData.gfnConfirmed
                     ? isConsoleOrMobile
-                      ? `Une console (PS5, Xbox, Switch 2), un Mac ou un smartphone ne peut pas installer de carte graphique PC, et DLSS 5 dans ${gameData.label} n'est pas encore confirmé sur GeForce NOW Ultimate (au 14 décembre 2026). Pour y jouer avec DLSS 5, il faut un PC Windows ou un PC portable gamer RTX 50. En cloud (21,99 €/mois), GeForce NOW Ultimate prend en charge NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
-                      : `Au 14 décembre 2026, DLSS 5 dans ${gameData.label} n'est confirmé qu'en local sur GeForce RTX 50 et RTX Spark — il n'est pas encore confirmé sur GeForce NOW Ultimate. Inutile donc de prendre un abonnement cloud uniquement pour ce titre ; en cloud (21,99 €/mois), GeForce NOW Ultimate couvre NBA 2K27, Hogwarts Legacy et Where Winds Meet.`
+                      ? `Une console (PS5, Xbox, Switch 2), un Mac ou un smartphone ne peut pas installer de carte graphique PC, et DLSS 5 dans ${gameData.label} n'est pas encore confirmé sur GeForce NOW Ultimate. Pour y jouer avec DLSS 5, il faut un PC Windows ou un PC portable gamer RTX 50. En cloud (21,99 €/mois), GeForce NOW Ultimate prend en charge les 4 jeux live (NBA 2K27, Hogwarts Legacy, War Thunder et Where Winds Meet).`
+                      : `DLSS 5 dans ${gameData.label} n'est pas encore confirmé sur GeForce NOW Ultimate. Inutile donc de prendre un abonnement cloud uniquement pour ce titre ; en cloud (21,99 €/mois), GeForce NOW Ultimate couvre les 4 jeux live (NBA 2K27, Hogwarts Legacy, War Thunder et Where Winds Meet).`
                     : isConsoleOrMobile
                       ? `Vous ne pouvez pas installer DLSS 5 (ni une carte RTX 50 de bureau) sur une console, un Mac ou un téléphone, et aucun APK Android officiel n'existe. Pour jouer à ${gameData.label} avec DLSS 5, passez par GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080) : sur Mac ou mobile via l'application ou Safari ; si vous jouez sur PS5, Xbox ou Switch 2, il vous faudra un autre écran compatible (PC, Mac, Smart TV ou smartphone) et posséder la version PC du jeu. Pour jouer en local, il faut un PC portable gamer RTX 50 ou un PC Windows complet.`
                       : isRtx40
-                        ? `NVIDIA prévoit d'ajouter DLSS 5 sur les RTX 40 après l'optimisation des RTX 50, sans date annoncée au 14 décembre 2026. Vos options DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent disponibles. Pour tester DLSS 5 dans ${gameData.label} sans changer de carte, un mois de GeForce NOW Ultimate (21,99 €) suffit.`
+                        ? `NVIDIA prévoit d'ajouter DLSS 5 sur les RTX 40 après l'optimisation des RTX 50, sans date annoncée au 19 décembre 2026. Vos options DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) restent disponibles. Pour tester DLSS 5 dans ${gameData.label} sans changer de carte, un mois de GeForce NOW Ultimate (21,99 €) suffit.`
                         : `Les fichiers « DLSS 5 Download », APK Android ou outils tiers (DLSS 5 Swapper / Manager) ne viennent pas de NVIDIA et exposent votre PC à des malwares ou à des sanctions anti-triche. Pour jouer à ${gameData.label} avec DLSS 5 sans changer de carte, la seule solution officielle est GeForce NOW Ultimate (21,99 €/mois, serveurs européens RTX 5080).`}
                   {isConsoleOrMobile && (
                     <>
