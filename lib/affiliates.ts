@@ -112,11 +112,16 @@ export function getGeForceNowLink(locale: RetailerLocale = "en"): RetailerLink {
           : locale === "pt"
             ? "Ver planos do GeForce NOW Ultimate"
             : "Check GeForce NOW Ultimate plans";
+  const href = GEFORCE_NOW_AFF_URL
+    ? /(?:murl|u|url)=$/i.test(GEFORCE_NOW_AFF_URL)
+      ? `${GEFORCE_NOW_AFF_URL}${encodeURIComponent(official)}`
+      : GEFORCE_NOW_AFF_URL
+    : official;
   return {
     id: "geforce-now-ultimate",
     label,
     retailer: "GeForce NOW",
-    href: GEFORCE_NOW_AFF_URL || official,
+    href,
     isAffiliate: Boolean(GEFORCE_NOW_AFF_URL),
   };
 }

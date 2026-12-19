@@ -148,8 +148,8 @@ const announcedGames: AnnouncedGame[] = [
     title: "War Thunder",
     publisherSignal: "Gaijin Entertainment",
     status: "Live on RTX 50",
-    platform: "Local PC: RTX 50 desktop/laptop and RTX Spark. RTX 40 not included.",
-    patch: "Live since November 12 with the Eagle's Shadow major update (released November 11). Update the game client; look for the Neural Rendering option in the graphics settings.",
+    platform: "Local PC: RTX 50 desktop/laptop and RTX Spark. GeForce NOW Ultimate (confirmed November 26, 2026). RTX 40 not included.",
+    patch: "Added in Eagle's Shadow (changelog November 11; NVIDIA launch November 12; updated model in patch 2.61.0.42 on November 25). Driver 621.14 WHQL or newer. Enable under Settings → Graphics → Display → Neural Rendering.",
     source: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/",
     sourceLabel: "NVIDIA launch article",
   },
@@ -261,7 +261,7 @@ const hardwareColumns = ["RTX 50", "RTX Spark", "GeForce NOW", "RTX 40"] as cons
 const liveGames: Array<{ title: string; href?: string; support: Support[] }> = [
   { title: "NBA 2K27", href: "/games/nba-2k27-dlss-5", support: ["yes", "yes", "yes", "no"] },
   { title: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", support: ["yes", "yes", "yes", "no"] },
-  { title: "War Thunder", support: ["yes", "yes", "unconfirmed", "no"] },
+  { title: "War Thunder", support: ["yes", "yes", "yes", "no"] },
   { title: "Where Winds Meet", href: "/games/where-winds-meet-dlss-5", support: ["yes", "yes", "yes", "no"] },
 ];
 
@@ -290,9 +290,9 @@ const setupCards = [
   },
   {
     title: "War Thunder",
-    path: "Update the game client, then turn on Neural Rendering in the graphics settings",
-    toggle: "No official step-by-step menu path published yet",
-    driver: "Current Game Ready driver",
+    path: "Settings → Graphics → Display → Neural Rendering",
+    toggle: "In-game graphics toggle (Eagle's Shadow / patch 2.61.0.42+ updated model)",
+    driver: "Driver 621.14 or newer",
     href: NVIDIA_WAR_THUNDER,
     linkLabel: "NVIDIA War Thunder article",
   },

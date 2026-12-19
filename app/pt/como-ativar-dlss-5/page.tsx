@@ -32,7 +32,7 @@ const REVIEWED = "2026-11-24";
 const jogos = [
   { jogo: "NBA 2K27", href: "/games/nba-2k27-dlss-5", desde: "3 de setembro de 2026", menu: "Features → Video Settings → DLSS Neural Rendering", atalho: "F9", driver: "616.64 WHQL ou mais novo" },
   { jogo: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", desde: "5 de novembro de 2026", menu: "Game Settings → Display Settings → Upscale Type: NVIDIA DLSS → Neural Rendering", atalho: "Shift+Alt+B", driver: "621.14 WHQL ou mais novo" },
-  { jogo: "War Thunder", desde: "12 de novembro de 2026", menu: "Atualize para o cliente Eagle's Shadow e procure Neural Rendering nas opções gráficas", atalho: "Não documentado", driver: "Driver Game Ready atual" },
+  { jogo: "War Thunder", desde: "11–12 de novembro de 2026", menu: "Settings → Graphics → Display → Neural Rendering (Eagle's Shadow)", atalho: "Não documentado", driver: "621.14 WHQL ou mais novo" },
   { jogo: "Where Winds Meet", desde: "23 de novembro de 2026 (24 fora da América do Norte)", menu: "Atualize o jogo e ative Neural Rendering nas opções gráficas", atalho: "Não documentado", driver: "621.24 WHQL ou mais novo" },
 ];
 

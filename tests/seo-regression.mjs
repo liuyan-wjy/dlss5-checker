@@ -638,6 +638,9 @@ assert.doesNotMatch(redirects, /^\/de\/dlss-5-grafikkarten\s/m, "Only the restor
 assert.deepEqual(redirects.split(/\r?\n/).filter((line) => line && !line.startsWith("#")), [
   ...Object.entries(removedRoutes).map(([route, target]) => `/${route} ${target} 301`),
   "/dlss5-games /dlss-5-games 301",
+  "/gpu/rtx-2060 /dlss-5-rtx-30-series 301",
+  "/dlss-5-release-and-setup-guide /dlss-5-download 301",
+  "/pricing /dlss-5-price 301",
 ], "Every other existing redirect must remain intact");
 for (const [route, target] of Object.entries(removedRoutes)) {
   assert.ok(!fs.existsSync(routePath(route)), `${route} must not be exported`);
@@ -1032,6 +1035,7 @@ assert.match(priceHtml, /id="calculator"/, "Price page must render interactive c
 assert.match(priceHtml, /aria-labelledby="price-ladder-caption"/, "Price page must render VRAM price ladder figure");
 assert.match(priceText, /\$19\.99/, "Price page must cite GeForce NOW Ultimate US monthly price");
 assert.match(priceText, /\$249[\s\S]*\$299[\s\S]*\$429[\s\S]*\$549/, "Price page must list official RTX 50 MSRP ladder");
+assert.doesNotMatch(priceText, /not yet confirmed for DLSS 5 on GeForce NOW/i, "Price page must reflect War Thunder GeForce NOW Ultimate confirmation");
 assert.match(priceHtml, /Check RTX 5060 on Amazon[\s\S]*Check RTX 5060 Ti on Amazon[\s\S]*Check RTX 5070 on Amazon/, "Price page must render ordered US retailer links");
 assert.doesNotMatch(priceText, /Your current GPU does not run DLSS 5 locally/, "Price page must not assume every visitor owns an unsupported GPU");
 assert.match(priceHtml, /href="\/dlss-5-rtx-50-series"/, "Price page must cross-link to RTX 50 guide");
@@ -1052,6 +1056,7 @@ assert.match(frSetupHtml, /aria-label="Lire la vidéo: /, "FR setup page must in
 assert.doesNotMatch(frSetupHtml, /<iframe/, "FR setup page must not preload YouTube iframe");
 assert.match(frSetupText, /621\.24 WHQL[\s\S]*Shift\+Alt\+B[\s\S]*F9/, "FR setup page must include exact driver and hotkeys");
 assert.match(frSetupText, /0\s*\/\s*4 vérifiés\s*\(\s*0\s*%\s*\)/, "FR setup checklist must start unchecked at 0/4");
+assert.doesNotMatch(frSetupText, /Pas encore confirmé/, "FR setup page must reflect War Thunder GeForce NOW Ultimate confirmation");
 assert.doesNotMatch(frSetupText, /Guide officiel vérifié/, "FR setup badge must clearly state independent guide");
 assert.match(frSetupHtml, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR setup page must render ordered Amazon.fr upgrade links");
 assert.match(frSetupHtml, /Voir les offres GeForce NOW Ultimate/, "FR setup page must render French GeForce NOW Ultimate link");

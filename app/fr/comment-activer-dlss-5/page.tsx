@@ -13,8 +13,8 @@ const TITLE = "Télécharger & activer DLSS 5 : pilote 621.24, jeux et aide";
 const DESCRIPTION =
   "Pas d'installateur ni d'APK DLSS 5 officiel. Comment activer DLSS 5 avec le pilote NVIDIA 621.24 WHQL, menus par jeu, dépannage option grisée et alternatives.";
 const PUBLISHED = "2026-12-14";
-const CHECKED = "2026-12-14";
-const CHECKED_LABEL = "14 décembre 2026";
+const CHECKED = "2026-12-19";
+const CHECKED_LABEL = "19 décembre 2026";
 
 const SOURCES = {
   nvidiaDriversFr: "https://www.nvidia.com/fr-fr/drivers/",
@@ -80,11 +80,11 @@ const LIVE_GAMES_FR = [
   {
     game: "War Thunder",
     href: "/dlss-5-games",
-    date: "12 nov. 2026 (Eagle's Shadow)",
-    driver: "Game Ready à jour",
-    menu: "Mettre à jour le client Eagle's Shadow → Options graphiques → Neural Rendering",
+    date: "11–12 nov. 2026 (modèle maj 25 nov.)",
+    driver: "621.14 WHQL+",
+    menu: "Settings → Graphics → Display → Neural Rendering",
     hotkey: "Interrupteur menu",
-    gfn: "Pas encore confirmé",
+    gfn: "Oui (GFN Ultimate, 26 nov.)",
   },
   {
     game: "Where Winds Meet",
@@ -159,7 +159,7 @@ const FAQ_FR = [
   {
     question: "Peut-on activer DLSS 5 sur une RTX 4060, RTX 4070 ou RTX 4090 ?",
     answer:
-      "Pas encore en local. Au 14 décembre 2026, NVIDIA indique toujours que le support de la série RTX 40 est prévu après l'optimisation de la gamme RTX 50, sans date officielle. En attendant, les cartes RTX 40 gardent DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) et peuvent tester DLSS 5 via GeForce NOW Ultimate.",
+      "Pas encore en local. Au 19 décembre 2026, NVIDIA indique toujours que le support de la série RTX 40 est prévu après l'optimisation de la gamme RTX 50, sans date officielle. En attendant, les cartes RTX 40 gardent DLSS 4.5 (Super Resolution, Ray Reconstruction, Frame Generation) et peuvent tester DLSS 5 via GeForce NOW Ultimate.",
   },
 ];
 
@@ -613,7 +613,8 @@ export default function FrenchSetupGuidePage() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
             Avec une RTX 40 (support prévu sans date), une RTX 30/20, une carte AMD ou un Mac,{" "}
             <strong>GeForce NOW Ultimate (21,99 €/mois en France et en Europe)</strong> vous laisse
-            lancer <em>NBA 2K27</em>, <em>Hogwarts Legacy</em> et <em>Where Winds Meet</em> sur des
+            lancer les 4 jeux live (<em>NBA 2K27</em>, <em>Hogwarts Legacy</em>, <em>War Thunder</em> et{" "}
+            <em>Where Winds Meet</em>) sur des
             serveurs européens RTX 5080 (forfait mensuel limité à 100 heures/mois). Sur console (PS5,
             Xbox, Switch 2), il faut utiliser un autre écran compatible avec votre version PC du jeu. Si
             vous prévoyez d&apos;acheter une carte locale, visez 12 Go à 16 Go de VRAM pour être à

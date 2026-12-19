@@ -51,10 +51,10 @@ const gameSettings = [
   },
   {
     game: "War Thunder",
-    since: "November 12, 2026",
-    path: "Update to the Eagle's Shadow client, then look for Neural Rendering in the graphics settings",
+    since: "November 11–12, 2026",
+    path: "Settings → Graphics → Display → Neural Rendering",
     toggle: "Not documented",
-    driver: "Current Game Ready driver",
+    driver: "621.14 WHQL or newer",
   },
   {
     game: "Where Winds Meet",

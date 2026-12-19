@@ -66,10 +66,10 @@ const liveGames = [
   },
   {
     name: "War Thunder",
-    since: "12. November 2026",
-    driver: "Aktueller Game-Ready-Treiber",
-    hardware: "RTX 50 (Desktop & Laptop), RTX Spark",
-    setting: "Update Eagle's Shadow installieren, danach Neural Rendering in den Grafikeinstellungen aktivieren",
+    since: "11./12. November 2026",
+    driver: "621.14 WHQL oder neuer",
+    hardware: "RTX 50 (Desktop & Laptop), RTX Spark, GeForce NOW Ultimate (seit 26. Nov.)",
+    setting: "Settings → Graphics → Display → Neural Rendering (Update Eagle's Shadow / Patch 2.61.0.42+)",
   },
   {
     name: "Where Winds Meet",
