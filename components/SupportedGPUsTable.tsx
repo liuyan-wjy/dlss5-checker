@@ -152,7 +152,7 @@ export default function SupportedGPUsTable({
           <button
             key={s}
             onClick={() => setSelectedSeries(s)}
-            className={`px-3 py-1 rounded-full text-sm border transition-colors ${
+            className={`min-h-11 px-3 py-1 rounded-full sm:min-h-0 text-sm border transition-colors ${
               selectedSeries === s
                 ? "bg-green-500 text-white border-green-500"
                 : "border-border text-muted-foreground hover:border-green-500/50"

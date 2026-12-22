@@ -363,7 +363,7 @@ export default function UpdateAlertForm({
           ) : (
             <form onSubmit={handleSubmit} onFocus={ensureTurnstile} className="mt-4 space-y-3" noValidate>
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground/90">
-                <label className="inline-flex cursor-pointer items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 sm:min-h-0">
                   <input
                     type="checkbox"
                     checked={topics.includes("rtx40")}
@@ -372,7 +372,7 @@ export default function UpdateAlertForm({
                   />
                   <span>{t.rtx40Label}</span>
                 </label>
-                <label className="inline-flex cursor-pointer items-center gap-2">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 sm:min-h-0">
                   <input
                     type="checkbox"
                     checked={topics.includes("games")}

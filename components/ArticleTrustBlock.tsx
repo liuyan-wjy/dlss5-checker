@@ -63,16 +63,16 @@ export default function ArticleTrustBlock({ locale = "en", reviewedAt }: Article
       <div className="grid gap-4 md:grid-cols-3">
         <div>
           <h3 className="mb-2 font-semibold">{t.primarySources}</h3>
-          <div className="space-y-2">
+          <div className="sm:space-y-2">
             <a
               href="https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/"
-              className="block text-blue-400 hover:underline"
+              className="flex min-h-11 items-center text-blue-400 hover:underline sm:block sm:min-h-0"
             >
               {t.sourceOne}
             </a>
             <a
               href="https://www.nvidia.com/en-us/geforce/technologies/dlss/"
-              className="block text-blue-400 hover:underline"
+              className="flex min-h-11 items-center text-blue-400 hover:underline sm:block sm:min-h-0"
             >
               {t.sourceTwo}
             </a>
@@ -86,14 +86,14 @@ export default function ArticleTrustBlock({ locale = "en", reviewedAt }: Article
 
         <div>
           <h3 className="mb-2 font-semibold">{t.related}</h3>
-          <div className="space-y-2">
-            <Link href={evidenceHref} className="block text-blue-400 hover:underline">
+          <div className="sm:space-y-2">
+            <Link href={evidenceHref} className="flex min-h-11 items-center text-blue-400 hover:underline sm:block sm:min-h-0">
               {t.evidence}
             </Link>
-            <Link href={cardsHref} className="block text-blue-400 hover:underline">
+            <Link href={cardsHref} className="flex min-h-11 items-center text-blue-400 hover:underline sm:block sm:min-h-0">
               {t.cards}
             </Link>
-            <Link href="/editorial-policy" className="block text-blue-400 hover:underline">
+            <Link href="/editorial-policy" className="flex min-h-11 items-center text-blue-400 hover:underline sm:block sm:min-h-0">
               {locale === "pt" ? "Política editorial (em inglês)" : "Editorial Policy"}
             </Link>
           </div>
