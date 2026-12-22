@@ -1164,6 +1164,8 @@ assert.match(visibleText(ptGamesHtml), /Jogos com DLSS 5: 4 disponíveis e lista
 const ptWhatHtml = readRoute("pt/dlss-5-confirmado");
 assert.equal(decodeHtml(metadataValue(ptWhatHtml, /<title>([^<]+)<\/title>/, "PT explainer title")), "O que é DLSS 5? Como funciona, placas e jogos");
 assert.equal((ptWhatHtml.match(/role="slider"/g) || []).length, 2, "PT explainer must show two on/off pairs");
+assert.equal((ptWhatHtml.match(/<img[^>]+comparisons\/heatmaps\//g) || []).length, 2, "PT explainer must show two heatmaps");
+assert.match(visibleText(ptWhatHtml), /Vale a pena ligar o DLSS 5\?/, "PT explainer must include the on or off advice");
 assert.doesNotMatch(visibleText(ptWhatHtml), /Source:|DLSS 5 Off|Published third-party/, "PT explainer must not show English component labels");
 checkFaq(ptWhatHtml, "pt/dlss-5-confirmado");
 for (const html of [ptWhatHtml, readRoute("dlss-5-neural-rendering")]) {
