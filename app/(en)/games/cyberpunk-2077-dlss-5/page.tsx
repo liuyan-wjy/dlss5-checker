@@ -90,7 +90,7 @@ const mod5070 = [
 
 const otherGames = [
   { game: "GTA V", status: "Mods only", note: "Not on NVIDIA's DLSS 5 list." },
-  { game: "GTA 6", status: "Not possible yet", note: "Out on PS5 and Xbox Series X|S since November 19, 2026. Rockstar has not announced a PC version, and DLSS 5 does not run on consoles." },
+  { game: "GTA 6", status: "No PC version", note: "Out on PS5 and Xbox Series X|S since November 19, 2026. Rockstar has not announced an official PC version, and DLSS 5 does not run on consoles." },
   { game: "Skyrim", status: "Mods only", note: "The Bethesda RPG on NVIDIA's list is Oblivion Remastered, not Skyrim." },
   { game: "Red Dead Redemption 2", status: "Not announced", note: "Not on NVIDIA's DLSS 5 list." },
   { game: "The Witcher 3", status: "Not announced", note: "Also by CD Projekt Red. Not on NVIDIA's DLSS 5 list." },
@@ -247,12 +247,13 @@ export default function CyberpunkDlss5Page() {
           Faster cards do not escape it at 4K. An RTX 5080 with full path tracing went from{" "}
           <a href={SOURCES.gamegpu5080} className="text-blue-400 hover:underline">55 to 30 FPS</a>, and an RTX 5090 with
           DLSS Quality from <a href={SOURCES.gamegpu5090} className="text-blue-400 hover:underline">63 to 42 FPS</a>{" "}
-          (+{addedFrameTime(63, 42)} ms). A newer version of the DLSS 5 files later ran{" "}
+          (+{addedFrameTime(63, 42)} ms). A newer version of the DLSS 5 files, in its performance mode, later ran{" "}
           <a href={SOURCES.gamegpuUpdate} className="text-blue-400 hover:underline">about 20% faster</a> on an RTX 5090 and
           flickered less, with weaker shadows in some scenes.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          We did not run these tests. The milliseconds are our conversion of the published FPS. Results from a mod do not
+          We did not run these tests. The RTX 5070 was tuned by its owner and used the UltraPlus graphics mod as well, so your
+          numbers will differ. The milliseconds are our conversion of the published FPS. Results from a mod do not
           predict how an official version would run.
         </p>
       </section>

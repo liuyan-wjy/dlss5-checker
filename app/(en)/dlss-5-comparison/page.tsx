@@ -118,7 +118,7 @@ const reviewerNotes = [
   {
     game: "War Thunder",
     better: "Fine shadows, wet ground, mud and metal gain depth up close and in narrow streets.",
-    worse: "On open maps and distant vehicles the gain is small, but the cost stays the same.",
+    worse: "On open maps and distant vehicles the gain is small, but the cost stays the same. Objects coming out from behind a tree can turn grainy for a moment.",
     source: { label: "PCGH test, summarized by FramesGames", href: SOURCES.pcghWarThunder },
   },
 ];
@@ -369,6 +369,11 @@ export default function Dlss5ComparisonPage() {
             showFrameTime: true,
           }}
         />
+        <p className="leading-relaxed text-foreground/80">
+          Upscaling does not win it all back. In the same Tom&apos;s Guide test, both games ran slower with DLSS Quality plus
+          DLSS 5 than at native 4K without either: 66 against 98 FPS in Where Winds Meet, and 56 against 112 FPS in War
+          Thunder.
+        </p>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Sources: <a href={SOURCES.dsoHogwarts} className="text-blue-400 hover:underline">DSOGaming</a> (Hogwarts Legacy)
           and <a href={SOURCES.tomsGuide} className="text-blue-400 hover:underline">Tom&apos;s Guide</a> (Where Winds Meet,
