@@ -1156,6 +1156,9 @@ for (const route of ["dlss-5-system-requirements", "dlss-5-evidence-tracker", "d
 for (const route of ["dlss-5-games", "dlss-5-release-date", "de/dlss-5-spiele", "pt/dlss-5-jogos"]) {
   assert.match(visibleText(readRoute(route)), /Atomic Heart: The CUBE/, `${route} must list the December announcement`);
 }
+const ptGamesHtml = readRoute("pt/dlss-5-jogos");
+assert.equal(decodeHtml(metadataValue(ptGamesHtml, /<title>([^<]+)<\/title>/, "PT games title")), "Jogos com DLSS 5: 4 disponíveis e lista de anunciados");
+assert.match(visibleText(ptGamesHtml), /Jogos com DLSS 5: 4 disponíveis e lista de anunciados/, "PT games H1 must match its title");
 await import("./affiliates-regression.mjs");
 
 console.log("SEO regression checks passed.");

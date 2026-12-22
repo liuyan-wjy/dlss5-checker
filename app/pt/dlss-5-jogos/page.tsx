@@ -4,9 +4,9 @@ import ArticleTrustBlock from "@/components/ArticleTrustBlock";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
 export const metadata: Metadata = {
-  title: "Jogos com DLSS 5: NBA 2K27 disponível e status por título",
+  title: "Jogos com DLSS 5: 4 disponíveis e lista de anunciados",
   description:
-    "Veja NBA 2K27 com DLSS 5 já disponível em RTX 50, quais jogos seguem apenas anunciados e por que suporte do jogo não é igual ao suporte da sua placa.",
+    "NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet já têm DLSS 5 na RTX 50. Veja o driver de cada jogo e a lista dos anunciados.",
   alternates: {
     canonical: "/pt/dlss-5-jogos",
     languages: {
@@ -18,17 +18,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     images: [OG_IMAGE_PT],
-    title: "Jogos com DLSS 5: NBA 2K27 disponível e status por título",
+    title: "Jogos com DLSS 5: 4 disponíveis e lista de anunciados",
     description:
-      "Veja NBA 2K27 com DLSS 5 já disponível em RTX 50, quais jogos seguem apenas anunciados e por que suporte do jogo não é igual ao suporte da sua placa.",
+      "NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet já têm DLSS 5 na RTX 50. Veja o driver de cada jogo e a lista dos anunciados.",
     url: "https://www.dlss5.net/pt/dlss-5-jogos",
     type: "article",
   },
   twitter: {
     card: "summary",
-    title: "Jogos com DLSS 5: NBA 2K27 disponível e status por título",
+    title: "Jogos com DLSS 5: 4 disponíveis e lista de anunciados",
     description:
-      "Veja NBA 2K27 com DLSS 5 já disponível em RTX 50, quais jogos seguem apenas anunciados e por que suporte do jogo não é igual ao suporte da sua placa.",
+      "NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet já têm DLSS 5 na RTX 50. Veja o driver de cada jogo e a lista dos anunciados.",
   },
 };
 
@@ -116,12 +116,11 @@ export default function PtDlss5JogosPage() {
             Lista revisada em 22 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-            Jogos com DLSS 5: NBA 2K27 disponível e status por título
+            Jogos com DLSS 5: 4 disponíveis e lista de anunciados
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Esta página separa jogo disponível, jogo anunciado, patch confirmado e suporte
-            da sua placa. Essa distinção é importante porque muita busca por &quot;jogos DLSS
-            5&quot; mistura três respostas diferentes.
+            Quatro jogos já rodam com DLSS 5 no PC. Veja abaixo quais são, o driver que cada um pede e quais
+            títulos a NVIDIA anunciou, mas ainda não receberam o recurso.
           </p>
         </header>
 
