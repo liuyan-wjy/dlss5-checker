@@ -33,7 +33,7 @@ const copy = {
     related: "Páginas relacionadas",
     sourceOne: "Lançamento e configuração do NVIDIA DLSS 5",
     sourceTwo: "Tecnologia DLSS e hardware suportado",
-    evidence: "Rastreador de evidências DLSS 5",
+    evidence: "O que é DLSS 5 e como funciona",
     cards: "Lista de GPUs suportadas",
   },
 } as const;

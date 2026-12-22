@@ -25,6 +25,7 @@ export interface ComparisonSliderProps {
     copyrightNotice?: string;
   };
   priority?: boolean;
+  locale?: "en" | "pt";
 }
 
 /**
@@ -43,6 +44,7 @@ export default function ComparisonSlider({
   caption,
   attribution,
   priority = false,
+  locale = "en",
 }: ComparisonSliderProps) {
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,7 +133,7 @@ export default function ComparisonSlider({
         <div
           role="slider"
           tabIndex={0}
-          aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
+          aria-label={locale === "pt" ? `Comparar ${beforeLabel} e ${afterLabel}` : `Compare ${beforeLabel} and ${afterLabel}`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={position}
@@ -152,7 +154,7 @@ export default function ComparisonSlider({
       <figcaption className="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
         <p className="text-sm text-foreground/85">{caption}</p>
         <p>
-          Source:{" "}
+          {locale === "pt" ? "Fonte:" : "Source:"}{" "}
           {attribution.sourceHref ? (
             <a
               href={attribution.sourceHref}

@@ -70,7 +70,7 @@
 - [Como baixar e ativar o DLSS 5](https://www.dlss5.net/pt/como-ativar-dlss-5): Portuguese setup guide with per-game menus and hotkeys, fixes for a missing or greyed-out option, and answers for PS5, Switch 2, phones and APK files.
 - [Requisitos DLSS 5 em portugues](https://www.dlss5.net/pt/dlss-5-requisitos): Portuguese requirements guide using local terms such as requisitos, placas compativeis, and suporte.
 - [Jogos com DLSS 5 em portugues](https://www.dlss5.net/pt/dlss-5-jogos): Portuguese games tracker for announced versus verified game support.
-- [DLSS 5 esta confirmado em portugues](https://www.dlss5.net/pt/dlss-5-confirmado): Portuguese evidence page for the live NBA 2K27 release, planned RTX 40 support, and announced games awaiting verification.
+- [O que e DLSS 5](https://www.dlss5.net/pt/dlss-5-confirmado): Portuguese explainer on what DLSS 5 is and how it works, with on/off image pairs, published FPS cost, supported cards, and the four live games.
 - [DLSS 5 vs DLSS 4.5 em portugues](https://www.dlss5.net/pt/dlss-5-vs-dlss-4-5): Portuguese comparison page for Neural Rendering versus current DLSS 4.5 features.
 
 ## Source Policy

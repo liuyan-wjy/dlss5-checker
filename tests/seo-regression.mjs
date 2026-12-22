@@ -1159,6 +1159,18 @@ for (const route of ["dlss-5-games", "dlss-5-release-date", "de/dlss-5-spiele", 
 const ptGamesHtml = readRoute("pt/dlss-5-jogos");
 assert.equal(decodeHtml(metadataValue(ptGamesHtml, /<title>([^<]+)<\/title>/, "PT games title")), "Jogos com DLSS 5: 4 disponíveis e lista de anunciados");
 assert.match(visibleText(ptGamesHtml), /Jogos com DLSS 5: 4 disponíveis e lista de anunciados/, "PT games H1 must match its title");
+
+// The PT explainer targets "o que é dlss 5" and pairs with the EN Neural Rendering explainer.
+const ptWhatHtml = readRoute("pt/dlss-5-confirmado");
+assert.equal(decodeHtml(metadataValue(ptWhatHtml, /<title>([^<]+)<\/title>/, "PT explainer title")), "O que é DLSS 5? Como funciona, placas e jogos");
+assert.equal((ptWhatHtml.match(/role="slider"/g) || []).length, 2, "PT explainer must show two on/off pairs");
+assert.doesNotMatch(visibleText(ptWhatHtml), /Source:|DLSS 5 Off|Published third-party/, "PT explainer must not show English component labels");
+checkFaq(ptWhatHtml, "pt/dlss-5-confirmado");
+for (const html of [ptWhatHtml, readRoute("dlss-5-neural-rendering")]) {
+  assert.ok(html.includes('hrefLang="en" href="https://www.dlss5.net/dlss-5-neural-rendering"'), "PT explainer en hreflang");
+  assert.ok(html.includes('hrefLang="pt-BR" href="https://www.dlss5.net/pt/dlss-5-confirmado"'), "PT explainer pt-BR hreflang");
+}
+assert.doesNotMatch(readRoute("dlss-5-evidence-tracker"), /hrefLang="pt-BR"/, "Evidence tracker no longer has a PT counterpart");
 await import("./affiliates-regression.mjs");
 
 console.log("SEO regression checks passed.");

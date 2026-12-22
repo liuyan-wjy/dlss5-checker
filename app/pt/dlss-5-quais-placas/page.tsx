@@ -473,9 +473,9 @@ export default function PtDlss5QuaisPlacasPage() {
               href="/pt/dlss-5-confirmado"
               className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
             >
-              <div className="font-semibold mb-1">DLSS 5 está confirmado?</div>
+              <div className="font-semibold mb-1">O que é DLSS 5?</div>
               <p className="text-sm text-muted-foreground">
-                Separe confirmação oficial, anúncio e incertezas de suporte.
+                Entenda como funciona e veja a diferença na imagem.
               </p>
             </Link>
             <Link

@@ -1,249 +1,344 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleTrustBlock from "@/components/ArticleTrustBlock";
+import ComparisonSlider, { type ComparisonSliderProps } from "@/components/ComparisonSlider";
+import FpsChart from "@/components/FpsChart";
+import { HOGWARTS_COMPARISONS, WHERE_WINDS_MEET_COMPARISONS } from "@/lib/comparisons";
 import { OG_IMAGE_PT } from "@/lib/og-image";
 
 const PAGE_URL = "https://www.dlss5.net/pt/dlss-5-confirmado";
+const TITLE = "O que é DLSS 5? Como funciona, placas e jogos";
+const DESCRIPTION =
+  "DLSS 5 usa IA para refazer a luz e os materiais do jogo em tempo real. Veja imagens com e sem, quanto custa em FPS e quais placas e jogos funcionam.";
+const REVIEWED = "2026-12-22";
+
+const SOURCES = {
+  nvidia: "https://www.nvidia.com/pt-br/geforce/news/dlss-5-3d-guided-neural-rendering/",
+  games: "https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/",
+  dsoHogwarts: "https://www.dsogaming.com/articles/hogwarts-legacy-nvidia-dlss-5-benchmarks-comparisons/",
+  tomsGuide:
+    "https://www.tomsguide.com/computing/gpus/i-tested-dlss-5-on-two-graphically-demanding-games-the-results-are-impressive-but-theres-a-huge-tradeoff",
+};
 
 export const metadata: Metadata = {
-  title: "DLSS 5 está confirmado? Lançamento, placas e jogos",
-  description:
-    "Entenda o DLSS 5 após o lançamento: RTX 50 confirmado, RTX 40 planejado sem data, NBA 2K27 disponível e outros jogos ainda em verificação.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/pt/dlss-5-confirmado",
     languages: {
-      en: "https://www.dlss5.net/dlss-5-evidence-tracker",
-      "pt-BR": "https://www.dlss5.net/pt/dlss-5-confirmado",
+      en: "https://www.dlss5.net/dlss-5-neural-rendering",
+      "pt-BR": PAGE_URL,
     },
   },
   openGraph: {
     images: [OG_IMAGE_PT],
-    title: "DLSS 5 está confirmado? Lançamento, placas e jogos",
-    description:
-      "Entenda o DLSS 5 após o lançamento: RTX 50 confirmado, RTX 40 planejado sem data, NBA 2K27 disponível e outros jogos ainda em verificação.",
+    title: TITLE,
+    description: DESCRIPTION,
     type: "article",
     locale: "pt_BR",
     url: PAGE_URL,
   },
-  twitter: {
-    card: "summary",
-    title: "DLSS 5 está confirmado? Lançamento, placas e jogos",
-    description:
-      "Entenda o DLSS 5 após o lançamento: RTX 50 confirmado, RTX 40 planejado sem data, NBA 2K27 disponível e outros jogos ainda em verificação.",
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE_PT.url] },
 };
 
-const evidenceRows = [
-  {
-    question: "DLSS 5 está confirmado?",
-    answer:
-      "Sim, a NVIDIA lançou o DLSS 5 como uma camada de Neural Rendering em tempo real para fidelidade visual.",
-    status: "Confirmado e lançado",
-  },
-  {
-    question: "DLSS 5 já foi lançado?",
-    answer:
-      "Sim. A liberação pública ocorreu em 3 de setembro de 2026 no Pacífico, equivalente a 4 de setembro de 2026 no Brasil.",
-    status: "Disponível",
-  },
-  {
-    question: "RTX 50 é compatível?",
-    answer:
-      "Sim. O suporte local confirmado cobre GeForce RTX Série 50 no desktop e seis linhas de notebook: RTX 5090, 5080, 5070 Ti, 5070, 5060 e 5050 Laptop GPU.",
-    status: "Confirmada",
-  },
-  {
-    question: "RTX 40 está confirmada?",
-    answer:
-      "Ainda não está disponível. A NVIDIA falou em expansão futura para RTX 40, mas sem publicar uma data de disponibilidade anunciada.",
-    status: "Planejada, sem data",
-  },
-  {
-    question: "Os jogos anunciados já estão verificados?",
-    answer:
-      "Quatro já estão: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Os outros jogos anunciados ainda não receberam o DLSS 5.",
-    status: "Misto",
-  },
+function ptSlider(base: ComparisonSliderProps, scene: string, caption: string): ComparisonSliderProps {
+  return {
+    ...base,
+    locale: "pt",
+    beforeLabel: "Sem DLSS 5",
+    afterLabel: "Com DLSS 5",
+    beforeAlt: `${scene}, sem DLSS 5`,
+    afterAlt: `${scene}, com DLSS 5`,
+    caption,
+    attribution: {
+      ...base.attribution,
+      sourceLabel: "NVIDIA (imagem oficial de divulgação)",
+      date: "5 de novembro de 2026",
+      gpu: "GeForce RTX Série 50",
+      copyrightNotice: "© 2026 NVIDIA Corporation e respectivas editoras. Imagens oficiais reproduzidas sem alteração.",
+    },
+  };
+}
+
+const hogwarts = ptSlider(
+  HOGWARTS_COMPARISONS[0],
+  "Praça de Hogsmeade em Hogwarts Legacy",
+  "Hogwarts Legacy, praça de Hogsmeade: repare nas pedras do chão, que ganham contorno, e no céu atrás dos telhados, que deixa de estourar no branco.",
+);
+const winds = ptSlider(
+  WHERE_WINDS_MEET_COMPARISONS[1],
+  "Floresta de bambu com pedras cobertas de musgo em Where Winds Meet",
+  "Where Winds Meet, floresta de bambu: as folhas ganham sombra própria em vez de virar uma mancha verde, e a névoa atrás das pedras diminui.",
+);
+
+const steps = [
+  { title: "O jogo desenha o quadro", text: "Personagens, cenário, texturas e luz saem do motor do jogo, como sempre." },
+  { title: "A IA recebe esse quadro", text: "Ela lê as cores da imagem e os vetores de movimento, que dizem para onde cada coisa está indo." },
+  { title: "Luz e materiais são refeitos", text: "Pele, cabelo, tecido, pedra e folhas recebem uma iluminação mais realista." },
+  { title: "O quadro final vai para a tela", text: "O modelo usa o movimento do jogo para manter a imagem estável de um quadro para o outro." },
+];
+
+const versions = [
+  { name: "DLSS 4.5", goal: "Mais FPS", how: "Aumenta a resolução e cria quadros extras", cards: "Toda RTX tem ao menos parte dos recursos" },
+  { name: "DLSS 5", goal: "Imagem mais realista", how: "Refaz luz e materiais de cada quadro", cards: "RTX 50 e RTX Spark" },
+];
+
+const cards = [
+  { name: "RTX 50 (desktop e notebook)", status: "Funciona", tone: "text-green-400", note: "Da RTX 5050 à RTX 5090." },
+  { name: "Notebooks RTX Spark", status: "Funciona", tone: "text-green-400", note: "Suporte incluído em outubro de 2026." },
+  { name: "RTX 40", status: "Planejado", tone: "text-yellow-300", note: "Está nos planos da NVIDIA, sem data." },
+  { name: "RTX 30 e RTX 20", status: "Não", tone: "text-red-400", note: "Continuam com outros recursos do DLSS." },
+  { name: "GTX, AMD e Intel", status: "Não", tone: "text-red-400", note: "O DLSS exige uma placa GeForce RTX." },
+];
+
+const liveGames = [
+  { name: "NBA 2K27", since: "4 de setembro de 2026" },
+  { name: "Hogwarts Legacy", since: "5 de novembro de 2026" },
+  { name: "War Thunder", since: "12 de novembro de 2026" },
+  { name: "Where Winds Meet", since: "24 de novembro de 2026" },
 ];
 
 const faqItems = [
   {
-    question: "DLSS 5 está confirmado oficialmente?",
+    question: "O DLSS 5 aumenta o FPS?",
     answer:
-      "Sim. A NVIDIA lançou o DLSS 5 como uma tecnologia de Neural Rendering para melhorar iluminação e materiais. Hoje, o suporte local confirmado é para RTX 50 em jogos publicados com esse recurso.",
+      "Não. Ele melhora a imagem e reduz o FPS. Em testes publicados em 4K, a queda foi de 42% a 43% em três jogos com placas RTX 5080 e 5090. Quem aumenta o FPS são o Super Resolution e o Multi Frame Generation, que podem ficar ligados junto com o DLSS 5.",
   },
   {
-    question: "O que ainda não está confirmado sobre DLSS 5?",
+    question: "O DLSS 5 é só um filtro de imagem?",
     answer:
-      "Ainda faltam data para RTX 40, mais jogos com patch público e detalhes por título. Cada um dos quatro jogos disponíveis tem seu próprio menu e driver, então o caminho de um não vale para os outros.",
+      "Não é um filtro comum de nitidez ou brilho. Ele usa os vetores de movimento do jogo, trata materiais diferentes de formas diferentes e precisa ser incluído pelo estúdio, que controla a intensidade e as áreas onde o efeito aparece.",
   },
   {
-    question: "Por que separar confirmado, planejado e sem suporte atual?",
+    question: "O DLSS 5 já foi lançado?",
     answer:
-      "Porque buscas sobre DLSS 5 misturam suporte local, streaming via GeForce NOW, jogos apenas anunciados e decisões de compra. Separar esses níveis evita prometer suporte que ainda não existe.",
+      "Sim. Ele chegou em 4 de setembro de 2026 no Brasil, junto com o NBA 2K27. Hoje também está em Hogwarts Legacy, War Thunder e Where Winds Meet.",
+  },
+  {
+    question: "Minha RTX 4060 vai rodar DLSS 5?",
+    answer:
+      "Ainda não roda. A NVIDIA diz que pretende levar o DLSS 5 à Série 40, mas em 22 de dezembro de 2026 não havia data. Enquanto isso, a RTX 4060 usa DLSS 4.5 com Super Resolution e geração de quadros.",
+  },
+  {
+    question: "Preciso baixar o DLSS 5?",
+    answer:
+      "Não existe um instalador separado. O recurso vem na atualização do jogo e precisa de um driver recente da NVIDIA. Depois é só ativar a opção Neural Rendering no menu gráfico.",
   },
 ];
 
-export default function PtDlss5ConfirmadoPage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+export default function PtOQueEDlss5Page() {
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "pt-BR",
+      dateModified: REVIEWED,
+      mainEntityOfPage: PAGE_URL,
+      image: [`https://www.dlss5.net${OG_IMAGE_PT.url}`, `https://www.dlss5.net${hogwarts.afterSrc}`, `https://www.dlss5.net${winds.afterSrc}`],
+      author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
+      publisher: { "@type": "Organization", name: "DLSS 5 Checker", url: "https://www.dlss5.net" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "DLSS 5 Checker", item: "https://www.dlss5.net/pt" },
+        { "@type": "ListItem", position: 2, name: "O que é DLSS 5", item: PAGE_URL },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ];
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+    <main className="mx-auto max-w-4xl px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <main className="max-w-5xl mx-auto px-4 py-12">
-        <nav className="text-sm text-muted-foreground mb-6">
-          <Link href="/pt" className="hover:text-foreground transition-colors">
-            DLSS 5 Checker
-          </Link>
-          <span className="mx-2">/</span>
-          <span>Confirmado</span>
-        </nav>
+      <nav aria-label="Navegação estrutural" className="mb-6 text-sm text-muted-foreground">
+        <Link href="/pt" className="hover:text-foreground">DLSS 5 Checker</Link>
+        <span className="mx-2">/</span>
+        <span>O que é DLSS 5</span>
+      </nav>
 
-        <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">
-            Última checagem: 22 de dezembro de 2026
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
-            DLSS 5 está confirmado? Evidências, placas e jogos
-          </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            A resposta curta depende de onde você vai jogar. No PC local, DLSS 5 já vale
-            para RTX 50 em jogos com suporte. No GeForce NOW Ultimate, quem renderiza é a
-            infraestrutura RTX 5080 da NVIDIA. RTX 40 continua planejada, sem data definida.
-          </p>
-        </header>
-
-        <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
-          <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
-          <p className="text-foreground/80 leading-relaxed">
-            Sim. DLSS 5 está lançado. A resposta prática em 22 de dezembro de 2026 é: RTX 50 e notebooks RTX Spark rodam o recurso localmente em quatro jogos (NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet), RTX 40 está planejada para depois sem data pública e RTX 20/30 não têm
-            suporte oficial atual ao DLSS 5 Neural Rendering.
-          </p>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Evidências por pergunta</h2>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border bg-muted/40">
-                  <th className="px-4 py-3 text-left font-semibold">Pergunta</th>
-                  <th className="px-4 py-3 text-left font-semibold">Resposta atual</th>
-                  <th className="px-4 py-3 text-left font-semibold">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {evidenceRows.map((row, index) => (
-                  <tr
-                    key={row.question}
-                    className={`border-b border-border/50 ${index % 2 ? "bg-muted/15" : ""}`}
-                  >
-                    <td className="px-4 py-3 font-medium">{row.question}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{row.answer}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{row.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="mb-10 grid gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-border p-5">
-            <h2 className="font-bold mb-2">Confirmado</h2>
-            <p className="text-sm text-foreground/80 leading-relaxed">
-              A NVIDIA publicou o lançamento do DLSS 5, confirmou RTX 50 e marca quatro jogos com o recurso. O driver 621.24 WHQL ou mais novo serve para todos.
-            </p>
-          </div>
-          <div className="rounded-lg border border-border p-5">
-            <h2 className="font-bold mb-2">Anunciado</h2>
-            <p className="text-sm text-foreground/80 leading-relaxed">
-              Alguns jogos continuam anunciados, mas sem patch notes ou menu visível
-              para serem tratados como disponíveis.
-            </p>
-          </div>
-          <div className="rounded-lg border border-border p-5">
-            <h2 className="font-bold mb-2">Planejado</h2>
-            <p className="text-sm text-foreground/80 leading-relaxed">
-              RTX 40 merece acompanhamento, mas ainda não deve ser vendida como suporte
-              local disponível ao DLSS 5.
-            </p>
-          </div>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Perguntas frequentes</h2>
-          <div className="space-y-5">
-            {faqItems.map((item) => (
-              <div key={item.question}>
-                <h3 className="font-semibold mb-1">{item.question}</h3>
-                <p className="text-sm text-foreground/80 leading-relaxed">{item.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Páginas relacionadas</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Link
-              href="/pt/dlss-5-requisitos"
-              className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
-            >
-              <div className="font-semibold mb-1">Requisitos do DLSS 5</div>
-              <p className="text-sm text-muted-foreground">
-                Veja o que o PC precisa e o que ainda falta confirmar.
-              </p>
-            </Link>
-            <Link
-              href="/pt/dlss-5-jogos"
-              className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
-            >
-              <div className="font-semibold mb-1">Jogos com DLSS 5</div>
-              <p className="text-sm text-muted-foreground">
-                Lista de jogos anunciados e critérios de verificação.
-              </p>
-            </Link>
-          </div>
-        </section>
-
-        <section className="text-sm text-muted-foreground leading-relaxed">
-          <h2 className="text-xl font-bold text-foreground mb-3">Fontes</h2>
-          <p>
-            Baseado no{" "}
-            <a
-              href="https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/"
-              className="text-blue-400 hover:underline"
-            >
-              anúncio oficial de lançamento do DLSS 5
-            </a>{" "}
-            e na{" "}
-            <a
-              href="https://www.nvidia.com/en-us/geforce/technologies/dlss/"
-              className="text-blue-400 hover:underline"
-            >
-              página oficial de tecnologias DLSS
+      <header className="mb-8">
+        <p className="mb-3 text-sm font-semibold text-blue-400">
+          Atualizado em <time dateTime={REVIEWED}>22 de dezembro de 2026</time>
+        </p>
+        <h1 className="mb-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          O que é DLSS 5 e o que ele muda nos seus jogos
+        </h1>
+        <p className="text-lg leading-relaxed text-foreground/85">
+          <strong>DLSS 5 é a tecnologia da NVIDIA que usa inteligência artificial para refazer a luz e os materiais de um
+          jogo em tempo real.</strong> As versões anteriores serviam para ganhar FPS. Esta serve para deixar a imagem mais
+          realista, e custa FPS. Funciona em placas RTX 50 e notebooks RTX Spark, em quatro jogos.
+        </p>
+        <nav aria-label="Nesta página" className="mt-5 flex flex-wrap gap-2 text-sm">
+          {[
+            ["#imagens", "Com e sem DLSS 5"],
+            ["#como-funciona", "Como funciona"],
+            ["#fps", "Quanto custa em FPS"],
+            ["#placas", "Placas"],
+            ["#jogos", "Jogos"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-border px-4 hover:border-blue-400 hover:text-blue-400">
+              {label}
             </a>
-            .
-          </p>
-        </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
-      </main>
-    </>
+          ))}
+        </nav>
+      </header>
+
+      <section id="imagens" className="mb-12 scroll-mt-24">
+        <h2 className="mb-2 text-2xl font-bold">A diferença na imagem: com e sem DLSS 5</h2>
+        <p className="leading-relaxed text-foreground/80">
+          Arraste a barra para comparar. As cenas foram escolhidas pela NVIDIA, então mostram o recurso em um bom momento.
+        </p>
+        <ComparisonSlider {...hogwarts} priority />
+        <ComparisonSlider {...winds} />
+        <p className="leading-relaxed text-foreground/80">
+          Medimos os pixels dessas duas cenas: o detalhe fino subiu 33% em Hogsmeade e 26% na floresta, e as áreas mais
+          claras ficaram menos estouradas. O brilho médio quase não mudou. De longe a diferença é bem menor. Veja mais cenas
+          e mapas de calor na{" "}
+          <Link href="/dlss-5-comparison" className="text-blue-400 hover:underline">comparação completa (em inglês)</Link>.
+        </p>
+      </section>
+
+      <section id="como-funciona" className="mb-12 scroll-mt-24">
+        <h2 className="mb-2 text-2xl font-bold">Como o DLSS 5 funciona</h2>
+        <p className="mb-5 leading-relaxed text-foreground/80">
+          O nome oficial é Renderização Neural Guiada por 3D. A IA não inventa a cena a partir de um texto: ela parte do
+          quadro que o jogo já desenhou.
+        </p>
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <li key={step.title} className="rounded-lg border border-border p-4">
+              <span aria-hidden="true" className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/15 text-sm font-bold text-blue-400">
+                {index + 1}
+              </span>
+              <h3 className="mb-1 font-semibold">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 leading-relaxed text-foreground/80">
+          O estúdio decide a intensidade e pode proteger áreas como o rosto dos personagens. Em Where Winds Meet, o próprio
+          jogador também ajusta tom, estrutura e personagens.
+        </p>
+      </section>
+
+      <section className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold">DLSS 5 e DLSS 4.5: qual a diferença?</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {versions.map((version) => (
+            <div key={version.name} className="rounded-lg border border-border p-5">
+              <h3 className="mb-3 text-lg font-bold">{version.name}</h3>
+              <dl className="space-y-2 text-sm leading-relaxed">
+                <div><dt className="inline font-semibold">Objetivo: </dt><dd className="inline text-foreground/80">{version.goal}</dd></div>
+                <div><dt className="inline font-semibold">O que faz: </dt><dd className="inline text-foreground/80">{version.how}</dd></div>
+                <div><dt className="inline font-semibold">Placas: </dt><dd className="inline text-foreground/80">{version.cards}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 leading-relaxed text-foreground/80">
+          Um não substitui o outro. Dá para ligar o DLSS 5 pela imagem e usar o DLSS 4.5 para recuperar parte do FPS.{" "}
+          <Link href="/pt/dlss-5-vs-dlss-4-5" className="text-blue-400 hover:underline">Veja a comparação entre as versões</Link>.
+        </p>
+      </section>
+
+      <section id="fps" className="mb-12 scroll-mt-24 space-y-4">
+        <h2 className="text-2xl font-bold">Quanto FPS o DLSS 5 tira</h2>
+        <p className="leading-relaxed text-foreground/80">
+          Nestes três testes, o jogo perdeu pouco mais de 40% do FPS. É muito, e por isso faz mais sentido em jogos em que
+          você tem FPS sobrando.
+        </p>
+        <FpsChart
+          chart={{
+            caption: "Testes publicados em 4K, DLSS Qualidade, sem geração de quadros",
+            unit: "FPS",
+            offLabel: "Sem DLSS 5",
+            onLabel: "Com DLSS 5",
+            rows: [
+              { label: "Hogwarts Legacy, área inicial · RTX 5090", off: 173, on: 100 },
+              { label: "Where Winds Meet · RTX 5080", off: 113, on: 66 },
+              { label: "War Thunder · RTX 5080", off: 98, on: 56 },
+            ],
+          }}
+        />
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Fontes: <a href={SOURCES.dsoHogwarts} className="text-blue-400 hover:underline">DSOGaming</a> (Hogwarts Legacy) e{" "}
+          <a href={SOURCES.tomsGuide} className="text-blue-400 hover:underline">Tom&apos;s Guide</a> (Where Winds Meet e War
+          Thunder). Os testes são desses sites, não nossos.
+        </p>
+      </section>
+
+      <section id="placas" className="mb-12 scroll-mt-24">
+        <h2 className="mb-4 text-2xl font-bold">Quais placas rodam DLSS 5</h2>
+        <ul className="divide-y divide-border rounded-lg border border-border">
+          {cards.map((card) => (
+            <li key={card.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4">
+              <span className="font-medium">{card.name}</span>
+              <strong className={card.tone}>{card.status}</strong>
+              <span className="w-full text-sm text-muted-foreground">{card.note}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 leading-relaxed text-foreground/80">
+          Sem uma RTX 50, dá para jogar pela nuvem no plano GeForce NOW Ultimate, que roda em servidores da NVIDIA.{" "}
+          <Link href="/pt/dlss-5-quais-placas" className="text-blue-400 hover:underline">Procure a sua placa na lista completa</Link>.
+        </p>
+      </section>
+
+      <section id="jogos" className="mb-12 scroll-mt-24">
+        <h2 className="mb-4 text-2xl font-bold">Jogos que já têm DLSS 5</h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {liveGames.map((game) => (
+            <li key={game.name} className="rounded-lg border border-border p-4">
+              <strong className="block">{game.name}</strong>
+              <span className="text-sm text-muted-foreground">Desde {game.since}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 leading-relaxed text-foreground/80">
+          O driver Game Ready 621.24 WHQL ou mais novo serve para os quatro. Starfield, Resident Evil Requiem e outros foram
+          anunciados, mas ainda não receberam o recurso.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/pt/como-ativar-dlss-5" className="inline-flex min-h-11 items-center rounded-md bg-blue-600 px-4 font-semibold text-white hover:bg-blue-700">
+            Como ativar em cada jogo
+          </Link>
+          <Link href="/pt/dlss-5-jogos" className="inline-flex min-h-11 items-center rounded-md border border-border px-4 font-semibold hover:border-blue-400">
+            Lista de jogos com DLSS 5
+          </Link>
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <h2 className="mb-4 text-2xl font-bold">Perguntas frequentes</h2>
+        <div className="space-y-5">
+          {faqItems.map((item) => (
+            <div key={item.question}>
+              <h3 className="mb-1 font-semibold">{item.question}</h3>
+              <p className="leading-relaxed text-foreground/80">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Fontes oficiais:{" "}
+        <a href={SOURCES.nvidia} className="text-blue-400 hover:underline">lançamento do DLSS 5 (NVIDIA Brasil)</a> e{" "}
+        <a href={SOURCES.games} className="text-blue-400 hover:underline">lista de jogos RTX da NVIDIA</a>.
+      </p>
+      <ArticleTrustBlock locale="pt" reviewedAt={REVIEWED} />
+    </main>
   );
 }

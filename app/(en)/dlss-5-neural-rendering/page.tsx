@@ -9,6 +9,10 @@ export const metadata: Metadata = {
     "Learn what DLSS 5 3D-guided Neural Rendering means, how game frames and motion vectors guide the model, and why it differs from video generation.",
   alternates: {
     canonical: "/dlss-5-neural-rendering",
+    languages: {
+      en: "https://www.dlss5.net/dlss-5-neural-rendering",
+      "pt-BR": "https://www.dlss5.net/pt/dlss-5-confirmado",
+    },
   },
   openGraph: {
     images: [OG_IMAGE_EN],

@@ -250,9 +250,9 @@ export default function PtDlss5JogosPage() {
               href="/pt/dlss-5-confirmado"
               className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
             >
-              <div className="font-semibold mb-1">O que está confirmado?</div>
+              <div className="font-semibold mb-1">O que é DLSS 5?</div>
               <p className="text-sm text-muted-foreground">
-                Veja a diferença entre fato oficial, anúncio e inferência cautelosa.
+                Compare imagens com e sem DLSS 5 e veja quanto ele custa em FPS.
               </p>
             </Link>
           </div>

@@ -143,7 +143,7 @@ export default function PtHome() {
                 href="/pt/dlss-5-confirmado"
                 className="inline-flex min-h-11 items-center rounded-full border border-border px-3 py-2 hover:border-blue-400 hover:text-blue-400 transition-colors"
               >
-                Está confirmado?
+                O que é DLSS 5
               </Link>
               <Link
                 href="/pt/dlss-5-vs-dlss-4-5"
@@ -198,6 +198,11 @@ export default function PtHome() {
             a NVIDIA, ele usa cerca de metade do tempo de GPU do modelo de setembro e cerca de 20%
             menos VRAM em 4K. Hogwarts Legacy recebeu DLSS 5 em 5 de novembro, War Thunder em 12 de novembro
             e Where Winds Meet em 23 de novembro. A RTX 40 continua sem data.
+              </p>
+              <p>
+                <Link href="/pt/dlss-5-confirmado" className="inline-flex min-h-11 items-center text-blue-400 hover:underline">
+                  O que é DLSS 5: veja imagens com e sem, como funciona e quanto custa em FPS
+                </Link>
               </p>
             </div>
           </section>

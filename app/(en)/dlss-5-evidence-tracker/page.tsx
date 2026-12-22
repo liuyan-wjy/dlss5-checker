@@ -9,10 +9,6 @@ export const metadata: Metadata = {
     "Track what is confirmed, planned, unsupported, or not local DLSS for DLSS 5, including RTX 50, RTX 40, NBA 2K27, and DLSS 4.5 differences.",
   alternates: {
     canonical: "/dlss-5-evidence-tracker",
-    languages: {
-      en: "https://www.dlss5.net/dlss-5-evidence-tracker",
-      "pt-BR": "https://www.dlss5.net/pt/dlss-5-confirmado",
-    },
   },
   openGraph: {
     images: [OG_IMAGE_EN],
