@@ -29,12 +29,12 @@ export const faqs: { q: string; a: string; link?: { href: string; text: string }
   },
   {
     q: "Is DLSS 5 available now?",
-    a: "Yes, but only where the game, driver, and GPU path support it. NBA 2K27 is the first public game with DLSS 5 3D-guided Neural Rendering, using NVIDIA's 616.64 WHQL or newer Game Ready Driver on RTX 50 desktop and laptop GPUs and RTX Spark laptops. A faster DLSS 5 model replaced the launch version in NBA 2K27 on October 16, 2026. In that game, use Video Settings > DLSS Neural Rendering, and press F9 to toggle the effect during gameplay or replay.",
+    a: "Yes, but only where the game, driver, and GPU path support it. Four games have it: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, on RTX 50 desktop and laptop GPUs and RTX Spark laptops. Game Ready Driver 621.24 WHQL or newer covers all four. Each game has its own switch; in NBA 2K27, use Video Settings > DLSS Neural Rendering and press F9 to compare.",
     link: { href: "/dlss-5-download", text: "How to download and enable DLSS 5" },
   },
   {
     q: "What games will support DLSS 5?",
-    a: "NBA 2K27, Hogwarts Legacy (since November 5, 2026) War Thunder (since November 12) and Where Winds Meet (since November 23) support DLSS 5 now. Other named games remain announced or pending until each game publishes patch notes, settings, and GPU support details.",
+    a: "NBA 2K27, Hogwarts Legacy (since November 5, 2026), War Thunder (since November 12) and Where Winds Meet (since November 23) support DLSS 5 now. Others, including Starfield, Resident Evil Requiem and Atomic Heart: The CUBE, are announced without a date.",
     link: { href: "/dlss-5-games", text: "DLSS 5 games list and release dates" },
   },
   {

@@ -73,8 +73,7 @@ const NVIDIA_OCTOBER_MODEL =
   "https://www.nvidia.com/en-us/geforce/news/dlss-5-faster-ai-model-hogwarts-legacy-rtx-spark-laptops/";
 const PCGAMER_OCTOBER_TEST =
   "https://www.pcgamer.com/hardware/i-jammed-nvidias-new-dlss-5-october-update-model-into-the-rtx-spark-and-its-25-percent-faster-at-1440p/";
-const TECHPOWERUP_61742 =
-  "https://www.techpowerup.com/353425/nvidia-releases-geforce-617-42-whql-game-ready-drivers";
+
 const VIDEOCARDZ_HOGWARTS_FACES =
   "https://videocardz.com/newz/nvidia-shows-updated-dlss-5-in-hogwarts-legacy-and-the-faces-look-very-different-from-earlier-demo";
 const HOTHARDWARE_HOGWARTS_PC =
@@ -117,14 +116,14 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
     metaTitle: "NBA 2K27 DLSS 5: Settings, GPUs, Driver, and RTX 40 Status",
     metaDescription:
       "NBA 2K27 is the first live DLSS 5 game. Check the RTX 50 requirement, driver, DLSS Neural Rendering setting, F9 toggle, October faster model, and RTX 40 status.",
-    eyebrow: "Game support guide · Reviewed October 18, 2026",
+    eyebrow: "Game support guide · Reviewed December 22, 2026",
     title: "NBA 2K27 DLSS 5: Settings, GPUs, Driver, and RTX 40 Status",
     description:
       "Enable DLSS 5 in NBA 2K27, compare image quality with F9, and check what to do if the setting is missing. These steps apply to local RTX 50 desktop and laptop GPUs; GeForce NOW has separate hardware and regional requirements.",
     fastAnswer:
       "NBA 2K27 supports DLSS 5 now on GeForce RTX 50 Series desktop and laptop GPUs. NVIDIA's driver page names the 616.64 WHQL Game Ready Driver and the in-game path Features → Video Settings → DLSS Neural Rendering; NVIDIA's DLSS 5 launch article says F9 toggles Neural Rendering during gameplay and replays. On October 16, 2026, NBA 2K27 became the first game to receive NVIDIA's faster October DLSS 5 model.",
     availability:
-      "Available now, but the current local-PC support is limited to RTX 50 Series GPUs. RTX 40 support is planned after RTX 50 tuning work. As of October 18, 2026, NVIDIA still has not published an RTX 40 date, and the October model update names RTX 50, RTX Spark laptops, and GeForce NOW only.",
+      "Available now, but the current local-PC support is limited to RTX 50 Series GPUs. RTX 40 support is planned after RTX 50 tuning work. As of December 22, 2026, NVIDIA still has not published an RTX 40 date, and the October model update names RTX 50, RTX Spark laptops, and GeForce NOW only.",
     nextProof:
       "For a local PC, the practical proof is an RTX 50 desktop or laptop GPU, driver 616.64 or newer, an updated NBA 2K27 build, and the DLSS Neural Rendering option visible in Video Settings.",
     confirmed: [
@@ -222,7 +221,7 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
       {
         title: "Driver and Windows 10 note",
         paragraphs: [
-          "616.64 WHQL was the launch driver. The newest Game Ready Driver we found on October 18 is 617.42 WHQL, released October 6, 2026. Its Game Ready list targets other new games, but any current official driver keeps the NBA 2K27 DLSS 5 path. Get it from the NVIDIA App or NVIDIA's driver page, never from a third-party download site.",
+          "616.64 WHQL was the launch driver. The newest Game Ready Driver we found on December 22 is 621.47 WHQL, released December 1, 2026. Any current official driver keeps the NBA 2K27 DLSS 5 option. Get it from the NVIDIA App or NVIDIA's driver page, never from a third-party download site.",
           "Windows 10 update (checked December 10): NVIDIA's driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026), so current drivers still install on Windows 10. That only means a driver is available. It does not promise every game will run DLSS 5 on Windows 10, so also check each game's own Windows requirement.",
         ],
       },
@@ -279,7 +278,7 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
       {
         question: "Does NBA 2K27 DLSS 5 work on RTX 40?",
         answer:
-          "Not yet. RTX 40 support is planned after RTX 50 tuning, but as of October 18, 2026 NVIDIA has not provided a public availability date, and the October model update covers RTX 50, RTX Spark laptops, and GeForce NOW only.",
+          "Not yet. RTX 40 support is planned after RTX 50 tuning, but as of December 22, 2026 NVIDIA has not provided a public availability date, and the October model update covers RTX 50, RTX Spark laptops, and GeForce NOW only.",
       },
       {
         question: "Is GeForce NOW support the same as local PC support?",
@@ -314,8 +313,8 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
         href: PCGAMER_OCTOBER_TEST,
       },
       {
-        label: "GeForce 617.42 WHQL driver release (TechPowerUp)",
-        href: TECHPOWERUP_61742,
+        label: "GeForce 621.47 WHQL driver release (NVIDIA)",
+        href: "https://www.nvidia.com/en-us/geforce/news/path-of-exile-2-geforce-rtx-spark-game-ready-driver/",
       },
       {
         label: "NVIDIA GeForce NOW September games update",

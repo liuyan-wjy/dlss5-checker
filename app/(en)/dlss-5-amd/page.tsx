@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 
-const REVIEWED = "2026-11-18";
+const REVIEWED = "2026-12-22";
 const AMD_REDSTONE = "https://gpuopen.com/learn/amd-fsr-redstone-developers-neural-rendering/";
 
 const compareRows = [
@@ -65,7 +65,7 @@ const faqItems = [
   {
     question: "How can a Radeon owner see DLSS 5?",
     answer:
-      "Use GeForce NOW Ultimate in a region with NVIDIA-operated RTX 5080 servers. The game is rendered in the cloud, so your Radeon card only displays the video stream. NVIDIA confirms it for NBA 2K27 and Hogwarts Legacy.",
+      "Use GeForce NOW Ultimate in a region with NVIDIA-operated RTX 5080 servers. The game is rendered in the cloud, so your Radeon card only displays the video stream. NVIDIA confirms it for all four live games: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function Dlss5AmdPage() {
       <header className="mb-10">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">Can you use DLSS 5 on AMD?</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          AMD Radeon GPUs have no official local DLSS 5 Neural Rendering support as of November 18, 2026.
+          AMD Radeon GPUs have no official local DLSS 5 Neural Rendering support as of December 22, 2026.
           An eligible GeForce NOW session can render it remotely on NVIDIA hardware.
           Community AMD projects also exist, but their experiments are not official compatibility and we have not tested them.
           If your PC has an AMD Ryzen CPU and an RTX 50 GPU, check the GPU: the CPU brand is not the restriction.
@@ -115,8 +115,7 @@ export default function Dlss5AmdPage() {
         <h2 className="text-2xl font-bold text-foreground">Check cloud access before buying a membership</h2>
         <p>
           NVIDIA&apos;s <a href="https://blogs.nvidia.com/blog/geforce-now-thursday-september-2026-games-list/" className="text-blue-400 hover:underline">September launch announcement</a> confirms
-          NBA 2K27 Neural Rendering for Ultimate members in NVIDIA-operated regions when the session uses an RTX 5080 rig.
-          Being able to launch the game on GeForce NOW does not by itself establish that the session supports DLSS 5.
+          NBA 2K27 Neural Rendering for Ultimate members in NVIDIA-operated regions when the session uses an RTX 5080 rig. Hogwarts Legacy, War Thunder and Where Winds Meet have joined since. Being able to launch the game on GeForce NOW does not by itself establish that the session supports DLSS 5.
         </p>
         <ol className="list-decimal pl-6 space-y-3">
           <li>Check your regional operator and membership offer. The <a href="https://www.nvidia.com/en-us/geforce-now/faq/" className="text-blue-400 hover:underline">GeForce NOW FAQ</a> lists NVIDIA service in North America, Europe, Japan and India, with Alliance partners serving other regions.</li>

@@ -233,8 +233,8 @@ export default function Dlss5DownloadPage() {
           NVIDIA identified 616.64 WHQL as the NBA 2K27 launch driver in its{" "}
           <a href="https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/" className="text-blue-400 hover:underline">release instructions</a>.
           Treat that number as a launch reference, not a claim that it remains the newest driver.
-          Hogwarts Legacy needs 621.14 WHQL, and the newest Game Ready Driver we found on November 18, 2026 is{" "}
-          <a href={NVIDIA_621_24} className="text-blue-400 hover:underline">621.24 WHQL</a> (November 11), which prepares PCs for the Where Winds Meet update.
+          Hogwarts Legacy and War Thunder need 621.14 WHQL, and Where Winds Meet needs{" "}
+          <a href={NVIDIA_621_24} className="text-blue-400 hover:underline">621.24 WHQL</a>. The newest one we found on December 22, 2026 is 621.47 WHQL (December 1), and it works for all four games.
           Check the current driver notes for your GPU before installing an older package from a search result.
         </p>
         <p>

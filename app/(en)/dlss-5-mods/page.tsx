@@ -53,7 +53,7 @@ export default function Dlss5ModsPage() {
           description,
           inLanguage: "en",
           datePublished: "2026-10-31",
-          dateModified: "2026-12-01",
+          dateModified: "2026-12-22",
           mainEntityOfPage: "https://www.dlss5.net/dlss-5-mods",
           image: `https://www.dlss5.net${OG_IMAGE_EN.url}`,
           author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
@@ -84,7 +84,7 @@ export default function Dlss5ModsPage() {
         <p className="text-lg text-muted-foreground leading-relaxed">
           A community demonstration answers a different question from an official support list.
           This guide separates reported experiments from supported access, with the risks first in any decision.
-          Sources checked December 1, 2026. We have not installed, tested or endorsed these tools.
+          Sources checked December 22, 2026. We have not installed, tested or endorsed these tools.
         </p>
       </header>
 
@@ -103,6 +103,14 @@ export default function Dlss5ModsPage() {
           For one widely modded example with published frame rates, see{" "}
           <Link href="/games/cyberpunk-2077-dlss-5" className="text-blue-400 hover:underline">Cyberpunk 2077 and DLSS 5</Link>.
           Packages like <a href="#tool-forall" className="text-blue-400 hover:underline">DLSS 5 for All (dlss5forall)</a>, DLSS 5 Swapper and Manager are unofficial wrappers, not NVIDIA-supported routes for older RTX or Radeon hardware.
+        </p>
+        <h3 className="text-xl font-semibold text-foreground">The official exception: RTX Remix</h3>
+        <p>
+          RTX Remix is NVIDIA&apos;s own modding platform for classic games, and{" "}
+          <a href="https://www.nvidia.com/en-us/geforce/news/remix-1-6-dlss-5-comfyui-2-0-minecraft-rtx-beta/" className="text-blue-400 hover:underline">version 1.6</a>{" "}
+          supports DLSS 5. Two NVIDIA projects already use it: Portal with RTX and the Half-Life 2 RTX demo. Press
+          Alt+X, open Developer Settings Menu and expand DLSS 3D-Guided Neural Rendering. Community Remix mods can add it
+          too, but NVIDIA says results vary until their authors update them.
         </p>
       </section>
 
@@ -306,7 +314,7 @@ export default function Dlss5ModsPage() {
           </div>
         ))}
       </section>
-      <ArticleTrustBlock reviewedAt="2026-12-01" />
+      <ArticleTrustBlock reviewedAt="2026-12-22" />
     </main>
   );
 }

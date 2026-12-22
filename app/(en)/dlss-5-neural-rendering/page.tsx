@@ -82,7 +82,7 @@ const boundaryRows = [
   {
     label: "Not a final GPU matrix",
     detail:
-      "The technical explanation does not replace a support table. RTX 50 is live in NBA 2K27; RTX 40 is planned but not available yet.",
+      "The technical explanation does not replace a support table. RTX 50 is supported in four live games; RTX 40 is planned but not available yet.",
   },
 ];
 
@@ -164,15 +164,14 @@ export default function Dlss5NeuralRenderingPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Technical explainer updated October 18, 2026
+            Technical explainer updated December 22, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Neural Rendering: What “3D-Guided” Means
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             DLSS 5 Neural Rendering changes lighting and materials using the game&apos;s
-            rendered frame and motion data. It runs in NBA 2K27 on RTX 50 desktop and
-            laptop GPUs and RTX Spark laptops, alongside separate options for upscaling and
+            rendered frame and motion data. It runs in four games on RTX 50 desktop and laptop GPUs and RTX Spark laptops, alongside separate options for upscaling and
             frame generation. A faster, smaller model replaced the launch version in October.
           </p>
         </header>
@@ -285,9 +284,7 @@ export default function Dlss5NeuralRenderingPage() {
           </p>
           <p>
             The other useful detail is control. NVIDIA names Structure Intensity, Tone
-            Intensity, and masks as developer-facing controls. Players do not tune those
-            internal controls directly in NBA 2K27; the game exposes a DLSS Neural
-            Rendering option, and F9 toggles the effect during gameplay or replay.
+            Intensity, and masks as developer-facing controls. How much reaches players depends on the game. NBA 2K27 only offers an on/off option with F9, while Where Winds Meet gives players sliders for tone, structure and characters.
           </p>
         </section>
 
@@ -402,7 +399,7 @@ export default function Dlss5NeuralRenderingPage() {
             ))}
           </div>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-10-18" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

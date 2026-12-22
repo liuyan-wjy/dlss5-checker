@@ -10,7 +10,8 @@ const title = "DLSS 5 on RTX 3060, 3070, 3080 & 3090: Supported?";
 const description =
   "RTX 30 and RTX 20 cards have no official DLSS 5 support. See what an RTX 3060, 3070, 3080 or 2060 can turn on today, how to try DLSS 5 without upgrading, and when an upgrade makes sense.";
 const PAGE_URL = "https://www.dlss5.net/dlss-5-rtx-30-series";
-const REVIEWED = "2026-11-18";
+const PUBLISHED = "2026-11-18";
+const REVIEWED = "2026-12-22";
 
 export const metadata: Metadata = {
   title,
@@ -44,7 +45,7 @@ const faqItems = [
   {
     question: "Does the RTX 3060 support DLSS 5?",
     answer:
-      "No. As of November 18, 2026 the RTX 3060 (8 GB and 12 GB), RTX 3060 Ti and RTX 3060 Laptop GPU have no official DLSS 5 Neural Rendering support. NVIDIA lists RTX 50 GPUs, RTX Spark laptops and GeForce NOW Ultimate for every live DLSS 5 game. The RTX 3060 still supports DLSS Super Resolution, DLAA and Ray Reconstruction.",
+      "No. As of December 22, 2026 the RTX 3060 (8 GB and 12 GB), RTX 3060 Ti and RTX 3060 Laptop GPU have no official DLSS 5 Neural Rendering support. NVIDIA lists RTX 50 GPUs, RTX Spark laptops and GeForce NOW Ultimate for every live DLSS 5 game. The RTX 3060 still supports DLSS Super Resolution, DLAA and Ray Reconstruction.",
   },
   {
     question: "Will RTX 30 series ever get DLSS 5?",
@@ -59,7 +60,7 @@ const faqItems = [
   {
     question: "Can I play a DLSS 5 game on an RTX 30 PC through GeForce NOW?",
     answer:
-      "Yes, if you have a GeForce NOW Ultimate membership in a region with NVIDIA-operated RTX 5080 servers and own a supported game. NVIDIA confirms DLSS 5 on GeForce NOW Ultimate for NBA 2K27 and Hogwarts Legacy. The cloud server renders the effect; your RTX 30 card only decodes the video stream.",
+      "Yes, if you have a GeForce NOW Ultimate membership in a region with NVIDIA-operated RTX 5080 servers and own a supported game. NVIDIA confirms DLSS 5 on GeForce NOW Ultimate for NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet. The cloud server renders the effect; your RTX 30 card only decodes the video stream.",
   },
   {
     question: "Can RTX 30 cards use frame generation?",
@@ -105,7 +106,7 @@ export default function Dlss5Rtx30SeriesPage() {
     headline: "DLSS 5 on RTX 30 and RTX 20 Series",
     url: PAGE_URL,
     inLanguage: "en",
-    datePublished: REVIEWED,
+    datePublished: PUBLISHED,
     dateModified: REVIEWED,
     author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
     publisher: { "@type": "Organization", name: "DLSS 5 Checker", url: "https://www.dlss5.net" },
@@ -125,7 +126,7 @@ export default function Dlss5Rtx30SeriesPage() {
 
         <header className="mb-8">
           <p className="mb-3 text-sm font-semibold text-blue-400">
-            Last checked <time dateTime={REVIEWED}>November 18, 2026</time>
+            Last checked <time dateTime={REVIEWED}>December 22, 2026</time>
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 on RTX 30 and RTX 20 Series: Not Supported, and What to Use Instead
@@ -154,7 +155,7 @@ export default function Dlss5Rtx30SeriesPage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="mb-2 font-bold">See DLSS 5 anyway</h2>
             <p className="text-sm leading-relaxed text-foreground/80">
-              GeForce NOW Ultimate streams NBA 2K27 and Hogwarts Legacy with Neural Rendering from cloud RTX 5080s.
+              GeForce NOW Ultimate streams all four DLSS 5 games with Neural Rendering from cloud RTX 5080s.
             </p>
           </div>
         </section>
@@ -286,8 +287,9 @@ export default function Dlss5Rtx30SeriesPage() {
             <strong>GeForce NOW Ultimate</strong> is the only official route. The game runs on an NVIDIA-operated
             RTX 5080 server and your PC receives a video stream, so the RTX 30 card does not need to support anything.
             NVIDIA confirms Neural Rendering for Ultimate members in{" "}
-            <Link href="/games/nba-2k27-dlss-5" className="text-blue-400 hover:underline">NBA 2K27</Link> and{" "}
-            <Link href="/games/hogwarts-legacy-dlss-5" className="text-blue-400 hover:underline">Hogwarts Legacy</Link>.
+            <Link href="/games/nba-2k27-dlss-5" className="text-blue-400 hover:underline">NBA 2K27</Link>,{" "}
+            <Link href="/games/hogwarts-legacy-dlss-5" className="text-blue-400 hover:underline">Hogwarts Legacy</Link>, War Thunder and{" "}
+            <Link href="/games/where-winds-meet-dlss-5" className="text-blue-400 hover:underline">Where Winds Meet</Link>.
             You still need to own the game, live in a region NVIDIA serves directly, and have a fast connection.
             NVIDIA asks for 25 Mbps for 1080p60 and 45 Mbps for 4K at 120 FPS, with under 80 ms latency to a data
             center (<a href={GFN_REQS} className="text-blue-400 hover:underline">GeForce NOW requirements</a>).
@@ -312,7 +314,7 @@ export default function Dlss5Rtx30SeriesPage() {
         <section className="mb-10 space-y-4 leading-relaxed text-foreground/80">
           <h2 className="text-2xl font-bold text-foreground">Should you upgrade from RTX 30 for DLSS 5?</h2>
           <p>
-            Only four games had DLSS 5 on November 24, 2026: NBA 2K27, Hogwarts Legacy, War Thunder and Where
+            Only four games have DLSS 5 as of December 22, 2026: NBA 2K27, Hogwarts Legacy, War Thunder and Where
             Winds Meet. If none of these is a game you play, DLSS 5 alone is a weak reason to buy a
             card. An upgrade makes more sense when you also want what RTX 40 and RTX 50 already offer: Frame
             Generation, Multi Frame Generation and more VRAM for current games (see our{" "}

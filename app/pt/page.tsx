@@ -55,7 +55,7 @@ const ptFaqs = [
   },
   {
     q: "O DLSS 5 já está disponível no Brasil?",
-    a: "Sim. O DLSS 5 foi liberado globalmente em 3 de setembro de 2026 no Pacífico, o que corresponde a 4 de setembro de 2026 no Brasil. O primeiro jogo confirmado é NBA 2K27 em hardware RTX 50 com o driver 616.64 WHQL.",
+    a: "Sim. O DLSS 5 foi liberado globalmente em 3 de setembro de 2026 no Pacífico, o que corresponde a 4 de setembro de 2026 no Brasil. Hoje ele funciona em quatro jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet.",
   },
   {
     q: "Quais jogos vão ter DLSS 5?",

@@ -93,7 +93,7 @@ const otherGames = [
   { game: "GTA 6", status: "No PC version", note: "Out on PS5 and Xbox Series X|S since November 19, 2026. Rockstar has not announced an official PC version, and DLSS 5 does not run on consoles." },
   { game: "Skyrim", status: "Mods only", note: "The Bethesda RPG on NVIDIA's list is Oblivion Remastered, not Skyrim." },
   { game: "Red Dead Redemption 2", status: "Not announced", note: "Not on NVIDIA's DLSS 5 list." },
-  { game: "The Witcher 3", status: "Not announced", note: "Also by CD Projekt Red. Not on NVIDIA's DLSS 5 list." },
+  { game: "The Witcher 3", status: "Not announced", note: "Also by CD Projekt Red. The Remastered version has path tracing and DLSS 4.5, but not DLSS 5." },
   { game: "Starfield, Resident Evil Requiem", status: "Announced", note: "On NVIDIA's list since March 2026, still without a date." },
 ];
 
@@ -350,7 +350,10 @@ export default function CyberpunkDlss5Page() {
           ))}
         </dl>
         <p className="mt-3 text-sm text-muted-foreground">
+          Two older games do have an official DLSS 5 option: Portal with RTX and the Half-Life 2 RTX demo, through NVIDIA&apos;s{" "}
+          <a href="https://www.nvidia.com/en-us/geforce/news/remix-1-6-dlss-5-comfyui-2-0-minecraft-rtx-beta/" className="text-blue-400 hover:underline">RTX Remix 1.6</a>.
           Sources: <a href={SOURCES.nvidiaList} className="text-blue-400 hover:underline">NVIDIA&apos;s DLSS 5 games list</a>,{" "}
+          <a href="https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/" className="text-blue-400 hover:underline">NVIDIA&apos;s RTX games list</a>,{" "}
           <a href={SOURCES.videocardz} className="text-blue-400 hover:underline">VideoCardz on modded games</a>,{" "}
           <a href={SOURCES.gtaPc} className="text-blue-400 hover:underline">Vice on the GTA 6 PC version</a>.
         </p>

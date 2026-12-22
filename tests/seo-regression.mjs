@@ -550,7 +550,7 @@ const modsFaqs = [...modsHtml.matchAll(/<script type="application\/ld\+json">([\
   }).filter((schema) => schema["@type"] === "FAQPage");
 assert.equal(modsFaqs.length, 1, "Mods guide must have one FAQPage schema");
 assert.ok(modsFaqs[0].mainEntity.length >= 4 && modsFaqs[0].mainEntity.length <= 6, "Mods guide must have 4–6 FAQs");
-assert.match(modsHtml, /<time dateTime="2026-12-01">December 1, 2026<\/time>/);
+assert.match(modsHtml, /<time dateTime="2026-12-22">December 22, 2026<\/time>/);
 assert.match(modsHtml, /"@type":"Article"/, "Mods guide must include Article JSON-LD");
 assert.match(modsHtml, /"@type":"BreadcrumbList"/, "Mods guide must include BreadcrumbList JSON-LD");
 assert.match(visibleText(modsHtml), /Sources, review status, and related pages/);
@@ -611,7 +611,7 @@ assert.match(visibleText(gamesHtml), /War Thunder \(since November 12\)/);
 assert.match(visibleText(gamesHtml), /GeForce NOW Ultimate \(confirmed November 26, 2026\)/, "games tracker must confirm War Thunder on GeForce NOW Ultimate");
 assert.match(visibleText(gamesHtml), /Settings → Graphics → Display → Neural Rendering/, "games tracker must list War Thunder official menu path");
 assert.match(visibleText(gamesHtml), /2\.61\.0\.42/, "games tracker must reference War Thunder patch 2.61.0.42");
-assert.match(visibleText(gamesHtml), /December 19, 2026/, "games tracker must reflect December 19 review date");
+assert.match(visibleText(gamesHtml), /December 22, 2026/, "games tracker must reflect December 22 review date");
 assert.ok(gamesHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "games tracker must cite NVIDIA Nov 26 GFN Thursday post");
 assert.ok(gamesHtml.includes("https://warthunder.com/en/game/changelog/current/1915"), "games tracker must cite War Thunder Eagle's Shadow changelog");
 assert.ok(gamesHtml.includes("https://warthunder.com/en/game/changelog/current/1924"), "games tracker must cite War Thunder patch 2.61.0.42 changelog");
@@ -1087,11 +1087,11 @@ assert.ok(frSetupHtml.includes("https://warthunder.com/en/game/changelog/current
 const deSpieleHtml = readRoute("de/dlss-5-spiele");
 const deSpieleText = visibleText(deSpieleHtml);
 assert.match(deSpieleHtml, /"datePublished":"2026-11-24"/, "DE games page must preserve original datePublished");
-assert.match(deSpieleHtml, /"dateModified":"2026-12-19"/, "DE games page must update dateModified independently");
+assert.match(deSpieleHtml, /"dateModified":"2026-12-22"/, "DE games page must update dateModified independently");
 assert.match(deSpieleText, /GeForce NOW Ultimate \(seit 26\. Nov\.\)[\s\S]*Settings → Graphics → Display → Neural Rendering/, "DE games page must affirmatively list War Thunder GFN and menu");
 assert.match(deSpieleText, /alle vier Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder \(seit 26\. Nov\.\) und Where Winds Meet/, "DE games cloud FAQ must include War Thunder");
 const releaseDateHtml = readRoute("dlss-5-release-date");
-assert.match(visibleText(releaseDateHtml), /Last checked December 19, 2026/, "Release date page must reflect December 19 review date");
+assert.match(visibleText(releaseDateHtml), /Last checked December 22, 2026/, "Release date page must reflect December 22 review date");
 assert.ok(releaseDateHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "Release date page must cite NVIDIA Nov 26 GFN Thursday post");
 const enDownloadText = visibleText(readRoute("dlss-5-download"));
 assert.match(enDownloadText, /Settings → Graphics → Display → Neural Rendering[\s\S]*In-game toggle \(no documented hotkey\)[\s\S]*621\.14 WHQL or newer/, "Download page must list War Thunder menu, toggle clarity, and 621.14 driver");
@@ -1144,6 +1144,17 @@ for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cybe
   assert.ok(title.length <= 60, `${route} title must fit in 60 characters (got ${title.length})`);
   assert.ok(description.length >= 120 && description.length <= 160, `${route} description must stay 120-160 characters (got ${description.length})`);
   assert.ok(llms.includes(`https://www.dlss5.net/${route})`), `llms.txt must list /${route}`);
+}
+
+// All four live games must appear wherever a page says what DLSS 5 runs in, and new announcements must not read as live.
+for (const route of ["dlss-5-system-requirements", "dlss-5-evidence-tracker", "dlss-5-vs-dlss-4-5", "dlss-5-amd", "dlss-5-ps5", "dlss-5-rtx-30-series", "pt/dlss-5-jogos", "pt/dlss-5-requisitos", "pt/dlss-5-confirmado", "pt/dlss-5-vs-dlss-4-5"]) {
+  const text = visibleText(readRoute(route));
+  for (const game of ["NBA 2K27", "Hogwarts Legacy", "War Thunder", "Where Winds Meet"]) {
+    assert.ok(text.includes(game), `${route} must name ${game} as a live DLSS 5 game`);
+  }
+}
+for (const route of ["dlss-5-games", "dlss-5-release-date", "de/dlss-5-spiele", "pt/dlss-5-jogos"]) {
+  assert.match(visibleText(readRoute(route)), /Atomic Heart: The CUBE/, `${route} must list the December announcement`);
 }
 await import("./affiliates-regression.mjs");
 

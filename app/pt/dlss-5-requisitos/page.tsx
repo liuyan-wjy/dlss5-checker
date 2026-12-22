@@ -37,7 +37,7 @@ const faqItems = [
   {
     question: "Quais são os requisitos do DLSS 5?",
     answer:
-      "Para rodar DLSS 5 localmente hoje, o requisito confirmado é uma GPU GeForce RTX Série 50, um jogo com suporte publicado e driver compatível. No NBA 2K27, a NVIDIA indicou o driver GeForce Game Ready 616.64 WHQL.",
+      "Para rodar DLSS 5 localmente hoje, o requisito confirmado é uma GPU GeForce RTX Série 50, um dos quatro jogos compatíveis (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet) e um driver recente. O Game Ready 621.24 WHQL ou mais novo serve para os quatro.",
   },
   {
     question: "RTX 40 vai rodar DLSS 5?",
@@ -106,7 +106,7 @@ export default function PtDlss5RequisitosPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Revisado em 18 de outubro de 2026
+            Revisado em 22 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Requisitos do DLSS 5: placas compatíveis e o que falta confirmar
@@ -121,9 +121,7 @@ export default function PtDlss5RequisitosPage() {
         <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
           <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Para jogar localmente hoje, DLSS 5 exige uma GeForce RTX Série 50 e um jogo
-            com suporte publicado. NBA 2K27 é o primeiro exemplo confirmado e usa o driver
-            GeForce Game Ready 616.64 WHQL. RTX 40 está planejada para depois, mas ainda
+            Para jogar localmente hoje, DLSS 5 exige uma GeForce RTX Série 50 e um jogo compatível: NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet. O driver GeForce Game Ready 621.24 WHQL ou mais novo serve para os quatro. RTX 40 está planejada para depois, mas ainda
             não tem data. RTX 30, RTX 20 e GTX não devem ser compradas esperando DLSS 5.
           </p>
           <p className="mt-3 text-foreground/80 leading-relaxed">
@@ -179,8 +177,7 @@ export default function PtDlss5RequisitosPage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="font-bold mb-2">Requisito de driver</h2>
             <p className="text-sm text-foreground/80 leading-relaxed">
-              No NBA 2K27, use o driver GeForce Game Ready 616.64 WHQL; outros jogos devem
-              ser conferidos nas próprias notas de patch.
+              NBA 2K27 pede o 616.64 WHQL, Hogwarts Legacy e War Thunder o 621.14, e Where Winds Meet o 621.24. Uma versão mais nova também serve.
             </p>
           </div>
         </section>
@@ -242,7 +239,7 @@ export default function PtDlss5RequisitosPage() {
             onde o processamento roda nos servidores RTX 5080 da NVIDIA.
           </p>
         </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-10-18" />
+        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
       </main>
     </>
   );

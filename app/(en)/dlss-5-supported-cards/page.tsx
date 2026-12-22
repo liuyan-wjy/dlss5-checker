@@ -283,7 +283,7 @@ export default function Dlss5SupportedCardsPage() {
     name: "DLSS 5 Supported Cards",
     url: PAGE_URL,
     inLanguage: "en",
-    dateModified: "2026-10-18",
+    dateModified: "2026-12-22",
     isPartOf: {
       "@type": "WebSite",
       name: "DLSS 5 Checker",
@@ -322,7 +322,7 @@ export default function Dlss5SupportedCardsPage() {
         </nav>
 
         <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked November 26, 2026</p>
+          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked December 22, 2026</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Supported Cards: Confirmed, Planned, and Unsupported GPUs
           </h1>
@@ -344,7 +344,7 @@ export default function Dlss5SupportedCardsPage() {
         >
           <h2 className="text-xl font-bold mb-3">DLSS 5 supported cards short answer</h2>
           <p className="text-sm text-foreground/80 leading-relaxed">
-            Last checked November 26, 2026: RTX 50 desktop and laptop GPUs (RTX 5090 through
+            Last checked December 22, 2026: RTX 50 desktop and laptop GPUs (RTX 5090 through
             RTX 5050) and RTX Spark laptops are confirmed for DLSS 5 Neural Rendering across
             NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet on the faster October
             model. RTX 40 is planned but not available yet and still has no public date. RTX 20
@@ -610,7 +610,7 @@ export default function Dlss5SupportedCardsPage() {
             These are compatibility statements, not measured performance results.
           </p>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-11-26" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

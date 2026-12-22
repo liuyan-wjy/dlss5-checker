@@ -65,7 +65,7 @@ const evidenceRows: {
   {
     question: "Is DLSS 5 available to players today?",
     currentAnswer:
-      "Yes. DLSS 5 is available in NBA 2K27 for RTX 50 desktop and laptop GPUs.",
+      "Yes, in four games on RTX 50 desktop and laptop GPUs and RTX Spark: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
     evidence: "NVIDIA DLSS 5 launch article",
     sourceHref: NVIDIA_DLSS5,
     status: "Confirmed",
@@ -85,7 +85,7 @@ const evidenceRows: {
   {
     question: "Which GPU family is confirmed?",
     currentAnswer:
-      "NVIDIA says DLSS 5 in NBA 2K27 supports all GeForce RTX 50 Series desktop and laptop GPUs.",
+      "NVIDIA says DLSS 5 supports all GeForce RTX 50 Series desktop and laptop GPUs. RTX Spark was added in October 2026.",
     evidence: "NVIDIA DLSS 5 launch article",
     sourceHref: NVIDIA_DLSS5,
     status: "Confirmed",
@@ -95,7 +95,7 @@ const evidenceRows: {
   {
     question: "Are RTX 40 cards available for DLSS 5 now?",
     currentAnswer:
-      "No. NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but there is no public availability date. The October 2026 model update and the Hogwarts Legacy update that went live on November 5 list RTX 50, RTX Spark, and GeForce NOW only.",
+      "No. NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but there is no public availability date. Every DLSS 5 game update so far lists RTX 50, RTX Spark, and GeForce NOW only.",
     evidence: "NVIDIA community update",
     sourceHref: NVIDIA_RTX40_PLAN,
     status: "Planned",
@@ -115,10 +115,10 @@ const evidenceRows: {
   {
     question: "Are the named games final launch support?",
     currentAnswer:
-      "NBA 2K27 and Hogwarts Legacy (live since November 5, 2026) are verified. War Thunder joined on November 12 and Where Winds Meet on November 23. Other named games still need their own public patch notes, menu settings, and GPU behavior details.",
-    evidence: "NVIDIA NBA 2K27 driver note",
-    sourceHref: NVIDIA_NBA_DRIVER,
-    status: "One verified game; others pending",
+      "NBA 2K27 and Hogwarts Legacy (live since November 5, 2026) are verified. War Thunder joined on November 12 and Where Winds Meet on November 23. NVIDIA's games list, updated December 10, marks only these four with 3D-Guided Neural Rendering. Other named games still need their own patch.",
+    evidence: "NVIDIA RTX games list",
+    sourceHref: "https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/",
+    status: "Four verified games; others pending",
     confidence: "High",
     whatWouldChangeIt: "Individual game patch notes confirming the exact mode, date, and supported GPU tiers.",
   },
@@ -181,7 +181,7 @@ const faqItems = [
   {
     question: "What is confirmed about DLSS 5 right now?",
     answer:
-      "DLSS 5 launched in NBA 2K27 for RTX 50 desktop and laptop GPUs. NVIDIA describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
+      "DLSS 5 is live in four games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) for RTX 50 desktop and laptop GPUs and RTX Spark. NVIDIA describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
   },
   {
     question: "Is RTX 40 confirmed for DLSS 5?",
@@ -262,7 +262,7 @@ export default function Dlss5EvidenceTrackerPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Last checked October 18, 2026
+            Last checked December 22, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Evidence Tracker
@@ -278,7 +278,7 @@ export default function Dlss5EvidenceTrackerPage() {
           <h2 className="text-2xl font-bold mb-3">Is DLSS 5 confirmed?</h2>
           <p className="text-foreground/80 leading-relaxed">
             Yes. NVIDIA has launched DLSS 5 as a real-time neural rendering feature for
-            visual fidelity in NBA 2K27. What still needs tracking is the broader rollout:
+            visual fidelity, and it is live in four games. What still needs tracking is the broader rollout:
             RTX 40 timing, other game patches, and per-game settings.
           </p>
         </section>
@@ -331,6 +331,16 @@ export default function Dlss5EvidenceTrackerPage() {
               with its Eagle&apos;s Shadow major update, on RTX 50 and RTX Spark. RTX 40 is still
               not included.
               {" "}<a href="https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" className="text-blue-400 hover:underline">NVIDIA War Thunder article ↗</a>
+            </li>
+            <li className="rounded-lg border border-border p-4">
+              <strong>November 23, 2026: Fourth live game.</strong> Where Winds Meet added DLSS 5 (November 24
+              outside North America) with driver 621.24.
+              {" "}<Link href="/games/where-winds-meet-dlss-5" className="text-blue-400 hover:underline">Where Winds Meet guide</Link>
+            </li>
+            <li className="rounded-lg border border-border p-4">
+              <strong>December 10, 2026: New game announced.</strong> NVIDIA said Atomic Heart: The CUBE will
+              launch with DLSS 5. The game has no release date. RTX 40 still has none either.
+              {" "}<a href="https://www.nvidia.com/en-us/geforce/news/atomic-heart-the-cube-exodus-demo-geforce-rtx-geforce-now-rtx-spark-dlss/" className="text-blue-400 hover:underline">December announcement ↗</a>
             </li>
           </ol>
         </section>
@@ -458,7 +468,7 @@ export default function Dlss5EvidenceTrackerPage() {
             definitive compatibility claims.
           </p>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-10-18" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

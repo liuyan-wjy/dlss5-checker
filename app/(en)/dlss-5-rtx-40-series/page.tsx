@@ -38,7 +38,7 @@ const faqItems = [
   {
     question: "Will DLSS 5 be on RTX 40 series?",
     answer:
-      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of November 28, 2026 it is not available and has no public release date. All four live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) list RTX 50, RTX Spark, and GeForce NOW only. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
+      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of December 22, 2026 it is not available and has no public release date. All four live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) list RTX 50, RTX Spark, and GeForce NOW only. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
   },
   {
     question: "Does RTX 4090 support DLSS 5?",
@@ -123,7 +123,7 @@ export default function Dlss5Rtx40SeriesPage() {
     name: "DLSS 5 on RTX 40 Series",
     url: PAGE_URL,
     inLanguage: "en",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-22",
     isPartOf: {
       "@type": "WebSite",
       name: "DLSS 5 Checker",
@@ -162,7 +162,7 @@ export default function Dlss5Rtx40SeriesPage() {
         </nav>
 
         <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked November 28, 2026</p>
+          <p className="text-sm font-semibold text-blue-400 mb-3">Last checked December 22, 2026</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 on RTX 40 Series: Planned, Not Available Yet
           </h1>
@@ -416,7 +416,7 @@ export default function Dlss5Rtx40SeriesPage() {
             setting, and release-date details for RTX 40 DLSS 5 support.
           </p>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-10-18" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

@@ -36,32 +36,38 @@ const NVIDIA_ANNOUNCEMENT = "https://nvidianews.nvidia.com/news/nvidia-dlss-5-de
 const NBA_SUPPORT = "https://support.nba2k.com/hc/en-us/articles/55077998389267-NBA-2K27-NVIDIA-DLSS-5";
 const NBA_DRIVER = "https://www.nvidia.com/en-in/geforce/news/nba-2k27-dlss-5-3d-guided-neural-rendering-geforce-game-ready-driver/";
 
-const recentlyCheckedGames = ["NBA 2K27", "Starfield", "Resident Evil Requiem", "Assassin's Creed Shadows"];
+const RTX_GAMES_LIST = "https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/";
 
-const announcedGames = [
-  "NBA 2K27",
-  "AION 2",
-  "Assassin's Creed Shadows",
-  "Black State",
-  "CINDER CITY",
-  "Delta Force",
-  "Hogwarts Legacy",
-  "Justice",
-  "NARAKA: BLADEPOINT",
-  "NTE: Neverness to Everness",
-  "Phantom Blade Zero",
-  "Resident Evil Requiem",
-  "Sea of Remnants",
-  "Starfield",
-  "The Elder Scrolls IV: Oblivion Remastered",
-  "Where Winds Meet",
+type GameRow = { name: string; live?: boolean; platform?: string; driver?: string; source?: { label: string; href: string } };
+
+const LIVE_PLATFORM = "PC local: RTX 50 desktop/notebook e RTX Spark. Na nuvem: GeForce NOW Ultimate.";
+
+const games: GameRow[] = [
+  { name: "NBA 2K27", live: true, platform: LIVE_PLATFORM, driver: "616.64 WHQL ou mais novo. Ative em Features → Video Settings → DLSS Neural Rendering.", source: { label: "Guia oficial 2K", href: NBA_SUPPORT } },
+  { name: "Hogwarts Legacy", live: true, platform: LIVE_PLATFORM, driver: "621.14 WHQL ou mais novo. Disponível desde 5 de novembro.", source: { label: "NVIDIA (novembro)", href: "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/" } },
+  { name: "War Thunder", live: true, platform: LIVE_PLATFORM, driver: "621.14 WHQL ou mais novo. Disponível desde 12 de novembro.", source: { label: "NVIDIA (War Thunder)", href: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" } },
+  { name: "Where Winds Meet", live: true, platform: LIVE_PLATFORM, driver: "621.24 WHQL ou mais novo. Disponível desde 23 de novembro (24 fora da América do Norte).", source: { label: "NVIDIA (Where Winds Meet)", href: "https://www.nvidia.com/en-us/geforce/news/where-winds-meet-dlss-5-3d-guided-neural-rendering-out-now/" } },
+  { name: "Atomic Heart: The CUBE", platform: "Anunciado para RTX 50, RTX Spark e GeForce NOW.", driver: "Anunciado em 10 de dezembro. O jogo ainda não tem data de lançamento.", source: { label: "NVIDIA (dezembro)", href: "https://www.nvidia.com/en-us/geforce/news/atomic-heart-the-cube-exodus-demo-geforce-rtx-geforce-now-rtx-spark-dlss/" } },
+  { name: "AION 2" },
+  { name: "Assassin's Creed Shadows" },
+  { name: "Black State" },
+  { name: "CINDER CITY" },
+  { name: "Delta Force" },
+  { name: "Justice" },
+  { name: "NARAKA: BLADEPOINT" },
+  { name: "NTE: Neverness to Everness" },
+  { name: "Phantom Blade Zero" },
+  { name: "Resident Evil Requiem" },
+  { name: "Sea of Remnants" },
+  { name: "Starfield" },
+  { name: "The Elder Scrolls IV: Oblivion Remastered" },
 ];
 
 const faqItems = [
   {
     question: "Quais jogos vão ter DLSS 5?",
     answer:
-      "NBA 2K27 já está disponível com DLSS 5 em GPUs GeForce RTX 50 desktop e notebook. A NVIDIA também anunciou um grupo inicial de jogos com DLSS 5, incluindo Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Hogwarts Legacy, Phantom Blade Zero e Delta Force. Desde 5 de novembro, Hogwarts Legacy também tem DLSS 5 em RTX 50, RTX Spark e GeForce NOW Ultimate (driver 621.14; em Game Settings → Display Settings, escolha NVIDIA DLSS em Upscale Type e ative Neural Rendering). War Thunder recebeu DLSS 5 em 12 de novembro, com a grande atualização Eagle's Shadow, e Where Winds Meet desde 23 de novembro (24 fora da América do Norte). Para os outros jogos, ainda é preciso esperar notas de patch e configurações visíveis.",
+      "Quatro jogos já têm DLSS 5 em RTX 50, RTX Spark e GeForce NOW Ultimate: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. A NVIDIA também anunciou Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Phantom Blade Zero, Delta Force e, em 10 de dezembro, Atomic Heart: The CUBE. Nenhum desses tem data para receber o recurso.",
   },
   {
     question: "DLSS 5 já está disponível nesses jogos?",
@@ -107,7 +113,7 @@ export default function PtDlss5JogosPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet revisados em 24 de novembro de 2026
+            Lista revisada em 22 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Jogos com DLSS 5: NBA 2K27 disponível e status por título
@@ -122,10 +128,9 @@ export default function PtDlss5JogosPage() {
         <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
           <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
           <p className="text-foreground/80 leading-relaxed">
-            NBA 2K27 já está disponível com DLSS 5 em placas GeForce RTX 50 desktop e
-            notebook, com driver 616.64 WHQL e opção DLSS Neural Rendering em Features → Video Settings. Hogwarts Legacy também está disponível desde 5 de novembro, com driver 621.14
-            e a opção Neural Rendering em Display Settings. Os outros jogos da lista continuam
-            exigindo prova por patch antes de serem marcados como disponíveis.
+            Quatro jogos têm DLSS 5 hoje: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Você precisa de uma
+            RTX 50 ou de um notebook RTX Spark, com o driver 621.24 WHQL ou mais novo, que serve para os quatro. Os outros jogos da
+            lista foram anunciados, mas ainda não receberam o recurso.
           </p>
           <p className="mt-3 text-foreground/80 leading-relaxed">
             Atualização de outubro de 2026: em 16 de outubro, a NVIDIA levou ao NBA 2K27 um
@@ -140,11 +145,9 @@ export default function PtDlss5JogosPage() {
           <h2 className="text-2xl font-bold mb-4">Jogos com DLSS 5: disponíveis e anunciados</h2>
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
             A plataforma abaixo se refere ao DLSS 5, não a todas as versões do jogo.
-            Starfield, Resident Evil Requiem e Assassin&apos;s Creed Shadows foram
-            rechecados em 1 de outubro: encontramos os anúncios oficiais, mas nenhuma
-            instrução pública de ativação do DLSS 5 nas fontes consultadas. Isso não prova
-            que não exista uma atualização fora dessas fontes. Os demais anúncios mantêm
-            a checagem de 5 de setembro; a data não é uma previsão de lançamento.
+            Em 22 de dezembro, conferimos todos os títulos na{" "}
+            <a href={RTX_GAMES_LIST} className="text-blue-400 hover:underline">lista de jogos RTX da NVIDIA</a>{" "}
+            (atualizada em 10 de dezembro): só os quatro jogos disponíveis aparecem com DLSS 5.
           </p>
           <p className="mb-2 text-sm text-muted-foreground">Deslize na horizontal para ver plataforma, driver e fontes. No teclado, coloque o foco na tabela e use as setas.</p>
           <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Tabela de jogos DLSS 5, role na horizontal para ver os detalhes">
@@ -159,29 +162,20 @@ export default function PtDlss5JogosPage() {
                 </tr>
               </thead>
               <tbody>
-                {announcedGames.map((game, index) => (
-                  <tr
-                    key={game}
-                    className={`border-b border-border/50 ${index % 2 ? "bg-muted/15" : ""}`}
-                  >
-                    <td className="sticky left-0 z-10 bg-background px-4 py-3 font-medium">{game}</td>
+                {games.map((game, index) => (
+                  <tr key={game.name} className={`border-b border-border/50 ${index % 2 ? "bg-muted/15" : ""}`}>
+                    <td className="sticky left-0 z-10 bg-background px-4 py-3 font-medium">{game.name}</td>
                     <td className="px-4 py-3">
-                      <span className={`rounded-full border px-2.5 py-1 text-xs ${game === "NBA 2K27" ? "border-green-500/30 bg-green-500/10 text-green-300" : "border-yellow-500/30 bg-yellow-500/10 text-yellow-300"}`}>
-                        {game === "NBA 2K27" ? "Disponível em RTX 50" : recentlyCheckedGames.includes(game) ? "Anunciado; ativação não verificada" : "Anunciado"}
+                      <span className={`rounded-full border px-2.5 py-1 text-xs ${game.live ? "border-green-500/30 bg-green-500/10 text-green-300" : "border-yellow-500/30 bg-yellow-500/10 text-yellow-300"}`}>
+                        {game.live ? "Disponível em RTX 50" : "Anunciado"}
                       </span>
                     </td>
+                    <td className="px-4 py-3 text-muted-foreground">{game.platform ?? "Versão para PC anunciada; placas ainda não detalhadas."}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{game.driver ?? "Ainda sem atualização com DLSS 5 e sem data."}</td>
                     <td className="px-4 py-3 text-muted-foreground">
-                      {game === "NBA 2K27" ? "PC local: RTX 50 desktop/notebook. GeForce NOW depende do plano, região e servidor." : "Integração para PC anunciada; requisitos finais de GPU por jogo ainda não verificados."}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {game === "NBA 2K27"
-                        ? "Driver de lançamento 616.64 WHQL; atualize o jogo pela loja. A 2K não especifica um número obrigatório de build no guia."
-                        : "Patch público com Neural Rendering e driver para este jogo ainda não verificados; anúncio não confirma disponibilidade."}
-                    </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      <a href={game === "NBA 2K27" ? NBA_SUPPORT : NVIDIA_ANNOUNCEMENT} className="text-blue-400 hover:underline">{game === "NBA 2K27" ? "Guia oficial 2K" : "Anúncio NVIDIA"}</a>
-                      {game === "NBA 2K27" && <> · <a href={NBA_DRIVER} className="text-blue-400 hover:underline">Driver</a></>}
-                      <p className="mt-1"><time dateTime={recentlyCheckedGames.includes(game) ? "2026-10-01" : "2026-09-05"}>{recentlyCheckedGames.includes(game) ? "1 out. 2026" : "5 set. 2026"}</time></p>
+                      <a href={game.source?.href ?? NVIDIA_ANNOUNCEMENT} className="text-blue-400 hover:underline">{game.source?.label ?? "Anúncio NVIDIA"}</a>
+                      {game.name === "NBA 2K27" && <> · <a href={NBA_DRIVER} className="text-blue-400 hover:underline">Driver</a></>}
+                      <p className="mt-1"><time dateTime="2026-12-22">22 dez. 2026</time></p>
                     </td>
                   </tr>
                 ))}
@@ -286,7 +280,7 @@ export default function PtDlss5JogosPage() {
             como comportamento final de cada jogo.
           </p>
         </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-10-18" />
+        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
       </main>
     </>
   );

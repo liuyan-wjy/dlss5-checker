@@ -40,7 +40,7 @@ const comparisonRows = [
   {
     angle: "Availability",
     dlss45: "Available now through NVIDIA's current DLSS stack in supported games and app paths.",
-    dlss5: "Available now in NBA 2K27 on GeForce RTX 50 desktop and laptop GPUs; other games require their own DLSS 5 update.",
+    dlss5: "Available now in NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet on RTX 50 and RTX Spark; other games require their own DLSS 5 update.",
   },
   {
     angle: "Supported GPUs",
@@ -86,7 +86,7 @@ const faqItems = [
   {
     question: "Is DLSS 5 available now?",
     answer:
-      "Yes, in the first published local path: NBA 2K27 on GeForce RTX 50 desktop and laptop GPUs with the documented driver and in-game option. Other games still need their own patch notes or visible menu support.",
+      "Yes, in four games: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, on GeForce RTX 50 desktop and laptop GPUs and RTX Spark. Other games still need their own update.",
   },
   {
     question: "Should I upgrade from RTX 40 to RTX 50 for DLSS 5?",
@@ -149,14 +149,13 @@ export default function Dlss5VsDlss45Page() {
         </nav>
 
         <header className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-blue-400 mb-3">Updated October 1, 2026</p>
+          <p className="text-sm font-semibold text-blue-400 mb-3">Updated December 22, 2026</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 vs DLSS 4.5: What Actually Changes?
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             DLSS 4.5 improves image reconstruction and frame generation. DLSS 5 adds
-            Neural Rendering for lighting and materials, now available in NBA 2K27 on
-            RTX 50. You can use these features together; they solve different problems.
+            Neural Rendering for lighting and materials, now available in four games on RTX 50. You can use these features together; they solve different problems.
           </p>
         </header>
 
@@ -231,7 +230,7 @@ export default function Dlss5VsDlss45Page() {
           <p>
             For more responsive gameplay, first find a stable base frame rate with frame
             generation off. For smoother presentation on a high-refresh display, compare
-            FG or MFG next. For lighting and material changes in NBA 2K27, compare NR
+            FG or MFG next. For lighting and material changes in a DLSS 5 game, compare NR
             separately while keeping resolution, SR mode, and frame generation unchanged.
           </p>
           <p>
@@ -341,7 +340,7 @@ export default function Dlss5VsDlss45Page() {
             support.
           </p>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-10-01" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

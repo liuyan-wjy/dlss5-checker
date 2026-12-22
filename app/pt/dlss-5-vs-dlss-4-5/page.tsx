@@ -43,7 +43,7 @@ const comparisonRows = [
   {
     angle: "Disponibilidade",
     dlss45: "Disponível em jogos compatíveis hoje.",
-    dlss5: "Disponível desde 4 de setembro de 2026 no Brasil, começando por NBA 2K27 em RTX 50.",
+    dlss5: "Disponível desde 4 de setembro de 2026 no Brasil, hoje em quatro jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet.",
   },
   {
     angle: "O que o jogador percebe",
@@ -66,7 +66,7 @@ const faqItems = [
   {
     question: "DLSS 4.5 já está disponível?",
     answer:
-      "Sim. DLSS 4.5 segue disponível em jogos e perfis compatíveis, enquanto DLSS 5 começou em NBA 2K27 para RTX 50. São camadas diferentes.",
+      "Sim. DLSS 4.5 segue disponível em jogos e perfis compatíveis, enquanto o DLSS 5 está em quatro jogos na RTX 50. São camadas diferentes.",
   },
   {
     question: "Vale comprar RTX 50 só por causa do DLSS 5?",
@@ -107,7 +107,7 @@ export default function PtDlss5VsDlss45Page() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Revisado em 5 de setembro de 2026
+            Revisado em 22 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 vs DLSS 4.5: diferença real para jogos e placas
@@ -124,8 +124,7 @@ export default function PtDlss5VsDlss45Page() {
           <p className="text-foreground/80 leading-relaxed">
             Não. DLSS 4.5 melhora a pilha atual de upscaling e geração de quadros. DLSS 5
             adiciona uma camada de Neural Rendering para iluminação e materiais. Hoje ele
-            está confirmado localmente na Série RTX 50, com NBA 2K27 como primeiro jogo
-            disponível; RTX 40 está planejada para depois, sem data pública.
+            está confirmado localmente na Série RTX 50, em NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet; RTX 40 está planejada para depois, sem data pública.
           </p>
         </section>
 
@@ -229,7 +228,7 @@ export default function PtDlss5VsDlss45Page() {
             .
           </p>
         </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-09-05" />
+        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
       </main>
     </>
   );

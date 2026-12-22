@@ -31,7 +31,7 @@ export default function PtDlss5AmdPage() {
       <header className="mb-10">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">DLSS 5 funciona em placa AMD?</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
-          Placas AMD Radeon não têm suporte oficial local ao DLSS 5 Neural Rendering em 1º de outubro de 2026.
+          Placas AMD Radeon não têm suporte oficial local ao DLSS 5 Neural Rendering em 22 de dezembro de 2026.
           O GeForce NOW pode executar o recurso remotamente em hardware NVIDIA, desde que a sessão seja elegível.
           Também existem projetos comunitários para AMD, mas não os testamos e eles não representam compatibilidade oficial.
           Se o seu computador combina processador Ryzen e placa RTX 50, a marca do processador não é a restrição.
@@ -57,8 +57,7 @@ export default function PtDlss5AmdPage() {
         <h2 className="text-2xl font-bold text-foreground">GeForce NOW: confira região, plano e servidor</h2>
         <p>
           O <a href="https://blogs.nvidia.com/blog/geforce-now-thursday-september-2026-games-list/" className="text-blue-400 hover:underline">anúncio de setembro da NVIDIA</a> confirma
-          NBA 2K27 com Neural Rendering para membros Ultimate em regiões operadas pela NVIDIA, em sessões com servidor RTX 5080.
-          Conseguir abrir o jogo no serviço não comprova, por si só, acesso ao DLSS 5 naquela sessão.
+          NBA 2K27 com Neural Rendering para membros Ultimate em regiões operadas pela NVIDIA, em sessões com servidor RTX 5080. Depois vieram Hogwarts Legacy, War Thunder e Where Winds Meet. Conseguir abrir o jogo no serviço não comprova, por si só, acesso ao DLSS 5 naquela sessão.
         </p>
         <ol className="list-decimal pl-6 space-y-3">
           <li>Identifique o operador e a oferta da sua região. O <a href="https://www.nvidia.com/en-us/geforce-now/faq/" className="text-blue-400 hover:underline">FAQ oficial</a> lista operação NVIDIA na América do Norte, Europa, Japão e Índia; outras regiões usam parceiros GeForce NOW Alliance.</li>
@@ -108,7 +107,7 @@ export default function PtDlss5AmdPage() {
           Se já tem hardware ou sessão de nuvem elegível, o <Link href="/games/nba-2k27-dlss-5" className="text-blue-400 hover:underline">guia do NBA 2K27, em inglês</Link> explica os menus.
         </p>
       </section>
-      <ArticleTrustBlock locale="pt" reviewedAt="2026-10-01" />
+      <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
     </main>
   );
 }

@@ -99,7 +99,7 @@ const timelineRows = [
     date: "October 6, 2026",
     signal: "Game Ready Driver 617.42",
     meaning:
-      "The newest Game Ready Driver we found keeps the NBA 2K27 DLSS 5 path.",
+      "A newer driver that keeps the NBA 2K27 DLSS 5 option. The current one is 621.47 WHQL (December 1).",
     proof: "617.42 release coverage",
     href: TECHPOWERUP_61742,
   },
@@ -112,12 +112,12 @@ const timelineRows = [
     href: NVIDIA_OCTOBER_UPDATE,
   },
   {
-    date: "October 23, 2026",
-    signal: "RTX Remix support",
+    date: "October 28, 2026",
+    signal: "RTX Remix 1.6 announced with DLSS 5",
     meaning:
-      "NVIDIA scheduled DLSS 5 for RTX Remix, so modders can apply Neural Rendering to remastered classic games. This is a modding tool, not official support in each original game.",
-    proof: "NVIDIA October update article",
-    href: NVIDIA_OCTOBER_UPDATE,
+      "Portal with RTX and the Half-Life 2 RTX demo got a DLSS 5 option, and modders can add it to their own RTX Remix projects. The original games are unchanged.",
+    proof: "NVIDIA RTX Remix 1.6 article",
+    href: "https://www.nvidia.com/en-us/geforce/news/remix-1-6-dlss-5-comfyui-2-0-minecraft-rtx-beta/",
   },
   {
     date: "November 5, 2026",
@@ -150,6 +150,14 @@ const timelineRows = [
     proof: "NVIDIA GFN Thursday blog",
     href: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
   },
+  {
+    date: "December 10, 2026",
+    signal: "Atomic Heart: The CUBE announced",
+    meaning:
+      "NVIDIA said Mundfish's shared-world shooter will launch with DLSS 5 on RTX 50, RTX Spark, and GeForce NOW. The game has no release date.",
+    proof: "NVIDIA December announcement",
+    href: "https://www.nvidia.com/en-us/geforce/news/atomic-heart-the-cube-exodus-demo-geforce-rtx-geforce-now-rtx-spark-dlss/",
+  },
 ];
 
 
@@ -162,6 +170,7 @@ const gameDates = [
   { game: "Resident Evil Requiem", date: "No date", status: "Announced" },
   { game: "Assassin's Creed Shadows", date: "No date", status: "Announced" },
   { game: "The Elder Scrolls IV: Oblivion Remastered", date: "No date", status: "Announced" },
+  { game: "Atomic Heart: The CUBE", date: "No date (game unreleased)", status: "Announced" },
   { game: "AION 2, Phantom Blade Zero, NARAKA: BLADEPOINT, Delta Force and others", date: "No date", status: "Announced" },
 ];
 
@@ -225,17 +234,17 @@ const faqItems = [
   {
     question: "When do more games get DLSS 5?",
     answer:
-      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 11–12 (Eagle's Shadow; updated model November 25) and Where Winds Meet on November 23. All four run on RTX 50 GPUs, RTX Spark laptops, and GeForce NOW Ultimate (War Thunder added November 26). Other announced titles have no public date yet.",
+      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 11–12 (Eagle's Shadow; updated model November 25) and Where Winds Meet on November 23. All four run on RTX 50 GPUs, RTX Spark laptops, and GeForce NOW Ultimate (War Thunder added November 26). Other announced titles have no public date yet, including Atomic Heart: The CUBE, which NVIDIA added on December 10.",
   },
   {
     question: "Is there a release date for DLSS 5 on RTX 40?",
     answer:
-      "No. As of November 26, 2026, NVIDIA still describes RTX 40 support as planned without a date, and none of its DLSS 5 updates so far, including the November game launches, include RTX 40 GPUs.",
+      "No. As of December 22, 2026, NVIDIA still describes RTX 40 support as planned without a date, and none of its DLSS 5 updates so far, including the November game launches, include RTX 40 GPUs.",
   },
   {
     question: "When does Starfield or Resident Evil Requiem get DLSS 5?",
     answer:
-      "Neither has a date. Both were named by NVIDIA in March 2026, but as of December 19, 2026 neither game has shipped a DLSS 5 patch or announced one.",
+      "Neither has a date. Both were named by NVIDIA in March 2026, but as of December 22, 2026 neither game has shipped a DLSS 5 patch or announced one.",
   },
 ];
 
@@ -294,7 +303,7 @@ export default function Dlss5ReleaseDatePage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Last checked December 19, 2026
+            Last checked December 22, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Release Date: 2026 Launch &amp; Game Rollout Status
@@ -443,12 +452,11 @@ export default function Dlss5ReleaseDatePage() {
           </p>
           <p>
             That does not mean every announced DLSS 5 game is already updated. Use
-            game-by-game proof: NBA 2K27 is verified; other titles need their own publisher
-            or NVIDIA patch notes before you expect the setting to appear.
+            game-by-game proof: the four live games are verified; other titles need their own publisher or NVIDIA patch notes before you expect the setting to appear.
           </p>
           <p>
             The October update is the first sign of the rollout pattern. NVIDIA improved
-            the model first, shipped it in the one live game, and only then dated the next
+            the model first, shipped it in NBA 2K27, and only then dated the next
             titles. Hogwarts Legacy, War Thunder and Where Winds Meet followed in November, so a scheduled
             date for another game is more likely to come from a similar NVIDIA update than
             from a publisher patch note appearing without warning.
@@ -491,7 +499,7 @@ export default function Dlss5ReleaseDatePage() {
             ))}
           </div>
         </section>
-        <ArticleTrustBlock reviewedAt="2026-12-19" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

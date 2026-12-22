@@ -36,7 +36,7 @@ const faqItems = [
   {
     question: "What are the DLSS 5 system requirements?",
     answer:
-      "For local play today, DLSS 5 Neural Rendering requires a supported game, NVIDIA's 616.64 WHQL or newer compatible driver path for NBA 2K27, and a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop.",
+      "For local play today, DLSS 5 Neural Rendering requires a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of the four supported games (NBA 2K27, Hogwarts Legacy, War Thunder or Where Winds Meet), and a recent Game Ready Driver. 621.24 WHQL or newer covers all four.",
   },
   {
     question: "How much FPS does DLSS 5 cost?",
@@ -89,18 +89,15 @@ export default function Dlss5SystemRequirementsPage() {
           DLSS 5 System Requirements: What You Need Now
         </h1>
         <p className="text-lg text-muted-foreground mb-8">
-          The short version: local DLSS 5 is live in NBA 2K27 on GeForce RTX 50 desktop
-          and laptop GPUs and RTX Spark laptops with NVIDIA&apos;s 616.64 WHQL or newer driver
-          path. RTX 40 is planned, not available yet, and still has no date after the October 2026
-          update.
+          The short version: you need a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of four supported games, and Game Ready Driver 621.24 WHQL or newer. RTX 40 is planned, not available yet, and has no date as of December 22, 2026.
         </p>
 
         <section className="mb-10 rounded-lg border border-border p-5">
           <h2 className="text-2xl font-bold mb-4">Check all three before enabling DLSS 5</h2>
           <ol className="list-decimal pl-5 space-y-4 text-foreground/80 leading-relaxed">
             <li><strong>GPU:</strong> confirm a GeForce RTX 50 desktop or laptop GPU in the NVIDIA App. On a laptop with integrated graphics, check which GPU the game uses. Compare your model with the <Link href="/dlss-5-supported-cards" className="text-blue-400 hover:underline">supported-card matrix</Link>.</li>
-            <li><strong>Game:</strong> update NBA 2K27 through your game launcher. An announcement alone does not confirm a playable NR setting; check the <Link href="/dlss-5-games" className="text-blue-400 hover:underline">live and upcoming games list</Link>.</li>
-            <li><strong>Driver:</strong> NVIDIA lists 616.64 WHQL for the NBA 2K27 launch. Install a current compatible Game Ready Driver from NVIDIA, then restart if prompted. Use the <Link href="/dlss-5-download" className="text-blue-400 hover:underline">official download and setup guide</Link> for the download routes.</li>
+            <li><strong>Game:</strong> update NBA 2K27, Hogwarts Legacy, War Thunder or Where Winds Meet through your game launcher. An announcement alone does not confirm a playable NR setting; check the <Link href="/dlss-5-games" className="text-blue-400 hover:underline">live and upcoming games list</Link>.</li>
+            <li><strong>Driver:</strong> NBA 2K27 needs 616.64 WHQL, Hogwarts Legacy and War Thunder 621.14, and Where Winds Meet 621.24. Any newer driver works too. Install a current compatible Game Ready Driver from NVIDIA, then restart if prompted. Use the <Link href="/dlss-5-download" className="text-blue-400 hover:underline">official download and setup guide</Link> for the download routes.</li>
           </ol>
           <p className="mt-4 text-sm text-muted-foreground">
             Also meet the game publisher&apos;s CPU, RAM, storage, and Windows requirements.
@@ -115,13 +112,11 @@ export default function Dlss5SystemRequirementsPage() {
           <h2 className="text-2xl font-bold text-foreground">Confirmed requirement today</h2>
           <p>
             NVIDIA has confirmed <strong>RTX 50 family support</strong> for DLSS 5 Neural
-            Rendering in NBA 2K27, including desktop and laptop RTX 50 GPUs. For that game,
-            NVIDIA points players to the 616.64 WHQL Game Ready Driver and the in-game{" "}
+            Rendering in all four live games, including desktop and laptop RTX 50 GPUs. In NBA 2K27, NVIDIA points players to the 616.64 WHQL Game Ready Driver and the in-game{" "}
             <strong>Features &gt; Video Settings &gt; DLSS Neural Rendering</strong> option.
           </p>
           <p>
-            What still varies is game support. NBA 2K27 is verified; other announced games
-            need their own patch notes before they should be treated as live. GeForce NOW
+            What still varies is game support. Each game has its own menu path and driver, and announced games such as Starfield or Atomic Heart: The CUBE do not have DLSS 5 yet. GeForce NOW
             is also separate from local play because NVIDIA supplies the cloud GPU.
           </p>
         </section>
@@ -132,8 +127,7 @@ export default function Dlss5SystemRequirementsPage() {
             <div className="rounded-lg border border-green-500/30 bg-green-500/5 p-4">
               <h3 className="font-semibold text-green-400 mb-2">RTX 50</h3>
               <p className="text-sm">
-                Confirmed family for local DLSS 5 in NBA 2K27, including desktop and
-                laptop RTX 50 cards.{" "}
+                Confirmed family for local DLSS 5 in all four live games, including desktop and laptop RTX 50 cards.{" "}
                 <Link href="/dlss-5-rtx-50-series" className="text-blue-400 hover:underline">
                   Compare RTX 5060, 5060 Ti, 5070, and 5080 VRAM tiers
                 </Link>
@@ -373,7 +367,7 @@ export default function Dlss5SystemRequirementsPage() {
             ← Back to GPU Checker
           </Link>
         </div>
-        <ArticleTrustBlock reviewedAt="2026-10-18" />
+        <ArticleTrustBlock reviewedAt="2026-12-22" />
       </main>
     </>
   );

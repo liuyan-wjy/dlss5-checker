@@ -9,7 +9,8 @@ const title = "DLSS 5 on PS5, Xbox, Switch 2, Mac & Phones: Can You Use It?";
 const description =
   "No console, Mac or phone runs DLSS 5 itself. See why PS5, PS5 Pro, Xbox and Switch 2 can't, what the viral 'DLSS 5 on PS5' videos really are, and how GeForce NOW streams DLSS 5 games to any device.";
 const PAGE_URL = "https://www.dlss5.net/dlss-5-ps5";
-const REVIEWED = "2026-11-18";
+const PUBLISHED = "2026-11-18";
+const REVIEWED = "2026-12-22";
 
 export const metadata: Metadata = {
   title,
@@ -72,7 +73,7 @@ const faqItems = [
   {
     question: "Can I use DLSS 5 on a Mac, phone or Steam Deck?",
     answer:
-      "Not locally, but you can stream it. GeForce NOW Ultimate runs supported games such as NBA 2K27 and Hogwarts Legacy on NVIDIA RTX 5080 cloud servers with Neural Rendering and streams the picture to Macs, Android phones, iPhones, iPads, Steam Deck and other handhelds.",
+      "Not locally, but you can stream it. GeForce NOW Ultimate runs all four DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) on NVIDIA RTX 5080 cloud servers with Neural Rendering and streams the picture to Macs, Android phones, iPhones, iPads, Steam Deck and other handhelds.",
   },
   {
     question: "Is there a DLSS 5 APK for Android?",
@@ -105,7 +106,7 @@ export default function Dlss5Ps5Page() {
     headline: "DLSS 5 on PS5, Xbox, Switch 2, Mac and Phones",
     url: PAGE_URL,
     inLanguage: "en",
-    datePublished: REVIEWED,
+    datePublished: PUBLISHED,
     dateModified: REVIEWED,
     author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
     publisher: { "@type": "Organization", name: "DLSS 5 Checker", url: "https://www.dlss5.net" },
@@ -125,7 +126,7 @@ export default function Dlss5Ps5Page() {
 
         <header className="mb-8">
           <p className="mb-3 text-sm font-semibold text-blue-400">
-            Last checked <time dateTime={REVIEWED}>November 18, 2026</time>
+            Last checked <time dateTime={REVIEWED}>December 22, 2026</time>
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Can You Get DLSS 5 on PS5, Xbox, Switch 2, Mac or a Phone?

@@ -151,7 +151,7 @@ const faqItems = [
   {
     question: "Is DLSS 4.5 Ray Reconstruction the same as DLSS 5?",
     answer:
-      "No. Ray Reconstruction denoises and reconstructs ray-traced content. DLSS 5 is a separate Neural Rendering stage for lighting and materials, now available in NBA 2K27 on RTX 50 GPUs. One feature does not enable the other.",
+      "No. Ray Reconstruction denoises and reconstructs ray-traced content. DLSS 5 is a separate Neural Rendering stage for lighting and materials, now available in four games on RTX 50 GPUs. One feature does not enable the other.",
   },
   {
     question: "Can I use Ray Reconstruction without ray tracing?",

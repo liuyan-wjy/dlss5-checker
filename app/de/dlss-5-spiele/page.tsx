@@ -8,8 +8,8 @@ const PAGE_URL = "https://www.dlss5.net/de/dlss-5-spiele";
 const TITLE = "DLSS 5 Spiele-Liste: Welche Games unterstützen DLSS 5? [2026]";
 const DESCRIPTION = "Alle DLSS-5-Spiele im Überblick: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet sind live auf RTX 50 und RTX Spark. Dazu alle angekündigten Titel.";
 const PUBLISHED = "2026-11-24";
-const CHECKED = "2026-12-19";
-const CHECKED_LABEL = "19. Dezember 2026";
+const CHECKED = "2026-12-22";
+const CHECKED_LABEL = "22. Dezember 2026";
 
 const SOURCES = {
   launch: "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/",
@@ -94,6 +94,7 @@ const announcedGames = [
   { title: "AION 2 & CINDER CITY", studio: "NCSOFT", note: "Von NVIDIA genannt; Details zu Starttermin und Hardware-Grenzen offen." },
   { title: "Delta Force", studio: "Team Jade", note: "Als zukünftiger DLSS-5-Titel aufgeführt; aktuell noch nicht live." },
   { title: "NARAKA: BLADEPOINT & Justice", studio: "NetEase", note: "Angekündigt; noch ohne öffentlich bestätigte Live-Schalter für DLSS 5." },
+  { title: "Atomic Heart: The CUBE", studio: "Mundfish", note: "Am 10. Dezember 2026 von NVIDIA mit DLSS 5 angekündigt. Das Spiel selbst hat noch keinen Erscheinungstermin." },
   { title: "Black State, Sea of Remnants & NTE", studio: "Partner-Studios", note: "In NVIDIAs offizieller Ankündigung gelistet; Live-Status ausstehend." },
 ];
 
@@ -101,7 +102,7 @@ const faqs = [
   {
     question: "Welche Spiele unterstützen DLSS 5 aktuell schon?",
     answer:
-      "Stand 19. Dezember 2026 laufen vier Spiele offiziell mit DLSS 5 Neural Rendering: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 11./12. November; aktualisiertes Modell am 25. Nov.) und Where Winds Meet (seit 23./24. November). Alle vier setzen lokal eine GeForce RTX 50 oder einen RTX-Spark-Laptop voraus.",
+      "Stand 22. Dezember 2026 laufen vier Spiele offiziell mit DLSS 5 Neural Rendering: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 11./12. November; aktualisiertes Modell am 25. Nov.) und Where Winds Meet (seit 23./24. November). Alle vier setzen lokal eine GeForce RTX 50 oder einen RTX-Spark-Laptop voraus.",
   },
   {
     question: "Kann ich DLSS-5-Spiele auf einer RTX 40 oder RTX 30 mit Neural Rendering spielen?",

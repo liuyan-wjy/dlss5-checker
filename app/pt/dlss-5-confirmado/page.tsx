@@ -61,7 +61,7 @@ const evidenceRows = [
   {
     question: "Os jogos anunciados já estão verificados?",
     answer:
-      "NBA 2K27 está verificado. Outros jogos anunciados continuam em acompanhamento até terem patch notes ou menu confirmado.",
+      "Quatro já estão: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Os outros jogos anunciados ainda não receberam o DLSS 5.",
     status: "Misto",
   },
 ];
@@ -75,7 +75,7 @@ const faqItems = [
   {
     question: "O que ainda não está confirmado sobre DLSS 5?",
     answer:
-      "Ainda faltam data para RTX 40, mais jogos com patch público e detalhes por título. NBA 2K27 já tem driver, menu e atalho documentados; isso não deve ser copiado automaticamente para todos os jogos.",
+      "Ainda faltam data para RTX 40, mais jogos com patch público e detalhes por título. Cada um dos quatro jogos disponíveis tem seu próprio menu e driver, então o caminho de um não vale para os outros.",
   },
   {
     question: "Por que separar confirmado, planejado e sem suporte atual?",
@@ -116,7 +116,7 @@ export default function PtDlss5ConfirmadoPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Última checagem: 18 de outubro de 2026
+            Última checagem: 22 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 está confirmado? Evidências, placas e jogos
@@ -131,11 +131,7 @@ export default function PtDlss5ConfirmadoPage() {
         <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
           <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Sim. DLSS 5 está lançado. A resposta prática em 6 de novembro de 2026 é:
-            RTX 50 e notebooks RTX Spark rodam localmente em jogos com suporte, NBA 2K27 já
-            está disponível com o modelo mais rápido de outubro, Hogwarts Legacy está
-            disponível desde 5 de novembro,
-            RTX 40 está planejada para depois sem data pública e RTX 20/30 não têm
+            Sim. DLSS 5 está lançado. A resposta prática em 22 de dezembro de 2026 é: RTX 50 e notebooks RTX Spark rodam o recurso localmente em quatro jogos (NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet), RTX 40 está planejada para depois sem data pública e RTX 20/30 não têm
             suporte oficial atual ao DLSS 5 Neural Rendering.
           </p>
         </section>
@@ -171,8 +167,7 @@ export default function PtDlss5ConfirmadoPage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="font-bold mb-2">Confirmado</h2>
             <p className="text-sm text-foreground/80 leading-relaxed">
-              A NVIDIA publicou o lançamento do DLSS 5, confirmou RTX 50 e documentou
-              NBA 2K27 com driver 616.64 WHQL.
+              A NVIDIA publicou o lançamento do DLSS 5, confirmou RTX 50 e marca quatro jogos com o recurso. O driver 621.24 WHQL ou mais novo serve para todos.
             </p>
           </div>
           <div className="rounded-lg border border-border p-5">
@@ -247,7 +242,7 @@ export default function PtDlss5ConfirmadoPage() {
             .
           </p>
         </section>
-        <ArticleTrustBlock locale="pt" reviewedAt="2026-10-18" />
+        <ArticleTrustBlock locale="pt" reviewedAt="2026-12-22" />
       </main>
     </>
   );
