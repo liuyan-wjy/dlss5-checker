@@ -554,6 +554,9 @@ export default function Dlss5GamesPage() {
             searched. That is not proof that no update exists elsewhere. Other announced
             entries retain their September 5 check. Platform means the DLSS 5 path, not
             every platform on which the base game is sold.
+            Looking for a game that is not listed? See{" "}
+            <Link href="/games/cyberpunk-2077-dlss-5" className="text-blue-400 hover:underline">Cyberpunk 2077, GTA, Skyrim and The Witcher 3</Link>:
+            none has official DLSS 5.
           </p>
 
           <p className="mb-2 text-sm text-muted-foreground">Swipe horizontally to see platform, driver, and source details. Keyboard users can focus the table and use the arrow keys.</p>

@@ -32,6 +32,8 @@ const newRoutes = [
   "es/dlss-5-tarjetas-graficas",
   "games/hogwarts-legacy-dlss-5",
   "games/where-winds-meet-dlss-5",
+  "games/cyberpunk-2077-dlss-5",
+  "dlss-5-comparison",
   "dlss-5-rtx-50-series",
   "dlss-5-price",
   "dlss-5-rtx-30-series",
@@ -688,7 +690,7 @@ for (const [route, html] of generatedPages.map((html, i) => [i, html])) {
           : /<html[^>]*lang="es"/.test(html)
             ? "es"
             : "en";
-  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png"];
+  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png", "og/cyberpunk-2077-dlss-5.png", "og/dlss-5-comparison.png"];
   assert.ok(
     html.includes(`<meta property="og:image" content="https://www.dlss5.net/og/dlss5-checker-${imageLanguage}.png"`) ||
       (imageLanguage === "en" && pageImages.some((image) => html.includes(`<meta property="og:image" content="https://www.dlss5.net/${image}"`))),
@@ -1109,6 +1111,40 @@ for (const sourceRoute of ["fr/dlss-5-cartes-compatibles", "fr/dlss-5-ps5", "dls
 assert.doesNotMatch(frSetupHtml, /href="[^"]*(?:\.dll|huggingface\.co|\/releases\/)/i, "FR setup page must not link to unofficial downloads");
 assert.match(llms, /https:\/\/www\.dlss5\.net\/fr\/comment-activer-dlss-5\)/, "llms.txt must list /fr/comment-activer-dlss-5");
 assert.ok(llms.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "llms.txt must cite NVIDIA Nov 26 GFN Thursday post");
+
+// DLSS 5 on/off comparison: four pairs, matching heatmaps, and vertical scrolling kept on touch screens.
+const comparisonHtml = readRoute("dlss-5-comparison");
+const comparisonText = visibleText(comparisonHtml);
+assert.equal((comparisonHtml.match(/role="slider"/g) || []).length, 4, "Comparison page must render four on/off sliders");
+assert.doesNotMatch(comparisonHtml, /touch-none/, "Comparison sliders must not block vertical scrolling on phones");
+const heatmaps = [...new Set([...comparisonHtml.matchAll(/\/images\/comparisons\/heatmaps\/[a-z-]+\.webp/g)].map((match) => match[0]))];
+assert.equal(heatmaps.length, 4, "Comparison page must show one heatmap per scene");
+for (const heatmap of heatmaps) {
+  const file = path.join(appOutput, heatmap);
+  assert.ok(fs.existsSync(file) && fs.statSync(file).size <= 80_000, `${heatmap} must ship and stay under 80 KB`);
+}
+assert.match(comparisonText, /113[\s\S]*66[\s\S]*98[\s\S]*56/, "Comparison page must show the published FPS cost");
+assert.doesNotMatch(comparisonHtml, /<iframe/, "Comparison page must not preload YouTube");
+for (const sourceRoute of ["dlss-5-neural-rendering", "dlss-5-vs-dlss-4-5", "guides", "games/hogwarts-legacy-dlss-5", "games/where-winds-meet-dlss-5"]) {
+  assert.match(readRoute(sourceRoute), /href="\/dlss-5-comparison"/, `${sourceRoute} must link to /dlss-5-comparison`);
+}
+
+// Cyberpunk 2077: the page must say "not official" plainly and never point to mod files.
+const cyberpunkHtml = readRoute("games/cyberpunk-2077-dlss-5");
+const cyberpunkText = visibleText(cyberpunkHtml);
+assert.match(cyberpunkText, /No, not officially\./, "Cyberpunk page must answer the support question first");
+assert.match(cyberpunkText, /138[\s\S]*68[\s\S]*111[\s\S]*55[\s\S]*71[\s\S]*45/, "Cyberpunk page must show the published mod tests");
+assert.doesNotMatch(cyberpunkHtml, /href="[^"]*(?:\.dll|nexusmods\.com|huggingface\.co|github\.com)/i, "Cyberpunk page must not link to mod files");
+for (const sourceRoute of ["dlss-5-games", "dlss-5-mods", "dlss-4-5-ray-reconstruction", "guides"]) {
+  assert.match(readRoute(sourceRoute), /href="\/games\/cyberpunk-2077-dlss-5"/, `${sourceRoute} must link to the Cyberpunk page`);
+}
+for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cyberpunk-2077-dlss-5", cyberpunkHtml]]) {
+  const title = decodeHtml(metadataValue(html, /<title>([^<]+)<\/title>/, `${route} title`));
+  const description = decodeHtml(metadataValue(html, /<meta name="description" content="([^"]+)"/, `${route} description`));
+  assert.ok(title.length <= 60, `${route} title must fit in 60 characters (got ${title.length})`);
+  assert.ok(description.length >= 120 && description.length <= 160, `${route} description must stay 120-160 characters (got ${description.length})`);
+  assert.ok(llms.includes(`https://www.dlss5.net/${route})`), `llms.txt must list /${route}`);
+}
 await import("./affiliates-regression.mjs");
 
 console.log("SEO regression checks passed.");

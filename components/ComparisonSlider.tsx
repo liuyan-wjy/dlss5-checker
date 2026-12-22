@@ -89,7 +89,7 @@ export default function ComparisonSlider({
         ref={containerRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        className="relative select-none overflow-hidden rounded-xl border border-border bg-black touch-none cursor-ew-resize"
+        className="relative select-none overflow-hidden rounded-xl border border-border bg-black touch-pan-y cursor-ew-resize"
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

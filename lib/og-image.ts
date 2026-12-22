@@ -56,3 +56,17 @@ export const OG_IMAGE_WHERE_WINDS_MEET = {
   height: 630,
   alt: "Where Winds Meet DLSS 5: live since November 23, 2026 on RTX 50 and RTX Spark with Game Ready Driver 621.24 WHQL. Optional toggle and customizable visual controls.",
 };
+
+export const OG_IMAGE_COMPARISON = {
+  url: "/og/dlss-5-comparison.png",
+  width: 1200,
+  height: 630,
+  alt: "DLSS 5 on vs off, measured in four official scenes: fine detail up 4 to 33 percent, highlights calmer, average brightness almost unchanged.",
+};
+
+export const OG_IMAGE_CYBERPUNK = {
+  url: "/og/cyberpunk-2077-dlss-5.png",
+  width: 1200,
+  height: 630,
+  alt: "Cyberpunk 2077 and DLSS 5: no official support, mods only. DLSS 4.5 with Ray Reconstruction and up to 6X Multi Frame Generation is in the game.",
+};

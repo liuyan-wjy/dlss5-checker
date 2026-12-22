@@ -314,7 +314,8 @@ export default function Dlss5NeuralRenderingPage() {
         </section>
 
         <p className="mb-10 text-foreground/80 leading-relaxed">
-          To try the effect, follow the <Link href="/games/nba-2k27-dlss-5" className="text-blue-400 hover:underline">NBA 2K27 setup and F9 comparison steps</Link>.
+          To try the effect, follow the <Link href="/games/nba-2k27-dlss-5" className="text-blue-400 hover:underline">NBA 2K27 setup and F9 comparison steps</Link>,
+          or drag through four official scenes in our <Link href="/dlss-5-comparison" className="text-blue-400 hover:underline">DLSS 5 on vs off comparison</Link>.
           Keep Super Resolution and MFG unchanged while comparing NR, and turn NR off
           if the performance cost outweighs the image change on your system.
         </p>

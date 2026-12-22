@@ -405,7 +405,7 @@ export default function UpdateAlertForm({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.placeholder}
                   aria-label={t.placeholder}
-                  className="h-11 flex-1 rounded-lg border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue-400 focus:outline-none"
+                  className="h-11 min-h-11 flex-1 rounded-lg border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-blue-400 focus:outline-none"
                 />
                 <button
                   type="submit"

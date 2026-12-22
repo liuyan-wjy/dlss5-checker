@@ -396,6 +396,15 @@ export default function Dlss45RayReconstructionPage() {
 
         <section className="mb-10 grid gap-3 sm:grid-cols-2">
           <Link
+            href="/games/cyberpunk-2077-dlss-5"
+            className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
+          >
+            <div className="mb-1 font-semibold">Cyberpunk 2077: DLSS 4.5 vs DLSS 5</div>
+            <p className="text-sm text-muted-foreground">
+              What is official, what is a mod, and what to turn on for your GPU.
+            </p>
+          </Link>
+          <Link
             href="/dlss-4-5-supported-cards"
             className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400"
           >

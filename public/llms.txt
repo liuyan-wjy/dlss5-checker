@@ -39,12 +39,14 @@
 - [DLSS 5 on PS5, Xbox, Switch 2, Mac and phones](https://www.dlss5.net/dlss-5-ps5): no console, Mac or phone runs DLSS 5 locally; PS5/Xbox use AMD graphics, Switch 2 has DLSS upscaling only; viral "DLSS 5 on PS5" videos are PC ports or emulators with mods; GeForce NOW Ultimate streams DLSS 5 games to other devices.
 - [DLSS 5 download and setup](https://www.dlss5.net/dlss-5-download): no standalone installer or APK; driver plus game update; per-game menu paths and toggles (NBA 2K27 F9, Hogwarts Legacy Shift+Alt+B); fixes for a missing or greyed-out option.
 - [DLSS 5 on AMD](https://www.dlss5.net/dlss-5-amd): no Radeon support; DLSS 5 vs FSR 4 / Redstone; GeForce NOW route; risks of "DLSS 5 AMD download" files.
+- [DLSS 5 comparison, on vs off](https://www.dlss5.net/dlss-5-comparison): four official before/after pairs with heatmaps. Measured by DLSS 5 Checker: fine-detail contrast +4% to +33%, brightest areas darker in all four, average brightness within 1 point of 100, saturation down 3% to 12%. FPS cost in published 4K tests: 20% to 43%.
 
 ## Game Guides
 
 - [NBA 2K27 DLSS 5](https://www.dlss5.net/games/nba-2k27-dlss-5): live RTX 50 support, 616.64 WHQL driver, Video Settings > DLSS Neural Rendering, F9 toggle, and missing-option checks.
 - [Hogwarts Legacy DLSS 5](https://www.dlss5.net/games/hogwarts-legacy-dlss-5): live since November 5, 2026 on RTX 50, RTX Spark and GeForce NOW Ultimate; driver 621.14; Game Settings > Display Settings > Upscale Type: NVIDIA DLSS > Neural Rendering; Shift+Alt+B toggle; DSOGaming RTX 5090 test (20–42% lower FPS).
 - [Where Winds Meet DLSS 5](https://www.dlss5.net/games/where-winds-meet-dlss-5): live since November 23, 2026 (November 24 outside North America) on RTX 50, RTX Spark and GeForce NOW Ultimate; driver 621.24 WHQL; optional Neural Rendering toggle and customizable in-game visual controls.
+- [Cyberpunk 2077 DLSS 5](https://www.dlss5.net/games/cyberpunk-2077-dlss-5): no official DLSS 5 as of December 22, 2026, mods only; the game has DLSS 4.5 since the October 2026 Edgerunners 2 update; RTX 5070 mod tests at 1440p (138 to 68 FPS raster, 71 to 45 path traced, about 7.5 to 9 ms per frame); settings per GPU; status of GTA V, GTA 6, Skyrim, RDR2 and The Witcher 3.
 
 ## German, Korean, and French Pages
 

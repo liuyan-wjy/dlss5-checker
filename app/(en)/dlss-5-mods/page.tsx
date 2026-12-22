@@ -100,6 +100,8 @@ export default function Dlss5ModsPage() {
         </p>
         <p>
           A tool recognizing your GPU or finding your game is only a starting claim.
+          For one widely modded example with published frame rates, see{" "}
+          <Link href="/games/cyberpunk-2077-dlss-5" className="text-blue-400 hover:underline">Cyberpunk 2077 and DLSS 5</Link>.
           Packages like <a href="#tool-forall" className="text-blue-400 hover:underline">DLSS 5 for All (dlss5forall)</a>, DLSS 5 Swapper and Manager are unofficial wrappers, not NVIDIA-supported routes for older RTX or Radeon hardware.
         </p>
       </section>

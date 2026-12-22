@@ -110,6 +110,11 @@ const guideGroups = [
       "Understand what each graphics setting changes before choosing a quality or performance mode.",
     links: [
       {
+        href: "/dlss-5-comparison",
+        title: "DLSS 5 on vs off comparison",
+        description: "Four before-and-after sliders with heatmaps, measured changes, and the FPS cost.",
+      },
+      {
         href: "/dlss-5-neural-rendering",
         title: "DLSS 5 Neural Rendering",
         description: "What 3D-guided rendering means and how game data controls the output.",
@@ -150,6 +155,11 @@ const guideGroups = [
         href: "/games/where-winds-meet-dlss-5",
         title: "Where Winds Meet DLSS 5",
         description: "Live since November 23: Driver 621.24 WHQL, customizable Wuxia visual controls, and RTX 50 / RTX 40 status.",
+      },
+      {
+        href: "/games/cyberpunk-2077-dlss-5",
+        title: "Cyberpunk 2077 and DLSS 5",
+        description: "No official support: what the mods cost in FPS, and the best DLSS 4.5 settings per GPU.",
       },
     ],
   },

@@ -245,6 +245,15 @@ export default function Dlss5VsDlss45Page() {
           <h2 className="text-2xl font-bold mb-4">Related checks</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
+              href="/dlss-5-comparison"
+              className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
+            >
+              <div className="font-semibold mb-1">DLSS 5 on vs off, side by side</div>
+              <p className="text-sm text-muted-foreground">
+                Four before-and-after sliders, heatmaps of what changes, and the FPS cost.
+              </p>
+            </Link>
+            <Link
               href="/dlss-frame-generation-vs-multi-frame-generation"
               className="rounded-md border border-border p-4 hover:border-blue-400 transition-colors"
             >
