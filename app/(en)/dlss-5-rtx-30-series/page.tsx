@@ -300,7 +300,8 @@ export default function Dlss5Rtx30SeriesPage() {
             <a href={PCGAMER_DESKTOP_APP} className="text-blue-400 hover:underline">the entire desktop, including RTX 30</a>.
             These are not NVIDIA&apos;s Neural Rendering inside a game&apos;s own integration. They can rely on leaked or
             modified NVIDIA files, trigger anti-cheat bans in online games, and some download mirrors have carried
-            malware. Read <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">DLSS 5 for All, Swapper and mod risks</Link> first.
+            malware. Read <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">DLSS 5 for All, Swapper and mod risks</Link> first. If you
+            are after higher frame rates instead, read about <Link href="/mfg-unlocker" className="text-blue-400 hover:underline">MFG Unlocker on RTX 30</Link>.
           </p>
         </section>
 

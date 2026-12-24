@@ -32,6 +32,7 @@ const pages: SitemapPage[] = [
   { path: "/games/hogwarts-legacy-dlss-5", changeFrequency: "weekly", priority: 0.86 },
   { path: "/games/where-winds-meet-dlss-5", changeFrequency: "weekly", priority: 0.86 },
   { path: "/games/cyberpunk-2077-dlss-5", changeFrequency: "weekly", priority: 0.86 },
+  { path: "/mfg-unlocker", changeFrequency: "weekly", priority: 0.86 },
   { path: "/dlss-5-comparison", changeFrequency: "weekly", priority: 0.86 },
   { path: "/dlss-5-evidence-tracker", changeFrequency: "weekly", priority: 0.86 },
   { path: "/dlss-5-release-date", changeFrequency: "weekly", priority: 0.86 },

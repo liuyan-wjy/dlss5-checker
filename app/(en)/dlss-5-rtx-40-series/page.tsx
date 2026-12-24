@@ -226,7 +226,7 @@ export default function Dlss5Rtx40SeriesPage() {
             40 support arrives later in a new driver, check that driver&apos;s OS list and the
             game&apos;s own Windows requirement before relying on Windows 10.
           </p>
-          <p>For community experiments, read <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">what unofficial DLSS 5 mods do and the risks they carry</Link>.</p>
+          <p>For community experiments, read <Link href="/dlss-5-mods" className="text-blue-400 hover:underline">what unofficial DLSS 5 mods do and the risks they carry</Link>. For the mod that adds 3X to 6X frame generation, see <Link href="/mfg-unlocker" className="text-blue-400 hover:underline">MFG Unlocker on RTX 40</Link>.</p>
         </section>
 
         <section className="mb-10">

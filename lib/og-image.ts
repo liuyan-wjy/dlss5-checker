@@ -70,3 +70,10 @@ export const OG_IMAGE_CYBERPUNK = {
   height: 630,
   alt: "Cyberpunk 2077 and DLSS 5: no official support, mods only. DLSS 4.5 with Ray Reconstruction and up to 6X Multi Frame Generation is in the game.",
 };
+
+export const OG_IMAGE_MFG_UNLOCKER = {
+  url: "/og/mfg-unlocker.png",
+  width: 1200,
+  height: 630,
+  alt: "MFG Unlocker by GPU: RTX 50 has official Multi Frame Generation up to 6X, RTX 40 has official 2X and the mod adds 3X to 6X, RTX 30 and RTX 20 get 2X to 6X only with the mod. Not for games with anti-cheat.",
+};

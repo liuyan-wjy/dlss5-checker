@@ -236,6 +236,12 @@ export default function DlssFrameGenerationVsMultiFrameGenerationPage() {
           ))}
         </section>
 
+        <p className="mb-10 leading-relaxed text-foreground/80">
+          These are the limits NVIDIA supports. A community mod gets around them on RTX 40, 30 and 20 cards; we explain what
+          it adds and its risks in{" "}
+          <Link href="/mfg-unlocker" className="text-blue-400 hover:underline">our MFG Unlocker guide</Link>.
+        </p>
+
         <section className="mb-10 space-y-4 text-foreground/80 leading-relaxed">
           <h2 className="text-2xl font-bold text-foreground">Why the names are easy to mix up</h2>
           <p>

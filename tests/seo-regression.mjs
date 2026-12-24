@@ -34,6 +34,7 @@ const newRoutes = [
   "games/where-winds-meet-dlss-5",
   "games/cyberpunk-2077-dlss-5",
   "dlss-5-comparison",
+  "mfg-unlocker",
   "dlss-5-rtx-50-series",
   "dlss-5-price",
   "dlss-5-rtx-30-series",
@@ -690,7 +691,7 @@ for (const [route, html] of generatedPages.map((html, i) => [i, html])) {
           : /<html[^>]*lang="es"/.test(html)
             ? "es"
             : "en";
-  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png", "og/cyberpunk-2077-dlss-5.png", "og/dlss-5-comparison.png"];
+  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png", "og/cyberpunk-2077-dlss-5.png", "og/dlss-5-comparison.png", "og/mfg-unlocker.png"];
   assert.ok(
     html.includes(`<meta property="og:image" content="https://www.dlss5.net/og/dlss5-checker-${imageLanguage}.png"`) ||
       (imageLanguage === "en" && pageImages.some((image) => html.includes(`<meta property="og:image" content="https://www.dlss5.net/${image}"`))),
@@ -1138,7 +1139,20 @@ assert.doesNotMatch(cyberpunkHtml, /href="[^"]*(?:\.dll|nexusmods\.com|huggingfa
 for (const sourceRoute of ["dlss-5-games", "dlss-5-mods", "dlss-4-5-ray-reconstruction", "guides"]) {
   assert.match(readRoute(sourceRoute), /href="\/games\/cyberpunk-2077-dlss-5"/, `${sourceRoute} must link to the Cyberpunk page`);
 }
-for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cyberpunk-2077-dlss-5", cyberpunkHtml]]) {
+// MFG Unlocker: only the project's home page may be linked, and the anti-cheat warning must come before the guide.
+const mfgUnlockerHtml = readRoute("mfg-unlocker");
+const mfgUnlockerText = visibleText(mfgUnlockerHtml);
+const mfgUnlockerGithubLinks = [...mfgUnlockerHtml.matchAll(/href="(https?:\/\/(?:[\w-]+\.)*(?:github\.com|githubusercontent\.com)[^"]*)"/g)].map((match) => match[1]);
+assert.deepEqual([...new Set(mfgUnlockerGithubLinks)], ["https://github.com/dashdogy/MFG-Unlocker"], "MFG Unlocker page may only link to the project home page");
+assert.doesNotMatch(mfgUnlockerHtml, /href="[^"]*(?:\/releases|\.dll|\.zip|nexusmods\.com|huggingface\.co|discord\.)/i, "MFG Unlocker page must not link to downloads");
+assert.doesNotMatch(mfgUnlockerText, /nvngx_|version\.dll|winmm\.dll/i, "MFG Unlocker page must not give install steps");
+const mfgWarningAt = mfgUnlockerText.indexOf("Do not use it in online games with anti-cheat.");
+assert.ok(mfgWarningAt > 0 && mfgWarningAt < mfgUnlockerText.indexOf("What you get on your graphics card"), "MFG Unlocker page must warn about anti-cheat before the guide");
+assert.match(mfgUnlockerText, /RTX 4090\s*42\.6\s*45\.8\s*37\.2/, "MFG Unlocker page must show the published latency test");
+for (const sourceRoute of ["dlss-5-mods", "dlss-5-rtx-40-series", "dlss-5-rtx-30-series", "dlss-frame-generation-vs-multi-frame-generation", "guides"]) {
+  assert.match(readRoute(sourceRoute), /href="\/mfg-unlocker"/, `${sourceRoute} must link to the MFG Unlocker page`);
+}
+for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cyberpunk-2077-dlss-5", cyberpunkHtml], ["mfg-unlocker", mfgUnlockerHtml]]) {
   const title = decodeHtml(metadataValue(html, /<title>([^<]+)<\/title>/, `${route} title`));
   const description = decodeHtml(metadataValue(html, /<meta name="description" content="([^"]+)"/, `${route} description`));
   assert.ok(title.length <= 60, `${route} title must fit in 60 characters (got ${title.length})`);
