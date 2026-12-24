@@ -355,7 +355,7 @@ export default function MfgUnlockerPage() {
         <p className="mb-4 leading-relaxed text-foreground/80">
           Tom&apos;s Hardware tried the mod at 4X in Cyberpunk 2077 with path tracing. It treats {LATENCY_LIMIT_MS} ms of input
           delay as the point where controls start to feel detached. The RTX 4080 and faster cards stay well under it. The RTX
-          4070 does not at 1440p and 4K.
+          4070 Super goes just over it at 1440p, and the RTX 4070 goes over it at 1440p and 4K.
         </p>
         <figure className="overflow-hidden rounded-xl border border-border">
           <table className="w-full table-fixed text-sm">
