@@ -131,7 +131,7 @@ const faqs = [
   {
     question: "현재 DLSS 5를 공식 지원하는 그래픽카드는 무엇인가요?",
     answer:
-      "2026년 12월 26일 기준, 로컬 PC에서 공식 지원되는 모델은 GeForce RTX 50 시리즈(RTX 5050~5090 데스크톱 및 노트북)와 RTX Spark 노트북입니다. NBA 2K27, 호그와트 레거시, 워 썬더, 연운(Where Winds Meet) 등 현재 DLSS 5를 지원하는 8개 게임 모두 동일한 하드웨어 기준을 따릅니다.",
+      "2026년 12월 26일 기준, 로컬 PC에서 공식 지원되는 모델은 GeForce RTX 50 시리즈(RTX 5050~5090 데스크톱 및 노트북)와 RTX Spark 노트북입니다. RTX 50에서는 현재 DLSS 5를 지원하는 8개 게임 모두에서 쓸 수 있고, RTX Spark는 그중 NBA 2K27, 호그와트 레거시, 워 썬더, 연운(Where Winds Meet) 4개 게임에 대해 NVIDIA가 지원을 확인했습니다.",
   },
   {
     question: "RTX 40 시리즈(4060, 4070, 4080, 4090)는 언제 DLSS 5를 지원하나요?",

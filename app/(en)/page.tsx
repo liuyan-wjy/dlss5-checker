@@ -192,8 +192,8 @@ export default function Home() {
             </p>
             <p>
               DLSS 5 is <strong>available now</strong> in eight games (including NBA 2K27, Hogwarts Legacy,
-              War Thunder, and Where Winds Meet) for RTX 50 desktop and laptop GPUs and RTX Spark
-              laptops. NVIDIA&apos;s launch article says the shipping path runs on a single
+              War Thunder, and Where Winds Meet) for RTX 50 desktop and laptop GPUs. NVIDIA confirms
+              those four for RTX Spark laptops too. NVIDIA&apos;s launch article says the shipping path runs on a single
               supported GPU. RTX 40 is in NVIDIA&apos;s follow-up support plan, but there is no
               public date or player setting for RTX 40 yet. Other announced games should stay
               in an announced or pending state until their own patch notes are public.

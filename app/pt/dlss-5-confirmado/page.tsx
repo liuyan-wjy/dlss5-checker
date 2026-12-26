@@ -221,7 +221,7 @@ export default function PtOQueEDlss5Page() {
         <p className="text-lg leading-relaxed text-foreground/85">
           <strong>DLSS 5 é a tecnologia da NVIDIA que usa inteligência artificial para refazer a luz e os materiais de um
           jogo em tempo real.</strong> As versões anteriores serviam para ganhar FPS. Esta serve para deixar a imagem mais
-          realista, e custa FPS. Funciona em placas RTX 50 e notebooks RTX Spark, em oito jogos.
+          realista, e custa FPS. Funciona em oito jogos nas placas RTX 50; a NVIDIA confirma quatro deles também em notebooks RTX Spark.
         </p>
         <nav aria-label="Nesta página" className="mt-5 flex flex-wrap gap-2 text-sm">
           {[

@@ -124,7 +124,7 @@ const devices: DeviceRow[] = [
   {
     device: "Windows-PC mit RTX 50 / RTX Spark",
     gpu: "NVIDIA GeForce RTX 50 / RTX Spark",
-    local: "Ja, in allen 8 Live-Spielen",
+    local: "RTX 50: ja, in allen 8 Live-Spielen. RTX Spark: von NVIDIA für 4 bestätigt",
     badge: "border-green-500/30 bg-green-500/10 text-green-300",
     route:
       "Offiziellen Game-Ready-Treiber (621.24 WHQL oder neuer) installieren und Neural Rendering direkt im Spielmenü aktivieren.",

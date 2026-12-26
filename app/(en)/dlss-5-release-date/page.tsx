@@ -254,7 +254,7 @@ const faqItems = [
   {
     question: "What changed after the announcement?",
     answer:
-      "DLSS 5 moved from announced to live in eight games: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. RTX 50 desktop and laptop GPUs and RTX Spark are confirmed, RTX 40 is planned without a date, and other announced games still need their own public patch notes.",
+      "DLSS 5 moved from announced to live in eight games: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. All eight run on RTX 50 desktop and laptop GPUs, NVIDIA confirms the first four for RTX Spark, RTX 40 is planned without a date, and other announced games still need their own public patch notes.",
   },
   {
     question: "When do more games get DLSS 5?",

@@ -61,7 +61,7 @@ const evidenceRows: {
   {
     question: "Is DLSS 5 available to players today?",
     currentAnswer:
-      "Yes, in eight games on RTX 50 desktop and laptop GPUs and RTX Spark: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO.",
+      "Yes, in eight games on RTX 50 desktop and laptop GPUs: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. NVIDIA confirms the first four for RTX Spark laptops too.",
     evidence: "NVIDIA DLSS 5 launch article",
     sourceHref: NVIDIA_DLSS5,
     status: "Confirmed",
@@ -91,7 +91,7 @@ const evidenceRows: {
   {
     question: "Are RTX 40 cards available for DLSS 5 now?",
     currentAnswer:
-      "No. NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but there is no public availability date. Every DLSS 5 game update so far lists RTX 50, RTX Spark, and GeForce NOW only.",
+      "No. NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but there is no public availability date. None of the eight live games supports RTX 40. NVIDIA lists RTX 50, RTX Spark, and GeForce NOW for the four games it names.",
     evidence: "NVIDIA community update",
     sourceHref: NVIDIA_RTX40_PLAN,
     status: "Planned",
@@ -177,7 +177,7 @@ const faqItems = [
   {
     question: "What is confirmed about DLSS 5 right now?",
     answer:
-      "DLSS 5 is live in eight games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO) for RTX 50 desktop and laptop GPUs and RTX Spark. NVIDIA describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
+      "DLSS 5 is live in eight games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO) for RTX 50 desktop and laptop GPUs. NVIDIA confirms the first four for RTX Spark laptops too. It describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
   },
   {
     question: "Is RTX 40 confirmed for DLSS 5?",

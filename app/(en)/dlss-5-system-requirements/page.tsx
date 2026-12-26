@@ -36,7 +36,7 @@ const faqItems = [
   {
     question: "What are the DLSS 5 system requirements?",
     answer:
-      "For local play today, DLSS 5 Neural Rendering requires a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of the eight supported games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally or Assetto Corsa EVO), and a recent Game Ready Driver. 621.24 WHQL or newer covers the four games on NVIDIA's list; no minimum is published for the others.",
+      "For local play today, DLSS 5 Neural Rendering requires a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of the eight supported games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally or Assetto Corsa EVO), and a recent Game Ready Driver. 621.24 WHQL or newer covers the four games on NVIDIA's list; no minimum is published for the others. NVIDIA confirms RTX Spark for its four listed games only.",
   },
   {
     question: "How much FPS does DLSS 5 cost?",
@@ -89,7 +89,7 @@ export default function Dlss5SystemRequirementsPage() {
           DLSS 5 System Requirements: What You Need Now
         </h1>
         <p className="text-lg text-muted-foreground mb-8">
-          The short version: you need a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of eight supported games, and Game Ready Driver 621.24 WHQL or newer. RTX 40 is planned, not available yet, and has no date as of December 22, 2026.
+          The short version: you need a GeForce RTX 50 desktop or laptop GPU or an RTX Spark laptop, one of eight supported games, and Game Ready Driver 621.24 WHQL or newer. NVIDIA confirms RTX Spark for four of the eight. RTX 40 is planned, not available yet, and has no date as of December 22, 2026.
         </p>
 
         <section className="mb-10 rounded-lg border border-border p-5">

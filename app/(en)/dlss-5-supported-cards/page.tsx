@@ -51,7 +51,7 @@ const STATUS_COPY: Record<
   confirmed: {
     title: "Confirmed cards",
     label: "Confirmed",
-    note: "RTX 50 desktop and laptop GPUs and RTX Spark laptops support DLSS 5 Neural Rendering in eight live games, including NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, with the compatible game update and driver.",
+    note: "RTX 50 desktop and laptop GPUs support DLSS 5 Neural Rendering in eight live games with the compatible game update and driver. NVIDIA confirms RTX Spark laptops for four of them: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
     className: "border-green-500/30 bg-green-500/5 text-green-300",
   },
   planned: {
@@ -327,8 +327,8 @@ export default function Dlss5SupportedCardsPage() {
             DLSS 5 Supported Cards: Confirmed, Planned, and Unsupported GPUs
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            RTX 50 desktop and laptop GPUs and RTX Spark laptops support DLSS 5 Neural Rendering
-            in eight live games (including NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet).
+            RTX 50 desktop and laptop GPUs support DLSS 5 Neural Rendering in eight live games. NVIDIA confirms
+            RTX Spark laptops for four of them (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet).
             RTX 40 support is planned without a release date. Compare the features your
             card can use now, then follow the{" "}
             <Link href="/dlss-5-download" className="text-blue-400 hover:underline">

@@ -29,7 +29,7 @@ export const faqs: { q: string; a: string; link?: { href: string; text: string }
   },
   {
     q: "Is DLSS 5 available now?",
-    a: "Yes, but only where the game, driver, and GPU path support it. Eight games have it: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO, on RTX 50 desktop and laptop GPUs and RTX Spark laptops. Game Ready Driver 621.24 WHQL or newer covers the four games on NVIDIA's list. Each game has its own switch; in NBA 2K27, use Video Settings > DLSS Neural Rendering and press F9 to compare.",
+    a: "Yes, but only where the game, driver, and GPU path support it. Eight games have it: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO, on RTX 50 desktop and laptop GPUs. NVIDIA confirms the first four for RTX Spark laptops too, and Game Ready Driver 621.24 WHQL or newer covers those four. Each game has its own switch; in NBA 2K27, use Video Settings > DLSS Neural Rendering and press F9 to compare.",
     link: { href: "/dlss-5-download", text: "How to download and enable DLSS 5" },
   },
   {

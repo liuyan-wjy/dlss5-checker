@@ -45,7 +45,7 @@ const faqItems = [
   {
     question: "Does the RTX 3060 support DLSS 5?",
     answer:
-      "No. As of December 22, 2026 the RTX 3060 (8 GB and 12 GB), RTX 3060 Ti and RTX 3060 Laptop GPU have no official DLSS 5 Neural Rendering support. NVIDIA lists RTX 50 GPUs, RTX Spark laptops and GeForce NOW Ultimate for every live DLSS 5 game. The RTX 3060 still supports DLSS Super Resolution, DLAA and Ray Reconstruction.",
+      "No. As of December 22, 2026 the RTX 3060 (8 GB and 12 GB), RTX 3060 Ti and RTX 3060 Laptop GPU have no official DLSS 5 Neural Rendering support. NVIDIA lists RTX 50 GPUs, RTX Spark laptops and GeForce NOW Ultimate for the four DLSS 5 games it names, and none of the other four live games supports RTX 30 either. The RTX 3060 still supports DLSS Super Resolution, DLAA and Ray Reconstruction.",
   },
   {
     question: "Will RTX 30 series ever get DLSS 5?",

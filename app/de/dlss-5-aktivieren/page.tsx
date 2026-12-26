@@ -199,7 +199,7 @@ export default function GermanSetupPage() {
             Für NVIDIA DLSS 5 gibt es keinen separaten Installer und keine APK. Du aktivierst 3D-Guided
             Neural Rendering, indem du auf einer GeForce RTX 50 oder einem RTX-Spark-Laptop den aktuellen
             NVIDIA Game-Ready-Treiber installierst, eines der acht unterstützten Spiele aktualisierst und
-            die Option direkt im Grafikmenü einschaltest.
+            die Option direkt im Grafikmenü einschaltest. Für RTX Spark bestätigt NVIDIA vier der acht Spiele.
           </p>
         </header>
 

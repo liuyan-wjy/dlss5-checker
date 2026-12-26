@@ -124,7 +124,7 @@ const faqs = [
   {
     question: "¿Qué tarjetas gráficas son compatibles con DLSS 5?",
     answer:
-      "A 26 de diciembre de 2026, solo las GeForce RTX 50 (escritorio y portátil, de la RTX 5050 a la RTX 5090) y los portátiles RTX Spark admiten DLSS 5 en local, en los ocho juegos disponibles.",
+      "A 26 de diciembre de 2026, solo las GeForce RTX 50 (escritorio y portátil, de la RTX 5050 a la RTX 5090) y los portátiles RTX Spark admiten DLSS 5 en local. Las RTX 50 funcionan en los ocho juegos disponibles; para RTX Spark, NVIDIA confirma cuatro: NBA 2K27, Hogwarts Legacy, War Thunder y Where Winds Meet.",
   },
   {
     question: "¿Llegará DLSS 5 a las RTX 40?",

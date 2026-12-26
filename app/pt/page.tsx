@@ -187,8 +187,9 @@ export default function PtHome() {
               </p>
               <p>
                 <strong>O que está disponível hoje:</strong> oito jogos já rodam DLSS 5
-                localmente em RTX 50 e notebooks RTX Spark — NBA 2K27, Hogwarts Legacy, War Thunder
-                e Where Winds Meet (com o driver GeForce Game Ready 621.24 WHQL ou posterior). Em
+                localmente em RTX 50. A NVIDIA confirma quatro deles também em notebooks RTX Spark: NBA 2K27,
+                Hogwarts Legacy, War Thunder e Where Winds Meet (com o driver GeForce Game Ready 621.24 WHQL
+                ou posterior). Em
                 GeForce NOW Ultimate, o processamento acontece nas máquinas RTX 5080 da NVIDIA; isso
                 não significa que o seu PC local sem RTX 50 ganhou suporte ao DLSS 5.
               </p>

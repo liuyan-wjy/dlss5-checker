@@ -299,7 +299,7 @@ export default function FrenchSetupGuidePage() {
             <strong>GeForce RTX 50</strong> (ou un PC portable RTX Spark), le pilote{" "}
             <strong>NVIDIA Game Ready 621.24 WHQL</strong> (ou plus récent) via NVIDIA App, et l&apos;un
             des <strong>8 jeux déjà mis à jour</strong> (dont <em>NBA 2K27</em>,{" "}
-            <em>Hogwarts Legacy</em>, <em>War Thunder</em> ou <em>Where Winds Meet</em>).
+            <em>Hogwarts Legacy</em>, <em>War Thunder</em> ou <em>Where Winds Meet</em>). Pour RTX Spark, NVIDIA confirme ces quatre jeux.
           </p>
 
           {/* 3-Fact Summary Strip */}

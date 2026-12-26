@@ -40,7 +40,7 @@ const comparisonRows = [
   {
     angle: "Availability",
     dlss45: "Available now through NVIDIA's current DLSS stack in supported games and app paths.",
-    dlss5: "Available now in eight games on RTX 50 and RTX Spark; other games require their own DLSS 5 update.",
+    dlss5: "Available now in eight games on RTX 50, four of them confirmed for RTX Spark; other games require their own DLSS 5 update.",
   },
   {
     angle: "Supported GPUs",
@@ -86,7 +86,7 @@ const faqItems = [
   {
     question: "Is DLSS 5 available now?",
     answer:
-      "Yes, in eight games: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO, on GeForce RTX 50 desktop and laptop GPUs and RTX Spark. Other games still need their own update.",
+      "Yes, in eight games: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO, on GeForce RTX 50 desktop and laptop GPUs. NVIDIA confirms the first four for RTX Spark too. Other games still need their own update.",
   },
   {
     question: "Should I upgrade from RTX 40 to RTX 50 for DLSS 5?",

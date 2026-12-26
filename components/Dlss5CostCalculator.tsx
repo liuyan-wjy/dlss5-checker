@@ -257,7 +257,7 @@ export default function Dlss5CostCalculator() {
   if (alreadySupported) {
     verdictTitle = "$0 to spend — your RTX 50 or RTX Spark PC already runs DLSS 5";
     verdictBody =
-      "You don't need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and turn on Neural Rendering inside any of the 8 live games (War Thunder and Where Winds Meet are free to play).";
+      "You don't need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and turn on Neural Rendering inside a supported game: all 8 live games on RTX 50, or the 4 NVIDIA confirms on RTX Spark (War Thunder and Where Winds Meet are free to play on both).";
   } else if (requiresFullSystem) {
     verdictTitle = `Stream in the cloud (${formatUsd(cloudTotal)} for ${months} mo) — or budget for an ${laptopTarget.shortName} / full RTX 50 PC`;
     verdictBody =
