@@ -237,6 +237,9 @@ export default function Dlss5AmdPage() {
           support in later drivers. Console players should read{" "}
           <Link href="/dlss-5-ps5" className="text-blue-400 hover:underline">DLSS 5 on PS5 and Xbox</Link>, which also use AMD graphics.
         </p>
+        <p className="mt-3 leading-relaxed text-foreground/80">
+          Deciding between the cloud and a new card? <Link href="/dlss-5-price" className="text-blue-400 hover:underline">See what DLSS 5 costs each way</Link>.
+        </p>
         <UpgradeOptionsCard
           gpu={{ id: "amd-rx-7800-xt", name: "AMD Radeon RX", dlss5_support: "none" }}
           placement="en-amd-guide"

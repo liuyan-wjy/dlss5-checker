@@ -378,6 +378,7 @@ export default function Dlss5MobilePage() {
         <p className="mt-3 leading-relaxed text-foreground/80">
           Using another device? See <Link href="/dlss-5-ps5" className="text-blue-400 hover:underline">DLSS 5 on PS5, Switch 2 and Mac</Link>.
           On a PC, start with the <Link href="/dlss-5-download" className="text-blue-400 hover:underline">official download and setup</Link>.
+          For plan prices, see <Link href="/dlss-5-price" className="text-blue-400 hover:underline">what DLSS 5 costs</Link>.
         </p>
       </section>
 

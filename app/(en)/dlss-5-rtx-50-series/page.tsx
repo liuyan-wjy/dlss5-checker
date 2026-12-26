@@ -386,6 +386,10 @@ export default function Dlss5Rtx50SeriesPage() {
             </div>
           </figure>
 
+          <p className="mb-4 mt-4 leading-relaxed text-foreground/80">
+            Launch prices, VRAM per dollar and laptop options are side by side in our{" "}
+            <Link href="/dlss-5-price" className="text-blue-400 hover:underline">DLSS 5 price guide</Link>.
+          </p>
           <UpgradeOptionsCard
             gpu={{ id: "rtx-5070-ti", name: "NVIDIA GeForce RTX 5070 Ti", dlss5_support: "confirmed" }}
             placement="rtx-50-series-guide"

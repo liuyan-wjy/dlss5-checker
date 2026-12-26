@@ -359,6 +359,8 @@ export default function Dlss5Rtx30SeriesPage() {
             <Link href="/dlss-supported-cards?from=rtx-3080&to=rtx-5070-ti#gpu-compare" className="text-blue-400 hover:underline">RTX 3080 → RTX 5070 Ti</Link>.
             We do not predict frame rates; for measured numbers see the{" "}
             <Link href="/dlss-5-system-requirements#benchmarks" className="text-blue-400 hover:underline">published DLSS 5 tests</Link>.
+            To see when buying a card beats a cloud subscription, use the{" "}
+            <Link href="/dlss-5-price" className="text-blue-400 hover:underline">DLSS 5 cost calculator</Link>.
           </p>
           <UpgradeOptionsCard
             gpu={{ id: "rtx-3060", name: "NVIDIA GeForce RTX 3060", dlss5_support: "unsupported" }}

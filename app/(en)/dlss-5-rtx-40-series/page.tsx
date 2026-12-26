@@ -313,6 +313,9 @@ export default function Dlss5Rtx40SeriesPage() {
               </p>
             </div>
           </div>
+          <p className="mb-4 mt-4 leading-relaxed text-foreground/80">
+            Waiting costs nothing. If you want DLSS 5 sooner, <Link href="/dlss-5-price" className="text-blue-400 hover:underline">compare a month of streaming with the price of an RTX 50 card</Link>.
+          </p>
           <UpgradeOptionsCard
             gpu={{ id: "rtx-4070", name: "NVIDIA GeForce RTX 4070", dlss5_support: "planned" }}
             placement="rtx-40-series-guide"

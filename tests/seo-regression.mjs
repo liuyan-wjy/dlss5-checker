@@ -1150,7 +1150,7 @@ const mobileHtml = readRoute("dlss-5-mobile");
 assert.match(visibleText(mobileHtml), /There is no DLSS 5 app for phones, and any DLSS 5 APK is fake/, "mobile page must answer the APK question first");
 assert.doesNotMatch(mobileHtml, /href="[^"]*\.apk/, "mobile page must never link an APK");
 checkFaq(mobileHtml, "dlss-5-mobile");
-for (const [target, sources] of [["games/war-thunder-dlss-5", ["dlss-5-games", "dlss-5-download", "dlss-5-price", "guides"]], ["dlss-5-mobile", ["dlss-5-download", "dlss-5-ps5", "guides", "games/war-thunder-dlss-5"]]]) {
+for (const [target, sources] of [["games/war-thunder-dlss-5", ["dlss-5-games", "dlss-5-download", "dlss-5-price", "guides"]], ["dlss-5-mobile", ["dlss-5-download", "dlss-5-ps5", "guides", "games/war-thunder-dlss-5"]], ["dlss-5-price", ["dlss-5-rtx-40-series", "dlss-5-rtx-30-series", "dlss-5-rtx-50-series", "dlss-5-amd", "dlss-5-mobile"]]]) {
   for (const source of sources) assert.ok(readRoute(source).includes(`href="/${target}"`), `${source} must link to /${target}`);
 }
 const mfgUnlockerHtml = readRoute("mfg-unlocker");
