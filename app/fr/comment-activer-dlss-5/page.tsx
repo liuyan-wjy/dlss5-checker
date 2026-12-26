@@ -82,7 +82,7 @@ const LIVE_GAMES_FR = [
   },
   {
     game: "War Thunder",
-    href: "/dlss-5-games",
+    href: "/games/war-thunder-dlss-5",
     date: "11–12 nov. 2026 (modèle maj 25 nov.)",
     driver: "621.14 WHQL+",
     menu: "Settings → Graphics → Display → Neural Rendering",
@@ -98,13 +98,40 @@ const LIVE_GAMES_FR = [
     hotkey: "Curseurs en jeu",
     gfn: "Oui (GFN Ultimate)",
   },
+  {
+    game: "Metro 2033 Redux et Last Light Redux",
+    href: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html",
+    date: "22 oct. 2026",
+    driver: "Minimum non publié",
+    menu: "Paramètres vidéo : upscaler sur DLSS, puis activer DLSS-NR",
+    hotkey: "–",
+    gfn: "Non confirmé",
+  },
+  {
+    game: "Assetto Corsa Rally",
+    href: "https://framesgames.com/dlss-5-assetto-corsa-rally/",
+    date: "19 nov. 2026",
+    driver: "Minimum non publié",
+    menu: "Paramètres graphiques ; le studio n'indique pas le menu exact",
+    hotkey: "–",
+    gfn: "Non confirmé",
+  },
+  {
+    game: "Assetto Corsa EVO",
+    href: "https://framesgames.com/dlss-5-assetto-corsa-evo/",
+    date: "9 déc. 2026",
+    driver: "Minimum non publié",
+    menu: "Paramètres graphiques → section Neural Rendering (7 réglages)",
+    hotkey: "–",
+    gfn: "Oui selon Notebookcheck",
+  },
 ];
 
 const TROUBLESHOOTING_FR = [
   {
     symptom: "L'option « Neural Rendering » n'apparaît pas du tout",
-    cause: "L'un des 3 maillons officiels manque : carte non RTX 50 / RTX Spark, jeu non patché, ou titre absent des 4 jeux live.",
-    fix: "Vérifiez d'abord que le jeu figure bien dans le tableau ci-dessus, que son téléchargement Steam / Epic est terminé, et que votre pilote respecte le minimum requis par le jeu (616.64+, 621.14+ ou 621.24 WHQL+ recommandé pour couvrir les 4 jeux live).",
+    cause: "L'un des 3 maillons officiels manque : carte non RTX 50 / RTX Spark, jeu non patché, ou titre absent des 8 jeux live.",
+    fix: "Vérifiez d'abord que le jeu figure bien dans le tableau ci-dessus, que son téléchargement Steam / Epic est terminé, et que votre pilote respecte le minimum requis par le jeu (616.64+, 621.14+ ou 621.24 WHQL+ recommandé pour couvrir les 4 jeux de la liste NVIDIA).",
   },
   {
     symptom: "Le bouton est présent mais grisé sur une RTX 50",
@@ -137,7 +164,7 @@ const FAQ_FR = [
   {
     question: "Où télécharger DLSS 5 officiellement sur PC ?",
     answer:
-      "Il n'existe aucun installateur séparé à télécharger pour DLSS 5. Vous l'obtenez uniquement en installant le pilote officiel NVIDIA Game Ready requis par le jeu (621.24 WHQL ou plus récent recommandé pour couvrir les 4 jeux) via NVIDIA App ou nvidia.fr, puis en mettant à jour un titre compatible (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet).",
+      "Il n'existe aucun installateur séparé à télécharger pour DLSS 5. Vous l'obtenez uniquement en installant le pilote officiel NVIDIA Game Ready requis par le jeu (621.24 WHQL ou plus récent recommandé pour couvrir les 4 jeux de la liste NVIDIA) via NVIDIA App ou nvidia.fr, puis en mettant à jour un titre compatible (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet).",
   },
   {
     question: "Comment activer DLSS 5 dans un jeu compatible ?",
@@ -147,7 +174,7 @@ const FAQ_FR = [
   {
     question: "Quel pilote NVIDIA faut-il pour tous les jeux DLSS 5 ?",
     answer:
-      "Le pilote Game Ready 621.24 WHQL (ou plus récent, comme le 621.47 WHQL du 1er décembre 2026) couvre l'ensemble des 4 jeux DLSS 5 disponibles. NBA 2K27 demande au minimum le 616.64 WHQL, tandis que Hogwarts Legacy et War Thunder demandent au minimum le 621.14 WHQL.",
+      "Le pilote Game Ready 621.24 WHQL (ou plus récent, comme le 621.47 WHQL du 1er décembre 2026) couvre les 4 jeux de la liste NVIDIA. Pour Metro Redux, Assetto Corsa Rally et Assetto Corsa EVO, aucun minimum n'est publié : prenez le plus récent. NBA 2K27 demande au minimum le 616.64 WHQL, tandis que Hogwarts Legacy et War Thunder demandent au minimum le 621.14 WHQL.",
   },
   {
     question: "Existe-t-il un DLSS 5 APK pour Android ou un téléchargement pour PS5 et Mac ?",
@@ -271,7 +298,7 @@ export default function FrenchSetupGuidePage() {
             Pour l&apos;activer sur votre PC Windows, il vous faut simplement trois choses : une carte{" "}
             <strong>GeForce RTX 50</strong> (ou un PC portable RTX Spark), le pilote{" "}
             <strong>NVIDIA Game Ready 621.24 WHQL</strong> (ou plus récent) via NVIDIA App, et l&apos;un
-            des <strong>4 jeux déjà mis à jour</strong> (<em>NBA 2K27</em>,{" "}
+            des <strong>8 jeux déjà mis à jour</strong> (dont <em>NBA 2K27</em>,{" "}
             <em>Hogwarts Legacy</em>, <em>War Thunder</em> ou <em>Where Winds Meet</em>).
           </p>
 
@@ -305,7 +332,7 @@ export default function FrenchSetupGuidePage() {
             {[
               { href: "#assistant", label: "Assistant" },
               { href: "#chaine-officielle", label: "Officiel vs pièges" },
-              { href: "#jeux-menus", label: "4 jeux & menus" },
+              { href: "#jeux-menus", label: "8 jeux & menus" },
               { href: "#depannage", label: "Dépannage" },
               { href: "#faux-fichiers", label: "Risques mods" },
               { href: "#alternatives", label: "Sans RTX 50" },
@@ -376,7 +403,7 @@ export default function FrenchSetupGuidePage() {
               <rect x="484" y="34" width="188" height="78" rx="10" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.55)" strokeWidth="1.2" />
               <text x="498" y="57" fill="#a7f3d0" fontSize="12" fontWeight="700">Étape 3 · En jeu</text>
               <text x="498" y="76" fill="#f8fafc" fontSize="13" fontWeight="700">Menu Neural Rendering</text>
-              <text x="498" y="95" fill="rgba(255,255,255,0.75)" fontSize="12">4 jeux (F9 / Shift+Alt+B)</text>
+              <text x="498" y="95" fill="rgba(255,255,255,0.75)" fontSize="12">8 jeux (F9 / Shift+Alt+B)</text>
 
               {/* Divider */}
               <line x1="8" y1="136" x2="672" y2="136" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
@@ -414,7 +441,7 @@ export default function FrenchSetupGuidePage() {
               <div className="rounded-xl border border-emerald-500/50 bg-emerald-500/15 p-3">
                 <p className="text-xs font-bold text-emerald-200">Étape 3 · En jeu</p>
                 <p className="text-sm font-bold text-foreground">Menu Neural Rendering</p>
-                <p className="text-xs text-muted-foreground">4 jeux live (raccourcis F9 / Shift+Alt+B)</p>
+                <p className="text-xs text-muted-foreground">8 jeux live (raccourcis F9 / Shift+Alt+B)</p>
               </div>
               <div className="mt-3 border-t border-white/10 pt-3 space-y-2">
                 <p className="text-xs font-bold text-red-300">
@@ -455,14 +482,14 @@ export default function FrenchSetupGuidePage() {
           </figure>
         </section>
 
-        {/* Section: 4 Live Games Exact Menu Paths */}
+        {/* Section: 8 Live Games Exact Menu Paths */}
         <section id="jeux-menus" className="my-12">
           <h2 className="text-2xl font-bold tracking-[-0.012em] text-foreground">
-            Les 4 jeux compatibles DLSS 5 : pilote, menu exact et raccourci
+            Les 8 jeux compatibles DLSS 5 : pilote, menu exact et raccourci
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
             Mettre le pilote à jour ne suffit pas si le jeu lui-même ne gère pas encore DLSS 5. Au{" "}
-            {CHECKED_LABEL}, quatre jeux PC l&apos;intègrent — dont{" "}
+            {CHECKED_LABEL}, huit jeux PC l&apos;intègrent — dont{" "}
             <strong>deux gratuits (Free-to-Play)</strong> pour tester sans rien payer :{" "}
             <em>War Thunder</em> et <em>Where Winds Meet</em>.
           </p>
@@ -616,7 +643,7 @@ export default function FrenchSetupGuidePage() {
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
             Avec une RTX 40 (support prévu sans date), une RTX 30/20, une carte AMD ou un Mac,{" "}
             <strong>GeForce NOW Ultimate (21,99 €/mois en France et en Europe)</strong> vous laisse
-            lancer les 4 jeux live (<em>NBA 2K27</em>, <em>Hogwarts Legacy</em>, <em>War Thunder</em> et{" "}
+            lancer 4 jeux DLSS 5 confirmés (<em>NBA 2K27</em>, <em>Hogwarts Legacy</em>, <em>War Thunder</em> et{" "}
             <em>Where Winds Meet</em>) sur des
             serveurs européens RTX 5080 (forfait mensuel limité à 100 heures/mois). Sur console (PS5,
             Xbox, Switch 2), il faut utiliser un autre écran compatible avec votre version PC du jeu. Si

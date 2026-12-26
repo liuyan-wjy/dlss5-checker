@@ -43,7 +43,7 @@ const comparisonRows = [
   {
     angle: "Disponibilidade",
     dlss45: "Disponível em jogos compatíveis hoje.",
-    dlss5: "Disponível desde 4 de setembro de 2026 no Brasil, hoje em quatro jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet.",
+    dlss5: "Disponível desde 4 de setembro de 2026 no Brasil, hoje em oito jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally e Assetto Corsa EVO.",
   },
   {
     angle: "O que o jogador percebe",
@@ -66,7 +66,7 @@ const faqItems = [
   {
     question: "DLSS 4.5 já está disponível?",
     answer:
-      "Sim. DLSS 4.5 segue disponível em jogos e perfis compatíveis, enquanto o DLSS 5 está em quatro jogos na RTX 50. São camadas diferentes.",
+      "Sim. DLSS 4.5 segue disponível em jogos e perfis compatíveis, enquanto o DLSS 5 está em oito jogos na RTX 50. São camadas diferentes.",
   },
   {
     question: "Vale comprar RTX 50 só por causa do DLSS 5?",
@@ -124,7 +124,7 @@ export default function PtDlss5VsDlss45Page() {
           <p className="text-foreground/80 leading-relaxed">
             Não. DLSS 4.5 melhora a pilha atual de upscaling e geração de quadros. DLSS 5
             adiciona uma camada de Neural Rendering para iluminação e materiais. Hoje ele
-            está confirmado localmente na Série RTX 50, em NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet; RTX 40 está planejada para depois, sem data pública.
+            está confirmado localmente na Série RTX 50, em oito jogos, entre eles NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet; RTX 40 está planejada para depois, sem data pública.
           </p>
         </section>
 

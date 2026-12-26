@@ -86,7 +86,7 @@ const boundaryRows = [
   {
     label: "Not a final GPU matrix",
     detail:
-      "The technical explanation does not replace a support table. RTX 50 is supported in four live games; RTX 40 is planned but not available yet.",
+      "The technical explanation does not replace a support table. RTX 50 is supported in eight live games; RTX 40 is planned but not available yet.",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function Dlss5NeuralRenderingPage() {
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             DLSS 5 Neural Rendering changes lighting and materials using the game&apos;s
-            rendered frame and motion data. It runs in four games on RTX 50 desktop and laptop GPUs and RTX Spark laptops, alongside separate options for upscaling and
+            rendered frame and motion data. It runs in eight games on RTX 50 desktop and laptop GPUs and RTX Spark laptops, alongside separate options for upscaling and
             frame generation. A faster, smaller model replaced the launch version in October.
           </p>
         </header>

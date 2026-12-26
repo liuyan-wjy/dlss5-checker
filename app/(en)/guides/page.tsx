@@ -228,7 +228,7 @@ export default function GuidesPage() {
           available on your GPU.
         </p>
         <p className="leading-relaxed text-foreground/80">
-          DLSS 5 is available in four games on RTX 50 desktop and laptop GPUs and RTX Spark.
+          DLSS 5 is available in eight games on RTX 50 desktop and laptop GPUs and RTX Spark.
           Start with the setup guide if you want to turn it on, or check the hardware
           and games lists before upgrading. Announced games are listed separately
           from games you can play with Neural Rendering today.

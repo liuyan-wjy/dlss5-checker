@@ -73,7 +73,7 @@ const faqItems = [
   {
     question: "Can I use DLSS 5 on a Mac, phone or Steam Deck?",
     answer:
-      "Not locally, but you can stream it. GeForce NOW Ultimate runs all four DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) on NVIDIA RTX 5080 cloud servers with Neural Rendering and streams the picture to Macs, Android phones, iPhones, iPads, Steam Deck and other handhelds.",
+      "Not locally, but you can stream it. GeForce NOW Ultimate runs four DLSS 5 games that NVIDIA has confirmed (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) on NVIDIA RTX 5080 cloud servers with Neural Rendering and streams the picture to Macs, Android phones, iPhones, iPads, Steam Deck and other handhelds.",
   },
   {
     question: "Is there a DLSS 5 APK for Android?",

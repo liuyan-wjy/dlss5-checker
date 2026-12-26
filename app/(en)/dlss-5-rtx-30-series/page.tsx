@@ -155,7 +155,7 @@ export default function Dlss5Rtx30SeriesPage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="mb-2 font-bold">See DLSS 5 anyway</h2>
             <p className="text-sm leading-relaxed text-foreground/80">
-              GeForce NOW Ultimate streams all four DLSS 5 games with Neural Rendering from cloud RTX 5080s.
+              GeForce NOW Ultimate streams the four DLSS 5 games NVIDIA lists with Neural Rendering from cloud RTX 5080s.
             </p>
           </div>
         </section>
@@ -315,7 +315,7 @@ export default function Dlss5Rtx30SeriesPage() {
         <section className="mb-10 space-y-4 leading-relaxed text-foreground/80">
           <h2 className="text-2xl font-bold text-foreground">Should you upgrade from RTX 30 for DLSS 5?</h2>
           <p>
-            Only four games have DLSS 5 as of December 22, 2026: NBA 2K27, Hogwarts Legacy, War Thunder and Where
+            Only eight games have DLSS 5 as of December 26, 2026, among them NBA 2K27, Hogwarts Legacy, War Thunder and Where
             Winds Meet. If none of these is a game you play, DLSS 5 alone is a weak reason to buy a
             card. An upgrade makes more sense when you also want what RTX 40 and RTX 50 already offer: Frame
             Generation, Multi Frame Generation and more VRAM for current games (see our{" "}

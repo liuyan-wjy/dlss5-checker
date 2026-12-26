@@ -9,8 +9,8 @@ const PAGE_URL = "https://www.dlss5.net/de/dlss-5-release";
 const TITLE = "DLSS 5 Release: Datum, Spiele-Termine & RTX-40-Stand";
 const DESCRIPTION =
   "DLSS 5 Release war am 3./4. September 2026 für RTX 50. Alle 4 Live-Spiele, Treiber-Termine, Zeitplan 2026 und aktueller Stand zum RTX-40-Release im Blick.";
-const CHECKED = "2026-12-10";
-const CHECKED_LABEL = "10. Dezember 2026";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "26. Dezember 2026";
 
 const SOURCES = {
   nvidiaDlss: "https://www.nvidia.com/de-de/geforce/technologies/dlss/",
@@ -138,7 +138,7 @@ const gpuDates = [
     gpu: "GeForce RTX 50 (Desktop & Laptop)",
     date: "Seit 3./4. Sept. 2026 live",
     badge: "border-green-500/30 bg-green-500/10 text-green-300",
-    note: "Sofort verfügbar in allen vier offiziellen DLSS-5-Spielen (von RTX 5050 bis RTX 5090).",
+    note: "Sofort verfügbar in allen acht DLSS-5-Spielen (von RTX 5050 bis RTX 5090).",
   },
   {
     gpu: "RTX Spark Notebooks",
@@ -258,7 +258,7 @@ const faqItems = [
   {
     question: "Kann ich DLSS 5 jetzt schon herunterladen?",
     answer:
-      "Einen eigenständigen DLSS-5-Installer gibt es nicht. Du brauchst eine unterstützte RTX-50- oder RTX-Spark-GPU, den aktuellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für alle vier Spiele; NVIDIA führt für 621.47 WHQL Windows 10 64-Bit und Windows 11) sowie den offiziellen Patch des jeweiligen Spiels.",
+      "Einen eigenständigen DLSS-5-Installer gibt es nicht. Du brauchst eine unterstützte RTX-50- oder RTX-Spark-GPU, den aktuellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für die vier Spiele auf NVIDIAs Liste; NVIDIA führt für 621.47 WHQL Windows 10 64-Bit und Windows 11) sowie den offiziellen Patch des jeweiligen Spiels.",
   },
   {
     question: "Wann erscheint DLSS 5 für RTX-40-Grafikkarten?",
@@ -273,7 +273,7 @@ const faqItems = [
   {
     question: "Welche Spiele unterstützen DLSS 5 bereits heute?",
     answer:
-      "Vier PC-Spiele bieten DLSS 5 Neural Rendering offiziell im Spielmenü: NBA 2K27 (seit 3./4. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 12. November) und Where Winds Meet (seit 23./24. November 2026).",
+      "Acht PC-Spiele bieten DLSS 5 Neural Rendering im Spielmenü: NBA 2K27 (seit 3./4. September), Metro 2033 Redux und Metro: Last Light Redux (seit 22. Oktober), Hogwarts Legacy (seit 5. November), War Thunder (seit 12. November), Assetto Corsa Rally (seit 19. November), Where Winds Meet (seit 23./24. November) und Assetto Corsa EVO (seit 9. Dezember 2026).",
   },
   {
     question: "Kommt DLSS 5 für RTX 30, AMD Radeon oder PS5 später nach?",
@@ -304,7 +304,7 @@ export default function GermanDlss5ReleasePage() {
         "@id": PAGE_URL,
       },
       inLanguage: "de",
-      datePublished: CHECKED,
+      datePublished: "2026-12-10",
       dateModified: CHECKED,
       image: OG_IMAGE_DE.url,
       author: {
@@ -393,7 +393,7 @@ export default function GermanDlss5ReleasePage() {
             Kurzantwort: <strong className="text-foreground">DLSS 5 ist bereits erschienen.</strong> Der
             offizielle Start war am <strong className="text-foreground">3. September 2026</strong>{" "}
             (in Deutschland am <strong className="text-foreground">4. September 2026 um 6:00 Uhr MESZ</strong>)
-            mit <em>NBA 2K27</em> auf GeForce RTX 50. Seit November laufen vier bestätigte Spiele live –
+            mit <em>NBA 2K27</em> auf GeForce RTX 50. Inzwischen ist es in acht Spielen verfügbar –
             für die <strong className="text-foreground">RTX-40-Serie</strong> steht ein konkretes Datum
             jedoch weiterhin aus.
           </p>
@@ -408,10 +408,11 @@ export default function GermanDlss5ReleasePage() {
             </p>
           </div>
           <div className="rounded-xl border border-border bg-card/40 p-5">
-            <h2 className="mb-2 font-bold text-foreground">Jetzt live (4 Spiele)</h2>
+            <h2 className="mb-2 font-bold text-foreground">Jetzt live (8 Spiele)</h2>
             <p className="text-sm leading-relaxed text-foreground/80">
               NBA 2K27 (3./4. Sept.), Hogwarts Legacy (5. Nov.), War Thunder (12. Nov.) und Where
-              Winds Meet (23./24. Nov.) auf RTX 50 und RTX Spark.
+              Winds Meet (23./24. Nov.). Dazu kommen zwei Metro-Redux-Spiele, Assetto Corsa Rally und
+              Assetto Corsa EVO.
             </p>
           </div>
           <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 p-5">

@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 
 const steps = [
   { n: "1", title: "Grafikkarte prüfen", desc: "Lokal erforderlich: GeForce RTX 50 (Desktop oder Laptop) oder ein RTX-Spark-Notebook." },
-  { n: "2", title: "Treiber aktualisieren", desc: "Offiziellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für alle vier Live-Spiele) über die NVIDIA App oder nvidia.de installieren." },
+  { n: "2", title: "Treiber aktualisieren", desc: "Offiziellen NVIDIA Game-Ready-Treiber (mindestens 621.24 WHQL für die vier Spiele auf NVIDIAs Liste) über die NVIDIA App oder nvidia.de installieren." },
   { n: "3", title: "Spiel-Update laden", desc: "Das Spiel über Steam, Epic Games oder den offiziellen Launcher auf den aktuellen Patch bringen." },
   { n: "4", title: "Im Spiel einschalten", desc: "DLSS 5 Neural Rendering wird direkt im Grafikmenü des jeweiligen Spiels aktiviert, nicht über einen globalen Schalter." },
 ];
@@ -97,7 +97,7 @@ const faqs = [
   {
     question: "Welchen NVIDIA-Treiber brauche ich für DLSS 5?",
     answer:
-      "Mit dem Game-Ready-Treiber 621.24 WHQL (oder neuer) deckst du alle vier aktuellen DLSS-5-Spiele ab: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet. NVIDIA führt für den Game-Ready-Treiber 621.47 WHQL (1. Dezember 2026) Windows 10 64-Bit und Windows 11; ob ein Spiel DLSS 5 unter Windows 10 unterstützt, hängt zusätzlich von dessen eigenen Systemanforderungen ab.",
+      "Mit dem Game-Ready-Treiber 621.24 WHQL (oder neuer) deckst du die vier Spiele auf NVIDIAs Liste ab: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet. NVIDIA führt für den Game-Ready-Treiber 621.47 WHQL (1. Dezember 2026) Windows 10 64-Bit und Windows 11; ob ein Spiel DLSS 5 unter Windows 10 unterstützt, hängt zusätzlich von dessen eigenen Systemanforderungen ab.",
   },
   {
     question: "Gibt es eine DLSS-5-APK für Android oder einen Download für PS5 und Mac?",
@@ -198,7 +198,7 @@ export default function GermanSetupPage() {
           <p className="text-lg leading-relaxed text-muted-foreground">
             Für NVIDIA DLSS 5 gibt es keinen separaten Installer und keine APK. Du aktivierst 3D-Guided
             Neural Rendering, indem du auf einer GeForce RTX 50 oder einem RTX-Spark-Laptop den aktuellen
-            NVIDIA Game-Ready-Treiber installierst, eines der vier unterstützten Spiele aktualisierst und
+            NVIDIA Game-Ready-Treiber installierst, eines der acht unterstützten Spiele aktualisierst und
             die Option direkt im Grafikmenü einschaltest.
           </p>
         </header>

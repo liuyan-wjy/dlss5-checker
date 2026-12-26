@@ -9,8 +9,8 @@ const PAGE_URL = "https://www.dlss5.net/fr/dlss-5-cartes-compatibles";
 const TITLE = "DLSS 5 : quelles cartes graphiques sont compatibles ? [2026]";
 const DESCRIPTION =
   "Liste complète des cartes compatibles DLSS 5 : RTX 50 et RTX Spark confirmées, RTX 40 prévue sans date, RTX 30/20 non prises en charge. Sources NVIDIA officielles.";
-const CHECKED = "2026-11-24";
-const CHECKED_LABEL = "24 novembre 2026";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "26 décembre 2026";
 
 const SOURCES = {
   nvidiaFr: "https://www.nvidia.com/fr-fr/geforce/technologies/dlss/",
@@ -132,12 +132,12 @@ const faqs = [
   {
     question: "Quelles cartes graphiques sont compatibles avec DLSS 5 aujourd'hui ?",
     answer:
-      "Au 24 novembre 2026, seules les cartes GeForce RTX 50 (bureau et PC portable, de la RTX 5050 à la RTX 5090) et les ordinateurs portables RTX Spark prennent en charge DLSS 5 en local dans les quatre jeux disponibles.",
+      "Au 26 décembre 2026, seules les cartes GeForce RTX 50 (bureau et PC portable, de la RTX 5050 à la RTX 5090) et les ordinateurs portables RTX Spark prennent en charge DLSS 5 en local dans les huit jeux disponibles.",
   },
   {
     question: "DLSS 5 va-t-il arriver sur la série RTX 40 ?",
     answer:
-      "Oui, NVIDIA indique que le support des cartes GeForce RTX 40 est prévu après les travaux d'optimisation sur RTX 50, mais aucune date officielle n'a encore été annoncée. Les quatre jeux DLSS 5 actuels n'incluent pas encore les RTX 40.",
+      "Oui, NVIDIA indique que le support des cartes GeForce RTX 40 est prévu après les travaux d'optimisation sur RTX 50, mais aucune date officielle n'a encore été annoncée. Les huit jeux DLSS 5 actuels n'incluent pas encore les RTX 40.",
   },
   {
     question: "Ma RTX 3060 ou RTX 3080 peut-elle faire tourner DLSS 5 ?",
@@ -152,7 +152,7 @@ const faqs = [
   {
     question: "Quels jeux proposent déjà DLSS 5 en novembre 2026 ?",
     answer:
-      "Quatre jeux PC intègrent DLSS 5 en live : NBA 2K27 (depuis le 3 septembre), Hogwarts Legacy (depuis le 5 novembre), War Thunder (depuis le 12 novembre) et Where Winds Meet (depuis le 23/24 novembre, avec le pilote 621.24 WHQL). Les autres titres cités par NVIDIA restent annoncés sans patch disponible.",
+      "Huit jeux PC intègrent déjà DLSS 5 : NBA 2K27 (depuis le 3 septembre), Metro 2033 Redux et Metro: Last Light Redux (22 octobre), Hogwarts Legacy (5 novembre), War Thunder (12 novembre), Assetto Corsa Rally (19 novembre), Where Winds Meet (23/24 novembre, avec le pilote 621.24 WHQL) et Assetto Corsa EVO (9 décembre). Les autres titres cités par NVIDIA restent annoncés sans patch disponible.",
   },
   {
     question: "Existe-t-il un installateur ou un mod officiel pour activer DLSS 5 partout ?",
@@ -190,7 +190,7 @@ export default function FrenchSupportedCardsPage() {
       headline: TITLE,
       description: DESCRIPTION,
       inLanguage: "fr",
-      datePublished: CHECKED,
+      datePublished: "2026-11-24",
       dateModified: CHECKED,
       mainEntityOfPage: PAGE_URL,
       author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
@@ -298,7 +298,7 @@ export default function FrenchSupportedCardsPage() {
             <p className="leading-relaxed text-foreground/85">
               Posséder une RTX 50 ne suffit pas à activer DLSS 5 dans toute votre bibliothèque : le jeu doit avoir
               reçu son patch officiel et votre PC doit disposer d&apos;un pilote NVIDIA Game Ready récent
-              (<strong>621.24 WHQL</strong> ou plus récent pour couvrir l&apos;ensemble des quatre jeux actifs). NVIDIA
+              (<strong>621.24 WHQL</strong> ou plus récent pour couvrir les quatre jeux de la liste NVIDIA). NVIDIA
               indique Windows 10 64 bits et Windows 11 pour le pilote 621.47 WHQL (1er décembre 2026), mais chaque
               jeu garde ses propres exigences Windows.
             </p>
@@ -397,7 +397,7 @@ export default function FrenchSupportedCardsPage() {
             </Link>
             <Link href="/dlss-5-games" lang="en" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">Liste complète des jeux DLSS 5 (anglais)</div>
-              <p className="text-sm text-muted-foreground">Suivez les 4 jeux actifs et les titres annoncés par NVIDIA.</p>
+              <p className="text-sm text-muted-foreground">Suivez les 8 jeux actifs et les titres annoncés par NVIDIA.</p>
             </Link>
           </section>
 

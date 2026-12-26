@@ -29,12 +29,12 @@ export const faqs: { q: string; a: string; link?: { href: string; text: string }
   },
   {
     q: "Is DLSS 5 available now?",
-    a: "Yes, but only where the game, driver, and GPU path support it. Four games have it: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, on RTX 50 desktop and laptop GPUs and RTX Spark laptops. Game Ready Driver 621.24 WHQL or newer covers all four. Each game has its own switch; in NBA 2K27, use Video Settings > DLSS Neural Rendering and press F9 to compare.",
+    a: "Yes, but only where the game, driver, and GPU path support it. Eight games have it: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO, on RTX 50 desktop and laptop GPUs and RTX Spark laptops. Game Ready Driver 621.24 WHQL or newer covers the four games on NVIDIA's list. Each game has its own switch; in NBA 2K27, use Video Settings > DLSS Neural Rendering and press F9 to compare.",
     link: { href: "/dlss-5-download", text: "How to download and enable DLSS 5" },
   },
   {
     q: "What games will support DLSS 5?",
-    a: "NBA 2K27, Hogwarts Legacy (since November 5, 2026), War Thunder (since November 12) and Where Winds Meet (since November 23) support DLSS 5 now. Others, including Starfield, Resident Evil Requiem and Atomic Heart: The CUBE, are announced without a date.",
+    a: "Eight games support DLSS 5 now: NBA 2K27, Hogwarts Legacy (since November 5, 2026), War Thunder (since November 12), Where Winds Meet (since November 23), Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. Others, including Starfield, Resident Evil Requiem and Atomic Heart: The CUBE, are announced without a date.",
     link: { href: "/dlss-5-games", text: "DLSS 5 games list and release dates" },
   },
   {

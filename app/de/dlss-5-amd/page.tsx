@@ -64,7 +64,7 @@ const accessRoutes = [
     status: "Volle Unterstützung",
     badge: "border-green-500/30 bg-green-500/10 text-green-300",
     detail:
-      "Entscheidend ist allein die Grafikkarte. Ein System mit Ryzen-Prozessor und GeForce RTX 50 unterstützt alle vier Live-Spiele ohne Einschränkung.",
+      "Entscheidend ist allein die Grafikkarte. Ein System mit Ryzen-Prozessor und GeForce RTX 50 unterstützt alle acht Live-Spiele ohne Einschränkung.",
   },
   {
     route: "GeForce NOW Ultimate (EU/DE)",
@@ -100,12 +100,12 @@ const compareRows = [
   },
   {
     aspect: "Aktivierung",
-    dlss5: "Direkt im Grafikmenü der vier unterstützten Spiele (kein globaler Schalter)",
+    dlss5: "Direkt im Grafikmenü der acht unterstützten Spiele (kein globaler Schalter)",
     fsr: "Im Spielmenü oder per Treiber-Option (z. B. AFMF in AMD Software: Adrenalin Edition)",
   },
   {
     aspect: "Verfügbare Spiele",
-    dlss5: "Aktuell 4 Live-Spiele: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet",
+    dlss5: "Aktuell 8 Live-Spiele, darunter NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet",
     fsr: "Hunderte Spiele mit FSR 2/3, wachsende Auswahl mit FSR 4 / Redstone",
   },
 ];
@@ -380,7 +380,7 @@ export default function GermanAmdPage() {
                     <th scope="row" className="py-2.5 pr-3 font-medium">
                       3D-Guided Neural Rendering
                     </th>
-                    <td className="px-3 py-2.5 text-green-300">DLSS 5 (Live in 4 Spielen)</td>
+                    <td className="px-3 py-2.5 text-green-300">DLSS 5 (Live in 8 Spielen)</td>
                     <td className="px-3 py-2.5 text-red-300">Kein offizielles Gegenstück</td>
                     <td className="px-3 py-2.5 text-red-300">Nicht verfügbar</td>
                   </tr>
@@ -631,7 +631,7 @@ export default function GermanAmdPage() {
           >
             <div className="mb-1 font-semibold">DLSS-5-Spiele-Liste (2026)</div>
             <p className="text-sm text-muted-foreground">
-              Alle 4 spielbaren Live-Titel und die Liste angekündigter Patches.
+              Alle 8 spielbaren Live-Titel und die Liste angekündigter Patches.
             </p>
           </Link>
           <Link
@@ -658,7 +658,7 @@ export default function GermanAmdPage() {
           >
             <div className="mb-1 font-semibold">DLSS 5 Release &amp; Zeitplan (2026)</div>
             <p className="text-sm text-muted-foreground">
-              Offizieller Starttermin, alle 4 Live-Spiele und aktueller Stand zur RTX-40-Serie.
+              Offizieller Starttermin, alle 8 Live-Spiele und aktueller Stand zur RTX-40-Serie.
             </p>
           </Link>
           <Link

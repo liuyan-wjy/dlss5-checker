@@ -124,7 +124,7 @@ const devices: DeviceRow[] = [
   {
     device: "Windows-PC mit RTX 50 / RTX Spark",
     gpu: "NVIDIA GeForce RTX 50 / RTX Spark",
-    local: "Ja, in allen 4 Live-Spielen",
+    local: "Ja, in allen 8 Live-Spielen",
     badge: "border-green-500/30 bg-green-500/10 text-green-300",
     route:
       "Offiziellen Game-Ready-Treiber (621.24 WHQL oder neuer) installieren und Neural Rendering direkt im Spielmenü aktivieren.",
@@ -152,7 +152,7 @@ const compareRows = [
   },
   {
     feature: "DLSS 5 Neural Rendering?",
-    dlss5: "Ja (live in NBA 2K27, Hogwarts Legacy, War Thunder & Where Winds Meet)",
+    dlss5: "Ja (live in 8 Spielen, z. B. NBA 2K27 und Hogwarts Legacy)",
     pssr: "Nein – andere Hardware-Architektur und eigenes Sony-Verfahren",
     switch2: "Nein – weder von Nintendo noch von NVIDIA angekündigt",
   },
@@ -408,7 +408,7 @@ export default function GermanDlss5Ps5Page() {
             Auch wenn Spiele wie <em>NBA 2K27</em> oder <em>Hogwarts Legacy</em> für PS5 erscheinen,
             fehlt die Neural-Rendering-Option in der Konsolenfassung vollständig. Sie existiert
             ausschließlich in den PC-Versionen mit RTX-50-Hardware oder über GeForce NOW Ultimate.
-            Alle vier bestätigten Live-Titel stehen in unserer{" "}
+            Alle acht Live-Titel stehen in unserer{" "}
             <Link href="/de/dlss-5-spiele" className="text-blue-400 hover:underline">
               deutschen DLSS-5-Spiele-Liste
             </Link>

@@ -50,7 +50,7 @@ const pluginRows = [
   },
   {
     item: "DLSS 5 integration",
-    currentStatus: "Live in four games; UE developer package details still separate",
+    currentStatus: "Live in eight games; UE developer package details still separate",
     developerMeaning: "Do not infer a downloadable DLSS 5 UE plugin solely from a game launch.",
   },
 ];
@@ -74,7 +74,7 @@ const faqItems = [
   {
     question: "What is the DLSS 5 Unreal Engine status now?",
     answer:
-      "DLSS 5 is live for players in four games, but NVIDIA's public developer page currently documents the official DLSS 4.5 Unreal Engine plugin. Treat public UE integration details as separate from one game's player launch.",
+      "DLSS 5 is live for players in eight games, but NVIDIA's public developer page currently documents the official DLSS 4.5 Unreal Engine plugin. Treat public UE integration details as separate from one game's player launch.",
   },
   {
     question: "What does the current Unreal Engine plugin include?",
@@ -150,7 +150,7 @@ export default function Dlss5UnrealEnginePage() {
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
             This DLSS 5 Unreal Engine status page keeps the current official 4.5 plugin
-            separate from the player launches. DLSS 5 is live in four games, but
+            separate from the player launches. DLSS 5 is live in eight games, but
             developers still need public UE-specific documentation before treating a plugin
             package as confirmed.
           </p>
@@ -176,7 +176,7 @@ export default function Dlss5UnrealEnginePage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="font-bold mb-2">Cautious wording</h2>
             <p className="text-sm text-foreground/80 leading-relaxed">
-              Say &quot;current plugin support&quot; for 4.5 features and &quot;available in four games&quot; for players. Do not merge those into a UE plugin claim.
+              Say &quot;current plugin support&quot; for 4.5 features and &quot;available in eight games&quot; for players. Do not merge those into a UE plugin claim.
             </p>
           </div>
         </section>
@@ -307,7 +307,7 @@ export default function Dlss5UnrealEnginePage() {
           >
             <div className="font-semibold mb-1">DLSS 5 games</div>
             <p className="text-sm text-muted-foreground">
-              Track the four live games and other named titles separately from engine support.
+              Track the eight live games and other named titles separately from engine support.
             </p>
           </Link>
           <Link

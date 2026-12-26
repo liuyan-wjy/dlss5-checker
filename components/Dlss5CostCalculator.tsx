@@ -257,22 +257,22 @@ export default function Dlss5CostCalculator() {
   if (alreadySupported) {
     verdictTitle = "$0 to spend — your RTX 50 or RTX Spark PC already runs DLSS 5";
     verdictBody =
-      "You don't need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and turn on Neural Rendering inside any of the 4 live games (War Thunder and Where Winds Meet are free to play).";
+      "You don't need to buy anything from NVIDIA. Update to Game Ready Driver 621.24 WHQL or newer and turn on Neural Rendering inside any of the 8 live games (War Thunder and Where Winds Meet are free to play).";
   } else if (requiresFullSystem) {
     verdictTitle = `Stream in the cloud (${formatUsd(cloudTotal)} for ${months} mo) — or budget for an ${laptopTarget.shortName} / full RTX 50 PC`;
     verdictBody =
       setup === "console"
-        ? `You can't install a desktop GPU inside a PS5, Xbox, or Switch 2, and DLSS 5 doesn't run on consoles. To try it without buying a gaming PC, stream the PC version of any of the 4 live games (NBA 2K27, Hogwarts Legacy, War Thunder, or Where Winds Meet) with GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) on another screen (laptop, Mac, Smart TV, or phone). For native ${resConfig.label} play, look at an ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full RTX 50 desktop build.`
-        : `You can't drop a standalone desktop card into a Mac, phone, or handheld. GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) lets you stream all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) directly in the app or browser. For local ${resConfig.label} play without streaming limits, you'll need a complete ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full Windows RTX 50 desktop.`;
+        ? `You can't install a desktop GPU inside a PS5, Xbox, or Switch 2, and DLSS 5 doesn't run on consoles. To try it without buying a gaming PC, stream the PC version of one of the 4 games NVIDIA has confirmed there (NBA 2K27, Hogwarts Legacy, War Thunder, or Where Winds Meet) with GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) on another screen (laptop, Mac, Smart TV, or phone). For native ${resConfig.label} play, look at an ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full RTX 50 desktop build.`
+        : `You can't drop a standalone desktop card into a Mac, phone, or handheld. GeForce NOW Ultimate ($19.99/mo, 100 hrs/mo cap) lets you stream 4 confirmed DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) directly in the app or browser. For local ${resConfig.label} play without streaming limits, you'll need a complete ${laptopTarget.shortName} (${laptopTarget.vram} VRAM) or a full Windows RTX 50 desktop.`;
   } else if (isRtx40) {
     verdictTitle = `Hold onto your RTX 40 ($0) — or sample DLSS 5 on GeForce NOW for ${formatUsd(cloudTotal)} (${months} mo)`;
     verdictBody =
       tradeInSurplus > 0
-        ? `Even if selling your old card covers the ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price) with ${formatUsd(tradeInSurplus)} left over, there's no rush to downgrade from an RTX 40 card when NVIDIA plans to add RTX 40 support later (no date yet). Try 1–3 months of GeForce NOW Ultimate ($19.99–$59.97) to test any of the 4 live DLSS 5 games first.`
-        : `NVIDIA plans to bring DLSS 5 to RTX 40 cards after RTX 50 tuning, though there's no public date yet. Paying $19.99/mo for 1–3 months ($19.99–$59.97) lets you try all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet) today instead of spending ${formatUsd(netGpuCost)} out of pocket on an ${gpu.shortName}.`;
+        ? `Even if selling your old card covers the ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price) with ${formatUsd(tradeInSurplus)} left over, there's no rush to downgrade from an RTX 40 card when NVIDIA plans to add RTX 40 support later (no date yet). Try 1–3 months of GeForce NOW Ultimate ($19.99–$59.97) to test 4 confirmed DLSS 5 games first.`
+        : `NVIDIA plans to bring DLSS 5 to RTX 40 cards after RTX 50 tuning, though there's no public date yet. Paying $19.99/mo for 1–3 months ($19.99–$59.97) lets you try 4 confirmed DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet) today instead of spending ${formatUsd(netGpuCost)} out of pocket on an ${gpu.shortName}.`;
   } else if (cloudCheaper) {
     verdictTitle = `GeForce NOW Ultimate saves you ${formatUsd(savings)} over ${months} month${months === 1 ? "" : "s"}`;
-    verdictBody = `At $19.99/mo, cloud streaming totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (100 hrs/mo playtime cap; covers all 4 live DLSS 5 games) — less than ${formatUsd(netGpuCost)} for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated resale` : ""}) in your existing Windows PC. Buying the card pays for itself in Month ${breakEvenMonths}.`;
+    verdictBody = `At $19.99/mo, cloud streaming totals ${formatUsd(cloudTotal)} over ${months} month${months === 1 ? "" : "s"} (100 hrs/mo playtime cap; covers 4 confirmed DLSS 5 games) — less than ${formatUsd(netGpuCost)} for an ${gpu.shortName} (${formatUsd(gpu.msrp)} launch price${effectiveTradeIn > 0 ? ` minus $${effectiveTradeIn} estimated resale` : ""}) in your existing Windows PC. Buying the card pays for itself in Month ${breakEvenMonths}.`;
   } else if (tradeInSurplus > 0) {
     verdictTitle = `Selling your old card covers the ${gpu.shortName} — you come out ${formatUsd(savings)} ahead of ${months} mo in the cloud`;
     verdictBody = `Your $${effectiveTradeIn} resale estimate covers the ${formatUsd(gpu.msrp)} ${gpu.shortName} launch price with ${formatUsd(tradeInSurplus)} cash left over, while skipping ${formatUsd(cloudTotal)} in GeForce NOW fees over ${months} month${months === 1 ? "" : "s"}. Playing locally also removes the 100-hour monthly cap, eliminates streaming latency/compression, and keeps your full local PC library.`;
@@ -724,7 +724,7 @@ export default function Dlss5CostCalculator() {
               href="/dlss-5-games"
               className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 bg-background px-4 text-xs font-semibold text-foreground transition-colors [@media(hover:hover)]:hover:border-blue-400"
             >
-              Browse the 4 live games (2 are free)
+              Browse the 8 live games (2 are free)
             </Link>
           </div>
         )}

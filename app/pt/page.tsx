@@ -55,11 +55,11 @@ const ptFaqs = [
   },
   {
     q: "O DLSS 5 já está disponível no Brasil?",
-    a: "Sim. O DLSS 5 foi liberado globalmente em 3 de setembro de 2026 no Pacífico, o que corresponde a 4 de setembro de 2026 no Brasil. Hoje ele funciona em quatro jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet.",
+    a: "Sim. O DLSS 5 foi liberado globalmente em 3 de setembro de 2026 no Pacífico, o que corresponde a 4 de setembro de 2026 no Brasil. Hoje ele funciona em oito jogos na RTX 50: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally e Assetto Corsa EVO.",
   },
   {
     q: "Quais jogos vão ter DLSS 5?",
-    a: "Quatro jogos já têm DLSS 5 disponível: NBA 2K27 (3 de setembro), Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro) e Where Winds Meet (23/24 de novembro, driver 621.24 WHQL). Outros títulos citados pela NVIDIA seguem como anunciados até aparecerem patch notes e opção visível no menu.",
+    a: "Oito jogos já têm DLSS 5: NBA 2K27 (3 de setembro), Metro 2033 Redux e Metro: Last Light Redux (22 de outubro), Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro), Assetto Corsa Rally (19 de novembro), Where Winds Meet (23/24 de novembro, driver 621.24 WHQL) e Assetto Corsa EVO (9 de dezembro). Outros títulos citados pela NVIDIA seguem como anunciados até aparecerem patch notes e opção visível no menu.",
   },
   {
     q: "Vale a pena comprar RTX 50 para o DLSS 5?",
@@ -95,7 +95,7 @@ export default function PtHome() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              DLSS 5 · Já disponível em 4 jogos · Driver 621.24 WHQL
+              DLSS 5 · Já disponível em 8 jogos · Driver 621.24 WHQL
             </div>
 
             {/* H1 */}
@@ -186,7 +186,7 @@ export default function PtHome() {
                 por isso, não deve ser tratada como compatível hoje.
               </p>
               <p>
-                <strong>O que está disponível hoje:</strong> quatro jogos já rodam DLSS 5
+                <strong>O que está disponível hoje:</strong> oito jogos já rodam DLSS 5
                 localmente em RTX 50 e notebooks RTX Spark — NBA 2K27, Hogwarts Legacy, War Thunder
                 e Where Winds Meet (com o driver GeForce Game Ready 621.24 WHQL ou posterior). Em
                 GeForce NOW Ultimate, o processamento acontece nas máquinas RTX 5080 da NVIDIA; isso

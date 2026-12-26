@@ -144,7 +144,11 @@ export default function GpuNextSteps({ gpu }: { gpu: GPU }) {
               <Link href="/games/war-thunder-dlss-5" className="text-blue-400 hover:underline">War Thunder</Link>
               {" "}— live since November 12, 2026, with the Eagle&apos;s Shadow update.
             </li>
-            <li>Where Winds Meet — live since November 23, 2026.</li>
+            <li>
+              <Link href="/games/where-winds-meet-dlss-5" className="text-blue-400 hover:underline">Where Winds Meet</Link>
+              {" "}— live since November 23, 2026.
+            </li>
+            <li>Also live: Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO.</li>
           </ul>
         ) : isNvidia && gpu.dlss5_support !== "none" ? (
           <p className="text-muted-foreground">

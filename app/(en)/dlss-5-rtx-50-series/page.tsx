@@ -87,7 +87,7 @@ const faqItems = [
   {
     question: "Does RTX 5060 support DLSS 5?",
     answer:
-      "Yes. The GeForce RTX 5060 natively supports DLSS 5 Neural Rendering today in all four live games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet), along with DLSS 4.5 Dynamic 6X Multi Frame Generation. Because the RTX 5060 has 8GB of VRAM, plan to run DLSS 5 at 1080p with Super Resolution on Balanced or Performance rather than maxing 1440p ray tracing.",
+      "Yes. The GeForce RTX 5060 natively supports DLSS 5 Neural Rendering today in all eight live games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO), along with DLSS 4.5 Dynamic 6X Multi Frame Generation. Because the RTX 5060 has 8GB of VRAM, plan to run DLSS 5 at 1080p with Super Resolution on Balanced or Performance rather than maxing 1440p ray tracing.",
   },
   {
     question: "Does RTX 5060 Ti support DLSS 5, and does 8GB vs 16GB matter?",
@@ -117,7 +117,7 @@ const faqItems = [
   {
     question: "What driver and Windows version do RTX 50 cards need for DLSS 5?",
     answer:
-      "Install NVIDIA Game Ready Driver 621.24 WHQL or newer through the NVIDIA App or nvidia.com to cover all four live DLSS 5 games (NBA 2K27 started on 616.64 WHQL and Hogwarts Legacy on 621.14 WHQL). NVIDIA's driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026). A driver being available on Windows 10 does not guarantee every game runs DLSS 5 there, so also check each game's Windows requirement.",
+      "Install NVIDIA Game Ready Driver 621.24 WHQL or newer through the NVIDIA App or nvidia.com to cover the four games NVIDIA lists for DLSS 5 (NBA 2K27 started on 616.64 WHQL and Hogwarts Legacy on 621.14 WHQL). NVIDIA's driver page lists Windows 10 64-bit and Windows 11 for Game Ready 621.47 WHQL (December 1, 2026). A driver being available on Windows 10 does not guarantee every game runs DLSS 5 there, so also check each game's Windows requirement.",
   },
 ];
 
@@ -284,7 +284,7 @@ export default function Dlss5Rtx50SeriesPage() {
           <p className="text-lg text-muted-foreground leading-relaxed">
             Yes—every GeForce RTX 50 desktop and laptop GPU (from RTX 5050 and RTX 5060 through
             RTX 5090) plus RTX Spark laptops natively supports DLSS 5 Neural Rendering right now.
-            Because all RTX 50 models are equally eligible in the four live games,{" "}
+            Because all RTX 50 models are equally eligible in the eight live games,{" "}
             <strong className="text-foreground">
               VRAM capacity (8GB vs 12GB vs 16GB+) and target resolution
             </strong>{" "}
@@ -452,7 +452,7 @@ export default function Dlss5Rtx50SeriesPage() {
               The RTX 5070 (12GB) is the most balanced mainstream pick for 1440p monitors, and the
               RTX 5070 Ti (16GB) adds the VRAM buffer needed if you plan to push 1440p ultra ray
               tracing or step up to 4K with DLSS Super Resolution. Unlike RTX 40 cards—where DLSS 5
-              is still planned with no release date—an RTX 5070 or 5070 Ti runs all four live games
+              is still planned with no release date—an RTX 5070 or 5070 Ti runs all eight live games
               today.
             </p>
           </div>
@@ -559,7 +559,7 @@ export default function Dlss5Rtx50SeriesPage() {
           <p className="text-sm text-foreground/80 leading-relaxed">
             Having an RTX 50 card is step one. You also need an up-to-date Game Ready Driver
             (621.47 WHQL lists both Windows 10 64-bit and Windows 11; each game still sets its own
-            Windows requirement), and one of the four games with an official live DLSS 5 patch. For full in-game menu paths and
+            Windows requirement), and one of the eight games with an official live DLSS 5 patch. For full in-game menu paths and
             greyed-out fixes, open the{" "}
             <Link href="/dlss-5-download" className="text-blue-400 hover:underline">
               DLSS 5 setup and driver guide
@@ -655,7 +655,7 @@ export default function Dlss5Rtx50SeriesPage() {
             >
               <div className="font-semibold mb-1">DLSS 5 games list</div>
               <p className="text-sm text-muted-foreground">
-                Track all four live titles plus announced upcoming patches.
+                Track all eight live titles plus announced upcoming patches.
               </p>
             </Link>
             <Link

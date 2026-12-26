@@ -9,8 +9,8 @@ const PAGE_URL = "https://www.dlss5.net/es/dlss-5-tarjetas-graficas";
 const TITLE = "DLSS 5: ¿qué tarjetas gráficas son compatibles? [2026]";
 const DESCRIPTION =
   "Tarjetas compatibles con DLSS 5: RTX 50 y RTX Spark confirmadas, RTX 40 prevista sin fecha, RTX 30/20 sin soporte. Juegos, driver y fuentes NVIDIA.";
-const CHECKED = "2026-11-28";
-const CHECKED_LABEL = "28 de noviembre de 2026";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "26 de diciembre de 2026";
 
 const SOURCES = {
   nvidiaEs: "https://www.nvidia.com/es-es/geforce/technologies/dlss/",
@@ -124,12 +124,12 @@ const faqs = [
   {
     question: "¿Qué tarjetas gráficas son compatibles con DLSS 5?",
     answer:
-      "A 28 de noviembre de 2026, solo las GeForce RTX 50 (escritorio y portátil, de la RTX 5050 a la RTX 5090) y los portátiles RTX Spark admiten DLSS 5 en local, en los cuatro juegos disponibles.",
+      "A 26 de diciembre de 2026, solo las GeForce RTX 50 (escritorio y portátil, de la RTX 5050 a la RTX 5090) y los portátiles RTX Spark admiten DLSS 5 en local, en los ocho juegos disponibles.",
   },
   {
     question: "¿Llegará DLSS 5 a las RTX 40?",
     answer:
-      "NVIDIA dice que sí, después de optimizarlo en las RTX 50, pero todavía no hay fecha oficial. Ninguno de los cuatro juegos con DLSS 5 incluye por ahora a las RTX 40.",
+      "NVIDIA dice que sí, después de optimizarlo en las RTX 50, pero todavía no hay fecha oficial. Ninguno de los ocho juegos con DLSS 5 incluye por ahora a las RTX 40.",
   },
   {
     question: "¿Mi RTX 3060 o RTX 3080 puede usar DLSS 5?",
@@ -144,7 +144,7 @@ const faqs = [
   {
     question: "¿Qué juegos tienen DLSS 5 en noviembre de 2026?",
     answer:
-      "Cuatro juegos de PC: NBA 2K27 (desde el 3 de septiembre), Hogwarts Legacy (desde el 5 de noviembre), War Thunder (desde el 12 de noviembre) y Where Winds Meet (desde el 23 y 24 de noviembre, con el driver 621.24 WHQL). El resto de títulos que ha nombrado NVIDIA siguen anunciados, sin parche disponible.",
+      "Ocho juegos de PC: NBA 2K27 (desde el 3 de septiembre), Metro 2033 Redux y Metro: Last Light Redux (22 de octubre), Hogwarts Legacy (5 de noviembre), War Thunder (12 de noviembre), Assetto Corsa Rally (19 de noviembre), Where Winds Meet (23 y 24 de noviembre, con el driver 621.24 WHQL) y Assetto Corsa EVO (9 de diciembre). El resto de títulos que ha nombrado NVIDIA siguen anunciados, sin parche disponible.",
   },
   {
     question: "¿Hay un instalador o un mod oficial para activar DLSS 5 en cualquier juego?",
@@ -181,7 +181,7 @@ export default function SpanishSupportedCardsPage() {
       headline: TITLE,
       description: DESCRIPTION,
       inLanguage: "es",
-      datePublished: CHECKED,
+      datePublished: "2026-11-28",
       dateModified: CHECKED,
       mainEntityOfPage: PAGE_URL,
       image: `https://www.dlss5.net${OG_IMAGE_ES.url}`,
@@ -295,7 +295,7 @@ export default function SpanishSupportedCardsPage() {
             <p className="leading-relaxed text-foreground/85">
               Tener una RTX 50 no activa DLSS 5 en todos tus juegos: el juego tiene que haber recibido su parche
               oficial y necesitas un driver NVIDIA Game Ready reciente (<strong>621.24 WHQL</strong> o posterior
-              cubre los cuatro juegos actuales).
+              cubre los cuatro juegos de la lista de NVIDIA).
             </p>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/85">
               <li>
@@ -375,7 +375,7 @@ export default function SpanishSupportedCardsPage() {
             </Link>
             <Link href="/dlss-5-games" lang="en" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">Lista completa de juegos con DLSS 5 (inglés)</div>
-              <p className="text-sm text-muted-foreground">Los 4 juegos disponibles y los anunciados por NVIDIA.</p>
+              <p className="text-sm text-muted-foreground">Los 8 juegos disponibles y los anunciados por NVIDIA.</p>
             </Link>
           </section>
 

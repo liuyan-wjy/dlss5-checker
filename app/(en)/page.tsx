@@ -81,7 +81,7 @@ export default function Home() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-              DLSS 5 · Live in 4 games: NBA 2K27, Hogwarts Legacy, War Thunder &amp; Where Winds Meet
+              DLSS 5 · Live in 8 games, including NBA 2K27, Hogwarts Legacy, War Thunder &amp; Where Winds Meet
             </div>
 
             {/* H1 */}
@@ -191,7 +191,7 @@ export default function Home() {
               while the other DLSS performance settings remain their own choices.
             </p>
             <p>
-              DLSS 5 is <strong>available now</strong> in four games (NBA 2K27, Hogwarts Legacy,
+              DLSS 5 is <strong>available now</strong> in eight games (including NBA 2K27, Hogwarts Legacy,
               War Thunder, and Where Winds Meet) for RTX 50 desktop and laptop GPUs and RTX Spark
               laptops. NVIDIA&apos;s launch article says the shipping path runs on a single
               supported GPU. RTX 40 is in NVIDIA&apos;s follow-up support plan, but there is no

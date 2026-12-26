@@ -112,6 +112,14 @@ const timelineRows = [
     href: NVIDIA_OCTOBER_UPDATE,
   },
   {
+    date: "October 22, 2026",
+    signal: "Metro Redux games go live",
+    meaning:
+      "The next-gen update for Metro 2033 Redux and Metro: Last Light Redux added a Neural Rendering option for RTX 50 cards. NVIDIA does not list either game yet.",
+    proof: "TweakTown report",
+    href: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html",
+  },
+  {
     date: "October 28, 2026",
     signal: "RTX Remix 1.6 announced with DLSS 5",
     meaning:
@@ -123,7 +131,7 @@ const timelineRows = [
     date: "November 5, 2026",
     signal: "Hogwarts Legacy goes live",
     meaning:
-      "The second live DLSS 5 game. RTX 50, RTX Spark, and GeForce NOW Ultimate, with driver 621.14. NVIDIA also dated War Thunder (mid-November) and Where Winds Meet (November 23).",
+      "The second game NVIDIA launched with DLSS 5. RTX 50, RTX Spark, and GeForce NOW Ultimate, with driver 621.14. NVIDIA also dated War Thunder (mid-November) and Where Winds Meet (November 23).",
     proof: "NVIDIA November launch article",
     href: "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/",
   },
@@ -131,14 +139,21 @@ const timelineRows = [
     date: "November 12, 2026",
     signal: "War Thunder goes live",
     meaning:
-      "The third live DLSS 5 game, added in Gaijin's Eagle's Shadow update (Nov 11 changelog; Nov 12 NVIDIA launch; patch 2.61.0.42 updated model Nov 25) on RTX 50 and RTX Spark, with GeForce NOW Ultimate confirmed November 26.",
+      "The third game on NVIDIA's DLSS 5 list, added in Gaijin's Eagle's Shadow update (Nov 11 changelog; Nov 12 NVIDIA launch; patch 2.61.0.42 updated model Nov 25) on RTX 50 and RTX Spark, with GeForce NOW Ultimate confirmed November 26.",
     proof: "NVIDIA War Thunder article",
     href: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/",
   },
   {
+    date: "November 19, 2026",
+    signal: "Assetto Corsa Rally goes live",
+    meaning: "DLSS 5 appeared in the studio's notes for Early Access update 0.7. NVIDIA does not list the game yet.",
+    proof: "FramesGames report",
+    href: "https://framesgames.com/dlss-5-assetto-corsa-rally/",
+  },
+  {
     date: "November 23, 2026",
     signal: "Where Winds Meet goes live",
-    meaning: "The fourth live DLSS 5 game: November 23 in North America, November 24 elsewhere. RTX 50, RTX Spark and GeForce NOW Ultimate, with driver 621.24.",
+    meaning: "The fourth game on NVIDIA's DLSS 5 list: November 23 in North America, November 24 elsewhere. RTX 50, RTX Spark and GeForce NOW Ultimate, with driver 621.24.",
     proof: "DSOGaming first test",
     href: "https://www.dsogaming.com/articles/where-winds-meet-has-the-best-official-dlss-5-implementation/",
   },
@@ -146,9 +161,16 @@ const timelineRows = [
     date: "November 26, 2026",
     signal: "War Thunder confirmed on GeForce NOW Ultimate",
     meaning:
-      "NVIDIA confirmed War Thunder DLSS 5 for GeForce NOW Ultimate members (following Gaijin's Nov 25 patch 2.61.0.42 model update), putting all four live games on GFN Ultimate.",
+      "NVIDIA confirmed War Thunder DLSS 5 for GeForce NOW Ultimate members (following Gaijin's Nov 25 patch 2.61.0.42 model update), putting all four games on NVIDIA's DLSS 5 list on GFN Ultimate.",
     proof: "NVIDIA GFN Thursday blog",
     href: "https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/",
+  },
+  {
+    date: "December 9, 2026",
+    signal: "Assetto Corsa EVO goes live",
+    meaning: "Update 0.10 added a Neural Rendering section with seven settings. NVIDIA's Jacob Freeman confirmed the support, which makes it the eighth DLSS 5 game.",
+    proof: "Notebookcheck report",
+    href: "https://www.notebookcheck.net/DLSS-5-hits-its-eighth-official-game-as-Assetto-Corsa-EVO-opens-up-the-Eifel.1475479.0.html",
   },
   {
     date: "December 10, 2026",
@@ -163,9 +185,12 @@ const timelineRows = [
 
 const gameDates = [
   { game: "NBA 2K27", href: "/games/nba-2k27-dlss-5", date: "September 3, 2026", status: "Live" },
+  { game: "Metro 2033 Redux and Metro: Last Light Redux", date: "October 22, 2026", status: "Live" },
   { game: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", date: "November 5, 2026", status: "Live" },
-  { game: "War Thunder", date: "November 12, 2026", status: "Live" },
+  { game: "War Thunder", href: "/games/war-thunder-dlss-5", date: "November 12, 2026", status: "Live" },
+  { game: "Assetto Corsa Rally", date: "November 19, 2026", status: "Live" },
   { game: "Where Winds Meet", href: "/games/where-winds-meet-dlss-5", date: "November 23, 2026", status: "Live" },
+  { game: "Assetto Corsa EVO", date: "December 9, 2026", status: "Live" },
   { game: "Starfield", date: "No date", status: "Announced" },
   { game: "Resident Evil Requiem", date: "No date", status: "Announced" },
   { game: "Assassin's Creed Shadows", date: "No date", status: "Announced" },
@@ -177,7 +202,7 @@ const gameDates = [
 const gpuDates = [
   { gpu: "GeForce RTX 50 desktop and laptop", date: "September 3, 2026", note: "Available now in every live DLSS 5 game." },
   { gpu: "RTX Spark laptops", date: "October 2026", note: "Listed by NVIDIA from the faster October model onward." },
-  { gpu: "GeForce NOW Ultimate (cloud RTX 5080)", date: "September 3, 2026", note: "Confirmed for all four live games: NBA 2K27, Hogwarts Legacy, War Thunder (added Nov 26), and Where Winds Meet." },
+  { gpu: "GeForce NOW Ultimate (cloud RTX 5080)", date: "September 3, 2026", note: "Confirmed by NVIDIA for four games: NBA 2K27, Hogwarts Legacy, War Thunder (added Nov 26), and Where Winds Meet." },
   { gpu: "GeForce RTX 40", date: "No date", note: "Planned by NVIDIA; not in any update so far." },
   { gpu: "RTX 30, RTX 20, GTX, AMD, Intel", date: "None announced", note: "No official plan. See the RTX 30 and AMD guides." },
 ];
@@ -186,7 +211,7 @@ const relatedPages = [
   {
     href: "/dlss-5-games",
     title: "Games tracker",
-    copy: "Track all four live DLSS 5 games and keep announced titles separate until patch notes appear.",
+    copy: "Track all eight live DLSS 5 games and keep announced titles separate until patch notes appear.",
   },
   {
     href: "/dlss-5-download",
@@ -229,12 +254,12 @@ const faqItems = [
   {
     question: "What changed after the announcement?",
     answer:
-      "DLSS 5 moved from announced to live in four verified games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) on the faster October model. RTX 50 desktop and laptop GPUs and RTX Spark are confirmed, RTX 40 is planned without a date, and other announced games still need their own public patch notes.",
+      "DLSS 5 moved from announced to live in eight games: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. RTX 50 desktop and laptop GPUs and RTX Spark are confirmed, RTX 40 is planned without a date, and other announced games still need their own public patch notes.",
   },
   {
     question: "When do more games get DLSS 5?",
     answer:
-      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 11–12 (Eagle's Shadow; updated model November 25) and Where Winds Meet on November 23. All four run on RTX 50 GPUs, RTX Spark laptops, and GeForce NOW Ultimate (War Thunder added November 26). Other announced titles have no public date yet, including Atomic Heart: The CUBE, which NVIDIA added on December 10.",
+      "Hogwarts Legacy got DLSS 5 on November 5, 2026, War Thunder on November 11–12 (Eagle's Shadow; updated model November 25) and Where Winds Meet on November 23. All four run on RTX 50 GPUs, RTX Spark laptops, and GeForce NOW Ultimate (War Thunder added November 26). The two Metro Redux games got DLSS 5 on October 22, Assetto Corsa Rally on November 19 and Assetto Corsa EVO on December 9. Other announced titles have no public date yet, including Atomic Heart: The CUBE, which NVIDIA added on December 10.",
   },
   {
     question: "Is there a release date for DLSS 5 on RTX 40?",
@@ -303,14 +328,14 @@ export default function Dlss5ReleaseDatePage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Last checked December 22, 2026
+            Last checked December 26, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Release Date: 2026 Launch &amp; Game Rollout Status
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            DLSS 5 launched on September 3, 2026 in NBA 2K27 and is now live in four games
-            (adding Hogwarts Legacy, War Thunder, and Where Winds Meet in November). This page
+            DLSS 5 launched on September 3, 2026 in NBA 2K27 and is now live in eight games,
+            including Hogwarts Legacy, War Thunder and Where Winds Meet. This page
             tracks every verified launch date separately from announced titles still waiting on
             patch notes.
           </p>
@@ -333,9 +358,10 @@ export default function Dlss5ReleaseDatePage() {
           <div className="rounded-lg border border-border p-5">
             <h2 className="font-bold mb-2">Available now</h2>
             <p className="text-sm text-foreground/80 leading-relaxed">
-              Four games expose DLSS Neural Rendering for RTX 50 desktop and laptop GPUs
-              and RTX Spark laptops on the faster October model: NBA 2K27 (Sept 3),
-              Hogwarts Legacy (Nov 5), War Thunder (Nov 12), and Where Winds Meet (Nov 23).
+              Eight games have DLSS Neural Rendering for RTX 50 cards: NBA 2K27 (Sept 3),
+              Metro 2033 Redux and Metro: Last Light Redux (Oct 22), Hogwarts Legacy (Nov 5),
+              War Thunder (Nov 11), Assetto Corsa Rally (Nov 19), Where Winds Meet (Nov 23)
+              and Assetto Corsa EVO (Dec 9).
             </p>
           </div>
           <div className="rounded-lg border border-border p-5">
@@ -452,7 +478,7 @@ export default function Dlss5ReleaseDatePage() {
           </p>
           <p>
             That does not mean every announced DLSS 5 game is already updated. Use
-            game-by-game proof: the four live games are verified; other titles need their own publisher or NVIDIA patch notes before you expect the setting to appear.
+            game-by-game proof: the eight live games are confirmed by NVIDIA or their own developers; other titles need their own publisher or NVIDIA patch notes before you expect the setting to appear.
           </p>
           <p>
             The October update is the first sign of the rollout pattern. NVIDIA improved

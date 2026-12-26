@@ -439,7 +439,7 @@ export default function Dlss5ComparisonPage() {
         <p className="mt-4 leading-relaxed text-foreground/80">
           Not sure your card can run it at all? <Link href="/" className="text-blue-400 hover:underline">Check your GPU</Link>.
           Today that means RTX 50 or RTX Spark in{" "}
-          <Link href="/dlss-5-games" className="text-blue-400 hover:underline">four supported games</Link>, or GeForce NOW
+          <Link href="/dlss-5-games" className="text-blue-400 hover:underline">eight supported games</Link>, or GeForce NOW
           Ultimate.
         </p>
       </section>

@@ -47,6 +47,9 @@ const games: GameRow[] = [
   { name: "Hogwarts Legacy", live: true, platform: LIVE_PLATFORM, driver: "621.14 WHQL ou mais novo. Disponível desde 5 de novembro.", source: { label: "NVIDIA (novembro)", href: "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/" } },
   { name: "War Thunder", live: true, platform: LIVE_PLATFORM, driver: "621.14 WHQL ou mais novo. Disponível desde 12 de novembro.", source: { label: "NVIDIA (War Thunder)", href: "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" } },
   { name: "Where Winds Meet", live: true, platform: LIVE_PLATFORM, driver: "621.24 WHQL ou mais novo. Disponível desde 23 de novembro (24 fora da América do Norte).", source: { label: "NVIDIA (Where Winds Meet)", href: "https://www.nvidia.com/en-us/geforce/news/where-winds-meet-dlss-5-3d-guided-neural-rendering-out-now/" } },
+  { name: "Metro 2033 Redux e Metro: Last Light Redux", live: true, platform: "PC local: RTX 50. DLSS 5 no GeForce NOW ainda não confirmado.", driver: "Disponível desde 22 de outubro. Nas opções de vídeo, escolha DLSS e ative DLSS-NR.", source: { label: "TweakTown", href: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html" } },
+  { name: "Assetto Corsa Rally", live: true, platform: "PC local: RTX 50. DLSS 5 no GeForce NOW ainda não confirmado.", driver: "Disponível desde 19 de novembro. Procure nas opções gráficas.", source: { label: "FramesGames", href: "https://framesgames.com/dlss-5-assetto-corsa-rally/" } },
+  { name: "Assetto Corsa EVO", live: true, platform: "RTX 50 e, segundo o Notebookcheck, também RTX Spark e GeForce NOW Ultimate.", driver: "Disponível desde 9 de dezembro. Opções gráficas, seção Neural Rendering.", source: { label: "FramesGames", href: "https://framesgames.com/dlss-5-assetto-corsa-evo/" } },
   { name: "Atomic Heart: The CUBE", platform: "Anunciado para RTX 50, RTX Spark e GeForce NOW.", driver: "Anunciado em 10 de dezembro. O jogo ainda não tem data de lançamento.", source: { label: "NVIDIA (dezembro)", href: "https://www.nvidia.com/en-us/geforce/news/atomic-heart-the-cube-exodus-demo-geforce-rtx-geforce-now-rtx-spark-dlss/" } },
   { name: "AION 2" },
   { name: "Assassin's Creed Shadows" },
@@ -67,12 +70,12 @@ const faqItems = [
   {
     question: "Quais jogos vão ter DLSS 5?",
     answer:
-      "Quatro jogos já têm DLSS 5 em RTX 50, RTX Spark e GeForce NOW Ultimate: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. A NVIDIA também anunciou Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Phantom Blade Zero, Delta Force e, em 10 de dezembro, Atomic Heart: The CUBE. Nenhum desses tem data para receber o recurso.",
+      "Oito jogos já têm DLSS 5 na RTX 50. A lista da NVIDIA traz quatro: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Os estúdios também incluíram o recurso em Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally e Assetto Corsa EVO. A NVIDIA também anunciou Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Phantom Blade Zero, Delta Force e, em 10 de dezembro, Atomic Heart: The CUBE. Nenhum desses tem data para receber o recurso.",
   },
   {
     question: "DLSS 5 já está disponível nesses jogos?",
     answer:
-      "Sim, em quatro jogos: NBA 2K27, Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro) e Where Winds Meet (23/24 de novembro, driver 621.24 WHQL), com GPU RTX 50 ou RTX Spark compatível. Nos demais títulos anunciados, trate como anunciado ou pendente de verificação até aparecerem patch notes, driver e opção de menu.",
+      "Sim, em oito jogos com RTX 50: NBA 2K27, Metro 2033 Redux e Metro: Last Light Redux (22 de outubro), Hogwarts Legacy (5 de novembro), War Thunder (12 de novembro), Assetto Corsa Rally (19 de novembro), Where Winds Meet (23/24 de novembro, driver 621.24 WHQL) e Assetto Corsa EVO (9 de dezembro). Nos demais títulos anunciados, trate como anunciado ou pendente de verificação até aparecerem patch notes, driver e opção de menu.",
   },
   {
     question: "Um jogo com DLSS 5 funciona em qualquer RTX?",
@@ -113,13 +116,13 @@ export default function PtDlss5JogosPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            Lista revisada em 22 de dezembro de 2026
+            Lista revisada em 26 de dezembro de 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Jogos com DLSS 5: 4 disponíveis e lista de anunciados
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Quatro jogos já rodam com DLSS 5 no PC. Veja abaixo quais são, o driver que cada um pede e quais
+            A lista oficial da NVIDIA traz quatro jogos com DLSS 5, e outros quatro receberam o recurso direto dos estúdios. Veja abaixo quais são, o driver que cada um pede e quais
             títulos a NVIDIA anunciou, mas ainda não receberam o recurso.
           </p>
         </header>
@@ -127,8 +130,8 @@ export default function PtDlss5JogosPage() {
         <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
           <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Quatro jogos têm DLSS 5 hoje: NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Você precisa de uma
-            RTX 50 ou de um notebook RTX Spark, com o driver 621.24 WHQL ou mais novo, que serve para os quatro. Os outros jogos da
+            Oito jogos têm DLSS 5 hoje. Na lista da NVIDIA estão NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet. Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally e Assetto Corsa EVO também já têm. Você precisa de uma
+            RTX 50 e de um driver recente: o 621.24 WHQL ou mais novo serve para os quatro da lista da NVIDIA. Os outros jogos da
             lista foram anunciados, mas ainda não receberam o recurso.
           </p>
           <p className="mt-3 text-foreground/80 leading-relaxed">
@@ -144,9 +147,9 @@ export default function PtDlss5JogosPage() {
           <h2 className="text-2xl font-bold mb-4">Jogos com DLSS 5: disponíveis e anunciados</h2>
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
             A plataforma abaixo se refere ao DLSS 5, não a todas as versões do jogo.
-            Em 22 de dezembro, conferimos todos os títulos na{" "}
+            Em 26 de dezembro, conferimos todos os títulos na{" "}
             <a href={RTX_GAMES_LIST} className="text-blue-400 hover:underline">lista de jogos RTX da NVIDIA</a>{" "}
-            (atualizada em 10 de dezembro): só os quatro jogos disponíveis aparecem com DLSS 5.
+            (atualizada em 10 de dezembro): ela marca quatro jogos com DLSS 5. Os outros quatro disponíveis vêm dos próprios estúdios.
           </p>
           <p className="mb-2 text-sm text-muted-foreground">Deslize na horizontal para ver plataforma, driver e fontes. No teclado, coloque o foco na tabela e use as setas.</p>
           <div className="overflow-x-auto rounded-lg border border-border" tabIndex={0} role="region" aria-label="Tabela de jogos DLSS 5, role na horizontal para ver os detalhes">
@@ -174,7 +177,7 @@ export default function PtDlss5JogosPage() {
                     <td className="px-4 py-3 text-muted-foreground">
                       <a href={game.source?.href ?? NVIDIA_ANNOUNCEMENT} className="text-blue-400 hover:underline">{game.source?.label ?? "Anúncio NVIDIA"}</a>
                       {game.name === "NBA 2K27" && <> · <a href={NBA_DRIVER} className="text-blue-400 hover:underline">Driver</a></>}
-                      <p className="mt-1"><time dateTime="2026-12-22">22 dez. 2026</time></p>
+                      <p className="mt-1"><time dateTime="2026-12-26">26 dez. 2026</time></p>
                     </td>
                   </tr>
                 ))}

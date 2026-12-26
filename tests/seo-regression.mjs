@@ -460,7 +460,7 @@ assert.equal(visibleText(metadataValue(germanHtml, /<h1[^>]*>([\s\S]*?)<\/h1>/, 
 assert.match(germanHtml, /aria-label="Hauptnavigation"/);
 assert.match(germanHtml, /<meta property="og:locale" content="de_DE"/);
 assert.match(germanHtml, /"inLanguage":"de"/);
-assert.match(germanHtml, /<time dateTime="2026-11-24">/);
+assert.match(germanHtml, /<time dateTime="2026-12-26">/);
 const germanProse = metadataValue(germanHtml, /<article\b[^>]*id="ratgeber"[^>]*>([\s\S]*?)<\/article>/, "authored German article");
 const germanAuthoredText = [...germanProse.matchAll(/<(h[1-3]|p)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
   .filter(([, tag, attributes]) => tag !== "p" || !/\btext-sm\b/.test(attributes))
@@ -889,7 +889,7 @@ for (const route of ["pt", "pt/dlss-5-quais-placas"]) {
   const ptHtml = readRoute(route);
   assert.match(ptHtml, /Ver RTX 5070 na Amazon/, `${route} must render Portuguese upgrade retailer options`);
   assert.match(ptHtml, /placeholder="voce@exemplo\.com"/, `${route} must render the Portuguese alert form`);
-  assert.match(visibleText(ptHtml), /Where Winds Meet/, `${route} must reflect all four live DLSS 5 games`);
+  assert.match(visibleText(ptHtml), /Where Winds Meet/, `${route} must name Where Winds Meet as live`);
 }
 const ptCardsPilotHtml = readRoute("pt/dlss-5-quais-placas");
 assert.match(ptCardsPilotHtml, /Ver notebooks gamer RTX 50 na Lenovo Brasil/, "PT cards guide must render Lenovo Brasil option");
@@ -1090,9 +1090,9 @@ assert.ok(frSetupHtml.includes("https://warthunder.com/en/game/changelog/current
 const deSpieleHtml = readRoute("de/dlss-5-spiele");
 const deSpieleText = visibleText(deSpieleHtml);
 assert.match(deSpieleHtml, /"datePublished":"2026-11-24"/, "DE games page must preserve original datePublished");
-assert.match(deSpieleHtml, /"dateModified":"2026-12-22"/, "DE games page must update dateModified independently");
+assert.match(deSpieleHtml, /"dateModified":"2026-12-26"/, "DE games page must update dateModified independently");
 assert.match(deSpieleText, /GeForce NOW Ultimate \(seit 26\. Nov\.\)[\s\S]*Settings → Graphics → Display → Neural Rendering/, "DE games page must affirmatively list War Thunder GFN and menu");
-assert.match(deSpieleText, /alle vier Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder \(seit 26\. Nov\.\) und Where Winds Meet/, "DE games cloud FAQ must include War Thunder");
+assert.match(deSpieleText, /vier der acht Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder \(seit 26\. Nov\.\) und Where Winds Meet/, "DE games cloud FAQ must include War Thunder");
 const releaseDateHtml = readRoute("dlss-5-release-date");
 assert.match(visibleText(releaseDateHtml), /Last checked December 22, 2026/, "Release date page must reflect December 22 review date");
 assert.ok(releaseDateHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "Release date page must cite NVIDIA Nov 26 GFN Thursday post");
@@ -1171,6 +1171,14 @@ for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cybe
   assert.ok(title.length <= 60, `${route} title must fit in 60 characters (got ${title.length})`);
   assert.ok(description.length >= 120 && description.length <= 160, `${route} description must stay 120-160 characters (got ${description.length})`);
   assert.ok(llms.includes(`https://www.dlss5.net/${route})`), `llms.txt must list /${route}`);
+}
+
+// Eight games are live (four on NVIDIA's list, four added by their developers). Pages that list games must name all eight.
+for (const route of ["dlss-5-games", "dlss-5-release-date", "dlss-5-download", "dlss-5-evidence-tracker", "de/dlss-5-spiele", "de/dlss-5-release", "pt/dlss-5-jogos", "pt", "fr/dlss-5-cartes-compatibles", "es/dlss-5-tarjetas-graficas"]) {
+  const text = visibleText(readRoute(route));
+  for (const game of ["NBA 2K27", "Hogwarts Legacy", "War Thunder", "Where Winds Meet", "Metro 2033 Redux", "Metro: Last Light Redux", "Assetto Corsa Rally", "Assetto Corsa EVO"]) {
+    assert.ok(text.includes(game), `${route} must name ${game} as a live DLSS 5 game`);
+  }
 }
 
 // All four live games must appear wherever a page says what DLSS 5 runs in, and new announcements must not read as live.

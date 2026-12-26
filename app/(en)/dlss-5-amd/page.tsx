@@ -32,7 +32,7 @@ const compareRows = [
   { aspect: "Runs on", dlss5: "GeForce RTX 50 and RTX Spark; RTX 40 planned", fsr: "ML features: Radeon RX 9000. Older FSR upscaling and frame generation run on most modern GPUs" },
   { aspect: "Effect on frame rate", dlss5: "Costs frames; NVIDIA pairs it with Super Resolution and frame generation", fsr: "Upscaling and frame generation raise frame rate" },
   { aspect: "Where you turn it on", dlss5: "In each supported game's graphics menu", fsr: "In each supported game's graphics menu, or AMD Software for driver-level options" },
-  { aspect: "Games", dlss5: "NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet", fsr: "Hundreds of games support some FSR version; ML features in fewer" },
+  { aspect: "Games", dlss5: "Eight, including NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet", fsr: "Hundreds of games support some FSR version; ML features in fewer" },
 ];
 
 const radeonAdvice = [
@@ -65,7 +65,7 @@ const faqItems = [
   {
     question: "How can a Radeon owner see DLSS 5?",
     answer:
-      "Use GeForce NOW Ultimate in a region with NVIDIA-operated RTX 5080 servers. The game is rendered in the cloud, so your Radeon card only displays the video stream. NVIDIA confirms it for all four live games: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
+      "Use GeForce NOW Ultimate in a region with NVIDIA-operated RTX 5080 servers. The game is rendered in the cloud, so your Radeon card only displays the video stream. NVIDIA confirms it for four games: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
   },
 ];
 

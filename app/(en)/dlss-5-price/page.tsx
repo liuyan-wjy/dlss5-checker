@@ -150,7 +150,7 @@ const DESKTOP_PRICE_ROWS: GpuPriceRow[] = [
     msrp: 1999,
     targetRes: "4K Max RT Flagship",
     breakEvenMo: 100,
-    verdict: "No-compromise 32GB VRAM headroom; overkill if buying purely for the 4 live DLSS 5 titles.",
+    verdict: "No-compromise 32GB VRAM headroom; overkill if buying purely for the 8 live DLSS 5 titles.",
   },
 ];
 
@@ -196,7 +196,7 @@ const COST_TRAPS = [
   },
   {
     title: "3. Replacing a healthy RTX 40 card before NVIDIA ships RTX 40 support",
-    body: "NVIDIA says RTX 40 support is planned after RTX 50 tuning (no release date yet as of December 19, 2026). Spending $549+ just for the 4 currently live games rarely makes sense when one $19.99 month of GeForce NOW Ultimate lets you test all four live titles (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) first.",
+    body: "NVIDIA says RTX 40 support is planned after RTX 50 tuning (no release date yet as of December 19, 2026). Spending $549+ just for the 8 currently live games rarely makes sense when one $19.99 month of GeForce NOW Ultimate lets you test four of them (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet) first.",
   },
 ];
 
@@ -204,12 +204,12 @@ const FAQ_ITEMS = [
   {
     question: "Is NVIDIA DLSS 5 free, or do you have to pay for it?",
     answer:
-      "DLSS 5 software is 100% free ($0). There's no license fee, DLC charge, or NVIDIA App subscription. You get it automatically through NVIDIA Game Ready drivers (621.24 WHQL or newer covers all four live games) and normal game updates.",
+      "DLSS 5 software is 100% free ($0). There's no license fee, DLC charge, or NVIDIA App subscription. You get it automatically through NVIDIA Game Ready drivers (621.24 WHQL or newer covers the four games on NVIDIA's list) and normal game updates.",
   },
   {
     question: "What is the cheapest way to try DLSS 5 right now?",
     answer:
-      "If you don't own an RTX 50 PC, the cheapest official option is GeForce NOW Ultimate at $19.99/month in the US (€21.99/month in Europe), which streams all four live DLSS 5 games on RTX 5080 cloud PCs (100-hour monthly playtime cap). Pair it with free-to-play War Thunder or Where Winds Meet and you won't even need to buy a game.",
+      "If you don't own an RTX 50 PC, the cheapest official option is GeForce NOW Ultimate at $19.99/month in the US (€21.99/month in Europe), which streams four DLSS 5 games on RTX 5080 cloud PCs (100-hour monthly playtime cap). Pair it with free-to-play War Thunder or Where Winds Meet and you won't even need to buy a game.",
   },
   {
     question: "What is the cheapest graphics card that runs DLSS 5 locally?",
@@ -229,7 +229,7 @@ const FAQ_ITEMS = [
   {
     question: "Do I have to buy new games to try DLSS 5?",
     answer:
-      "Not if you don't want to. Two of the four live DLSS 5 games — War Thunder (live November 12, 2026) and Where Winds Meet (live November 23, 2026) — are free to play on PC. Only NBA 2K27 and Hogwarts Legacy are paid games.",
+      "Not if you don't want to. Two of the eight live DLSS 5 games — War Thunder (live November 12, 2026) and Where Winds Meet (live November 23, 2026) — are free to play on PC. The other six are paid games.",
   },
 ];
 
@@ -316,7 +316,7 @@ export default function Dlss5PricePage() {
               Free Software ($0)
             </span>
             <span className="text-muted-foreground">
-              Checked <time dateTime={REVIEWED}>December 19, 2026</time> · 4 Live Games
+              Checked <time dateTime={REVIEWED}>December 19, 2026</time> · 8 Live Games
             </span>
           </div>
           <h1 className="text-3xl font-extrabold tracking-[-0.022em] text-foreground [text-wrap:balance] sm:text-4xl">
@@ -530,7 +530,7 @@ export default function Dlss5PricePage() {
                   <td className="px-4 py-3 text-foreground/90">Any PC / Mac / Phone</td>
                   <td className="px-4 py-3 tabular-nums text-emerald-300">Baseline ($0 upfront)</td>
                   <td className="px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-                    100h/mo playtime cap. Streams all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder &amp; Where Winds Meet).
+                    100h/mo playtime cap. Streams 4 confirmed DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder &amp; Where Winds Meet).
                   </td>
                 </tr>
                 {DESKTOP_PRICE_ROWS.map((row) => (
@@ -577,7 +577,7 @@ export default function Dlss5PricePage() {
                 <dd className="font-medium text-foreground">100 hours / month</dd>
               </dl>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Zero hardware purchase; streams all 4 live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet).
+                Zero hardware purchase; streams 4 confirmed DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder, and Where Winds Meet).
               </p>
             </div>
             {DESKTOP_PRICE_ROWS.map((row) => (
@@ -709,7 +709,7 @@ export default function Dlss5PricePage() {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground [text-wrap:pretty]">
             Before budgeting for a card or cloud plan, check two things people often forget — starting
-            with the good news: <strong>two of the four live DLSS 5 games are completely free to play</strong>.
+            with the good news: <strong>two of the eight live DLSS 5 games are completely free to play</strong>.
           </p>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">

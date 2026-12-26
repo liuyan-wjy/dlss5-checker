@@ -154,7 +154,7 @@ const faqItems = [
   {
     question: "O DLSS 5 já foi lançado?",
     answer:
-      "Sim. Ele chegou em 4 de setembro de 2026 no Brasil, junto com o NBA 2K27. Hoje também está em Hogwarts Legacy, War Thunder e Where Winds Meet.",
+      "Sim. Ele chegou em 4 de setembro de 2026 no Brasil, junto com o NBA 2K27. Hoje são oito jogos: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally e Assetto Corsa EVO.",
   },
   {
     question: "Minha RTX 4060 vai rodar DLSS 5?",
@@ -221,7 +221,7 @@ export default function PtOQueEDlss5Page() {
         <p className="text-lg leading-relaxed text-foreground/85">
           <strong>DLSS 5 é a tecnologia da NVIDIA que usa inteligência artificial para refazer a luz e os materiais de um
           jogo em tempo real.</strong> As versões anteriores serviam para ganhar FPS. Esta serve para deixar a imagem mais
-          realista, e custa FPS. Funciona em placas RTX 50 e notebooks RTX Spark, em quatro jogos.
+          realista, e custa FPS. Funciona em placas RTX 50 e notebooks RTX Spark, em oito jogos.
         </p>
         <nav aria-label="Nesta página" className="mt-5 flex flex-wrap gap-2 text-sm">
           {[
@@ -412,7 +412,7 @@ export default function PtOQueEDlss5Page() {
           ))}
         </ul>
         <p className="mt-4 leading-relaxed text-foreground/80">
-          O driver Game Ready 621.24 WHQL ou mais novo serve para os quatro. Starfield, Resident Evil Requiem e outros foram
+          O driver Game Ready 621.24 WHQL ou mais novo serve para os quatro da lista da NVIDIA. Starfield, Resident Evil Requiem e outros foram
           anunciados, mas ainda não receberam o recurso.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">

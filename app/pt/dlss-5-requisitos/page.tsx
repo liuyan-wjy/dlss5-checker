@@ -37,7 +37,7 @@ const faqItems = [
   {
     question: "Quais são os requisitos do DLSS 5?",
     answer:
-      "Para rodar DLSS 5 localmente hoje, o requisito confirmado é uma GPU GeForce RTX Série 50, um dos quatro jogos compatíveis (NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet) e um driver recente. O Game Ready 621.24 WHQL ou mais novo serve para os quatro.",
+      "Para rodar DLSS 5 localmente hoje, o requisito confirmado é uma GPU GeForce RTX Série 50, um dos oito jogos compatíveis (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally ou Assetto Corsa EVO) e um driver recente. O Game Ready 621.24 WHQL ou mais novo serve para os quatro da lista da NVIDIA.",
   },
   {
     question: "RTX 40 vai rodar DLSS 5?",
@@ -121,7 +121,7 @@ export default function PtDlss5RequisitosPage() {
         <section className="mb-10 rounded-lg border border-green-500/30 bg-green-500/5 p-5">
           <h2 className="text-2xl font-bold mb-3">Resposta rápida</h2>
           <p className="text-foreground/80 leading-relaxed">
-            Para jogar localmente hoje, DLSS 5 exige uma GeForce RTX Série 50 e um jogo compatível: NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet. O driver GeForce Game Ready 621.24 WHQL ou mais novo serve para os quatro. RTX 40 está planejada para depois, mas ainda
+            Para jogar localmente hoje, DLSS 5 exige uma GeForce RTX Série 50 e um dos oito jogos compatíveis, como NBA 2K27, Hogwarts Legacy, War Thunder ou Where Winds Meet. O driver GeForce Game Ready 621.24 WHQL ou mais novo serve para esses quatro. RTX 40 está planejada para depois, mas ainda
             não tem data. RTX 30, RTX 20 e GTX não devem ser compradas esperando DLSS 5.
           </p>
           <p className="mt-3 text-foreground/80 leading-relaxed">

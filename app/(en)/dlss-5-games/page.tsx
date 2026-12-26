@@ -62,6 +62,33 @@ type AnnouncedGame = {
 
 const announcedGames: AnnouncedGame[] = [
   {
+    title: "Metro 2033 Redux and Metro: Last Light Redux",
+    publisherSignal: "4A Games",
+    status: "Live on RTX 50",
+    platform: "Local PC: RTX 50. Not on NVIDIA's own DLSS 5 list; GeForce NOW support for DLSS 5 is not confirmed.",
+    patch: "Added October 22, 2026 in the next-gen update. In Video settings, set the upscaler to DLSS and turn on DLSS-NR.",
+    source: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html",
+    sourceLabel: "TweakTown",
+  },
+  {
+    title: "Assetto Corsa Rally",
+    publisherSignal: "Supernova Games Studios",
+    status: "Live on RTX 50",
+    platform: "Local PC: RTX 50. Not on NVIDIA's own DLSS 5 list; GeForce NOW support for DLSS 5 is not confirmed.",
+    patch: "Added November 19, 2026 in Early Access update 0.7. Look for it in the graphics settings.",
+    source: "https://framesgames.com/dlss-5-assetto-corsa-rally/",
+    sourceLabel: "FramesGames",
+  },
+  {
+    title: "Assetto Corsa EVO",
+    publisherSignal: "Kunos Simulazioni",
+    status: "Live on RTX 50",
+    platform: "Notebookcheck reports RTX 50, RTX Spark and GeForce NOW Ultimate. Not on NVIDIA's own DLSS 5 list yet.",
+    patch: "Added December 9, 2026 in Early Access update 0.10. Graphics settings, Neural Rendering section.",
+    source: "https://framesgames.com/dlss-5-assetto-corsa-evo/",
+    sourceLabel: "FramesGames",
+  },
+  {
     title: "NBA 2K27",
     href: "/games/nba-2k27-dlss-5",
     publisherSignal: "2K / Visual Concepts",
@@ -223,12 +250,12 @@ const faqItems = [
   {
     question: "What games support DLSS 5?",
     answer:
-      "Four games support DLSS 5 now on GeForce RTX 50 Series desktop and laptop GPUs and RTX Spark PCs: NBA 2K27, Hogwarts Legacy (since November 5, 2026), War Thunder (since November 12) and Where Winds Meet (since November 23). NVIDIA has also announced titles including Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Phantom Blade Zero, Delta Force, AION 2, and, on December 10, Atomic Heart: The CUBE. None of those has DLSS 5 yet. Portal with RTX and the Half-Life 2 RTX demo also have a DLSS 5 option through RTX Remix 1.6.",
+      "Eight games support DLSS 5 now on GeForce RTX 50 cards. NVIDIA lists NBA 2K27, Hogwarts Legacy (since November 5, 2026), War Thunder (since November 12) and Where Winds Meet (since November 23). Developers also added it to Metro 2033 Redux and Metro: Last Light Redux (October 22), Assetto Corsa Rally (November 19) and Assetto Corsa EVO (December 9). NVIDIA has also announced titles including Starfield, Resident Evil Requiem, Assassin's Creed Shadows, Phantom Blade Zero, Delta Force, AION 2, and, on December 10, Atomic Heart: The CUBE. None of those has DLSS 5 yet. Portal with RTX and the Half-Life 2 RTX demo also have a DLSS 5 option through RTX Remix 1.6.",
   },
   {
     question: "Is DLSS 5 available in games now?",
     answer:
-      "Yes, in four games: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, on supported RTX 50 desktop and laptop GPUs and RTX Spark PCs. Other announced titles should still be treated as announced or pending verification until their own patch notes and settings are public.",
+      "Yes, in eight games on RTX 50 cards: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO. Other announced titles should still be treated as announced or pending verification until their own patch notes and settings are public.",
   },
   {
     question: "Is DLSS 5 out in Hogwarts Legacy?",
@@ -253,9 +280,9 @@ const HOGWARTS_SUPPORT = "https://portkeygamessupport.wbgames.com/hc/en-us/artic
 const rolloutTimeline = [
   { date: "Sep 3", iso: "2026-09-03", title: "NBA 2K27", detail: "DLSS 5 launches on RTX 50", live: true },
   { date: "Oct 16", iso: "2026-10-16", title: "Faster model", detail: "October model; RTX Spark added", live: true },
-  { date: "Nov 5", iso: "2026-11-05", title: "Hogwarts Legacy", detail: "Second live game", live: true },
+  { date: "Nov 5", iso: "2026-11-05", title: "Hogwarts Legacy", detail: "RTX 50, RTX Spark and GeForce NOW", live: true },
   { date: "Nov 12", iso: "2026-11-12", title: "War Thunder", detail: "Eagle's Shadow update", live: true },
-  { date: "Nov 23", iso: "2026-11-23", title: "Where Winds Meet", detail: "Fourth live game", live: true },
+  { date: "Nov 23", iso: "2026-11-23", title: "Where Winds Meet", detail: "Needs driver 621.24 or newer", live: true },
 ];
 
 type Support = "yes" | "no" | "unconfirmed";
@@ -265,6 +292,10 @@ const liveGames: Array<{ title: string; href?: string; support: Support[] }> = [
   { title: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", support: ["yes", "yes", "yes", "no"] },
   { title: "War Thunder", href: "/games/war-thunder-dlss-5", support: ["yes", "yes", "yes", "no"] },
   { title: "Where Winds Meet", href: "/games/where-winds-meet-dlss-5", support: ["yes", "yes", "yes", "no"] },
+  { title: "Metro 2033 Redux", support: ["yes", "unconfirmed", "unconfirmed", "no"] },
+  { title: "Metro: Last Light Redux", support: ["yes", "unconfirmed", "unconfirmed", "no"] },
+  { title: "Assetto Corsa Rally", support: ["yes", "unconfirmed", "unconfirmed", "no"] },
+  { title: "Assetto Corsa EVO", support: ["yes", "unconfirmed", "unconfirmed", "no"] },
 ];
 
 const SUPPORT_LABEL: Record<Support, { symbol: string; text: string; className: string }> = {
@@ -305,6 +336,30 @@ const setupCards = [
     driver: "Driver 621.24 or newer",
     href: "/games/where-winds-meet-dlss-5#how-to-enable",
     linkLabel: "Where Winds Meet setup guide",
+  },
+  {
+    title: "Metro 2033 Redux and Last Light Redux",
+    path: "Video settings: set the upscaler to DLSS, then turn on DLSS-NR",
+    toggle: "Added October 22, 2026",
+    driver: "No published minimum driver; use the latest",
+    href: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html",
+    linkLabel: "TweakTown report",
+  },
+  {
+    title: "Assetto Corsa Rally",
+    path: "Look in the graphics settings; the studio has not published the exact menu",
+    toggle: "Added November 19, 2026",
+    driver: "No published minimum driver; use the latest",
+    href: "https://framesgames.com/dlss-5-assetto-corsa-rally/",
+    linkLabel: "FramesGames report",
+  },
+  {
+    title: "Assetto Corsa EVO",
+    path: "Graphics settings → Neural Rendering section, with seven options",
+    toggle: "Added December 9, 2026",
+    driver: "No published minimum driver; use the latest",
+    href: "https://framesgames.com/dlss-5-assetto-corsa-evo/",
+    linkLabel: "FramesGames report",
   },
 ];
 
@@ -379,7 +434,7 @@ export default function Dlss5GamesPage() {
 
         <header className="max-w-3xl mb-10">
           <p className="text-sm font-semibold text-blue-400 mb-3">
-            4 live DLSS 5 games · War Thunder rechecked December 22, 2026
+            8 live DLSS 5 games, 4 of them on NVIDIA&apos;s list · Checked December 26, 2026
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             DLSS 5 Games Tracker
@@ -387,7 +442,8 @@ export default function Dlss5GamesPage() {
           <p className="text-lg text-muted-foreground leading-relaxed">
             DLSS 5 is public now, but that does not make every announced game live. You can
             play it today in NBA 2K27, in Hogwarts Legacy since November 5, in War Thunder
-            since November 12, and in Where Winds Meet since November 23. The rest of the list still needs game-specific patch notes and
+            since November 12, and in Where Winds Meet since November 23. Four more games got it from
+            their developers: two Metro Redux games, Assetto Corsa Rally and Assetto Corsa EVO. The rest of the list still needs game-specific patch notes and
             visible settings before a title should be called supported.
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -402,9 +458,9 @@ export default function Dlss5GamesPage() {
           <div className="rounded-lg border border-green-500/30 bg-green-500/5 p-5">
             <h2 className="font-bold mb-2">Fast answer</h2>
             <p className="text-sm text-foreground/80 leading-relaxed">
-              Four games have DLSS 5 now: NBA 2K27, Hogwarts Legacy (since November 5),
-              War Thunder (since November 12), and Where Winds Meet (since November 23), all
-              on RTX 50 desktop and laptop GPUs and RTX Spark. Other named titles
+              Eight games have DLSS 5 now on RTX 50 cards. NVIDIA lists NBA 2K27, Hogwarts Legacy,
+              War Thunder and Where Winds Meet. Metro 2033 Redux, Metro: Last Light Redux, Assetto
+              Corsa Rally and Assetto Corsa EVO have it too, added by their developers. Other named titles
               remain announced until their own patch is public.
             </p>
           </div>
@@ -444,7 +500,7 @@ export default function Dlss5GamesPage() {
           </div>
 
           <figure className="rounded-lg border border-border p-4 sm:p-5">
-            <figcaption className="mb-4 text-sm font-semibold">DLSS 5 rollout in 2026</figcaption>
+            <figcaption className="mb-4 text-sm font-semibold">NVIDIA&apos;s DLSS 5 rollout in 2026</figcaption>
             <ol className="relative grid gap-4 sm:grid-cols-5 sm:gap-3">
               {rolloutTimeline.map((step) => (
                 <li key={step.iso} className="relative flex gap-3 sm:block">
@@ -463,7 +519,7 @@ export default function Dlss5GamesPage() {
               ))}
             </ol>
             <p className="mt-4 text-xs text-muted-foreground">
-              All five steps are live. RTX 40 still has no DLSS 5 date.
+              All five steps are live. Developers also added it to the Metro Redux games (Oct 22), Assetto Corsa Rally (Nov 19) and Assetto Corsa EVO (Dec 9). RTX 40 still has no DLSS 5 date.
             </p>
           </figure>
 
@@ -546,9 +602,9 @@ export default function Dlss5GamesPage() {
           <h2 className="text-2xl font-bold mb-4">Announced DLSS 5 games so far</h2>
           <p className="text-foreground/80 leading-relaxed mb-5">
             The table below uses NVIDIA&apos;s announcement as the source of truth. The
-            important distinction is between announced and playable. On December 22 we checked every title against{" "}
+            important distinction is between announced and playable. On December 26 we checked every title against{" "}
             <a href="https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/" className="text-blue-400 hover:underline">NVIDIA&apos;s RTX games list</a>{" "}
-            (updated December 10): only the four live games are marked with 3D-Guided Neural Rendering. The newest
+            (updated December 10): it marks four of the eight live games with 3D-Guided Neural Rendering. The other four come from their developers. The newest
             announcement is Atomic Heart: The CUBE, which has no release date. Platform means the DLSS 5 path, not
             every platform on which the base game is sold.
             Looking for a game that is not listed? See{" "}
@@ -620,7 +676,7 @@ export default function Dlss5GamesPage() {
             <h2 className="text-2xl font-bold mb-3">Release timing</h2>
             <div className="space-y-4 text-foreground/80 leading-relaxed">
               <p>
-                The date answer is split: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet are available with documented RTX 50 support, while most other named titles still need their own public
+                The date answer is split: eight games are available on RTX 50 cards, while the other named titles still need their own public
                 updates before this tracker marks them live.
               </p>
               <p>

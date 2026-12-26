@@ -321,7 +321,7 @@ export default function CyberpunkDlss5Page() {
       <section id="try-dlss-5" className="mb-12 scroll-mt-24 space-y-4 leading-relaxed text-foreground/80">
         <h2 className="text-2xl font-bold text-foreground">Want to see real DLSS 5?</h2>
         <p>
-          It is live in <Link href="/dlss-5-games" className="text-blue-400 hover:underline">four PC games</Link>: NBA 2K27,
+          It is live in <Link href="/dlss-5-games" className="text-blue-400 hover:underline">eight PC games</Link>, including NBA 2K27,
           Hogwarts Legacy, War Thunder and Where Winds Meet. You need an RTX 50 card or an RTX Spark laptop, or a GeForce NOW
           Ultimate membership. To judge the look first, drag through our{" "}
           <Link href="/dlss-5-comparison" className="text-blue-400 hover:underline">DLSS 5 on vs off comparison</Link>.

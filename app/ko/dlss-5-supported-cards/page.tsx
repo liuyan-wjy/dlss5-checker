@@ -8,8 +8,8 @@ const PAGE_URL = "https://www.dlss5.net/ko/dlss-5-supported-cards";
 const TITLE = "DLSS 5 지원 그래픽카드: RTX 50 확정·RTX 40 예정 [2026]";
 const DESCRIPTION =
   "DLSS 5 지원 그래픽카드 전체 목록. RTX 50·RTX Spark 공식 지원, RTX 40 지원 예정(일정 미정), RTX 30·20 미지원 및 GTX·AMD·Intel 호환 여부를 NVIDIA 공식 출처로 정리했습니다.";
-const CHECKED = "2026-11-24";
-const CHECKED_LABEL = "2026년 11월 24일";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "2026년 12월 26일";
 
 const SOURCES = {
   nvidiaKr: "https://www.nvidia.com/ko-kr/geforce/technologies/dlss/",
@@ -77,7 +77,7 @@ const STATUS_COPY: Record<
     short: "RTX 40 시리즈",
     verdict: "지원 예정 (일정 미정)",
     title: "RTX 40 시리즈: 추후 지원 예정, 아직 날짜 미정",
-    note: "NVIDIA는 RTX 50 최적화 이후 RTX 40 시리즈 지원을 계획 중이라고 밝혔으나, 2026년 11월 24일 기준 공개된 출시일이나 로컬 설정은 없습니다. 현재는 슈퍼 해상도, DLAA, 레이 리컨스트럭션, 프레임 생성(2X)을 그대로 쓸 수 있습니다.",
+    note: "NVIDIA는 RTX 50 최적화 이후 RTX 40 시리즈 지원을 계획 중이라고 밝혔으나, 2026년 12월 26일 기준 공개된 출시일이나 로컬 설정은 없습니다. 현재는 슈퍼 해상도, DLAA, 레이 리컨스트럭션, 프레임 생성(2X)을 그대로 쓸 수 있습니다.",
     dot: "bg-yellow-400",
     box: "border-yellow-500/30 bg-yellow-500/5",
     text: "text-yellow-400",
@@ -131,7 +131,7 @@ const faqs = [
   {
     question: "현재 DLSS 5를 공식 지원하는 그래픽카드는 무엇인가요?",
     answer:
-      "2026년 11월 24일 기준, 로컬 PC에서 공식 지원되는 모델은 GeForce RTX 50 시리즈(RTX 5050~5090 데스크톱 및 노트북)와 RTX Spark 노트북입니다. NBA 2K27, 호그와트 레거시, 워 썬더, 연운(Where Winds Meet) 등 현재 출시된 4개 게임 모두 동일한 하드웨어 기준을 따릅니다.",
+      "2026년 12월 26일 기준, 로컬 PC에서 공식 지원되는 모델은 GeForce RTX 50 시리즈(RTX 5050~5090 데스크톱 및 노트북)와 RTX Spark 노트북입니다. NBA 2K27, 호그와트 레거시, 워 썬더, 연운(Where Winds Meet) 등 현재 DLSS 5를 지원하는 8개 게임 모두 동일한 하드웨어 기준을 따릅니다.",
   },
   {
     question: "RTX 40 시리즈(4060, 4070, 4080, 4090)는 언제 DLSS 5를 지원하나요?",
@@ -151,7 +151,7 @@ const faqs = [
   {
     question: "DLSS 5를 지원하는 게임은 현재 몇 개인가요?",
     answer:
-      "2026년 11월 24일 기준 실제 플레이 가능한 게임은 NBA 2K27(9월 3일), 호그와트 레거시(11월 5일), 워 썬더(11월 12일), Where Winds Meet(11월 23~24일) 총 4개입니다. 스타필드, 바이오하자드 레퀴엠 등 나머지 발표작은 패치 공개 전까지 예정 상태로 구분합니다.",
+      "2026년 12월 26일 기준 실제 플레이 가능한 게임은 NBA 2K27(9월 3일), 메트로 2033 리덕스와 메트로: 라스트 라이트 리덕스(10월 22일), 호그와트 레거시(11월 5일), 워 썬더(11월 12일), 아세토 코르사 랠리(11월 19일), Where Winds Meet(11월 23~24일), 아세토 코르사 EVO(12월 9일)로 총 8개입니다. 스타필드, 바이오하자드 레퀴엠 등 나머지 발표작은 패치 공개 전까지 예정 상태로 구분합니다.",
   },
   {
     question: "비공식 모드(DLSS 5 Swapper, Manager 등)로 구형 카드에서 켜도 안전한가요?",
@@ -189,7 +189,7 @@ export default function KoreanSupportedCardsPage() {
       headline: TITLE,
       description: DESCRIPTION,
       inLanguage: "ko",
-      datePublished: CHECKED,
+      datePublished: "2026-11-24",
       dateModified: CHECKED,
       mainEntityOfPage: PAGE_URL,
       author: { "@type": "Person", name: "liuyan-wjy", url: "https://www.dlss5.net/about" },
@@ -267,7 +267,7 @@ export default function KoreanSupportedCardsPage() {
             <p className="leading-relaxed text-foreground/85">
               따라서 DLSS 5를 켜면 화질은 바뀌지만 추가 GPU 연산이 필요합니다. 2026년 10월 NVIDIA가 배포한
               개선 모델은 초기 9월 모델 대비 GPU 연산 비용을 약 절반으로, 4K VRAM 점유율을 약 20% 줄였지만
-              여전히 무료 프레임 상승 옵션은 아닙니다. 현재 공식 적용된 4개 게임(NBA 2K27, 호그와트 레거시,
+              여전히 무료 프레임 상승 옵션은 아닙니다. 현재 공식 적용된 게임 중 4개(NBA 2K27, 호그와트 레거시,
               워 썬더, Where Winds Meet) 모두 게임 설정 안에서 DLSS 슈퍼 해상도·프레임 생성과 별도 스위치로
               분리되어 있습니다.
             </p>
@@ -376,7 +376,7 @@ export default function KoreanSupportedCardsPage() {
             </Link>
             <Link href="/dlss-5-games" lang="en" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">DLSS 5 지원 게임 전체 트래커 (영어)</div>
-              <p className="text-sm text-muted-foreground">출시 완료 4개 타이틀과 예정작 현황을 한눈에 확인하세요.</p>
+              <p className="text-sm text-muted-foreground">출시 완료 8개 타이틀과 예정작 현황을 한눈에 확인하세요.</p>
             </Link>
           </section>
 

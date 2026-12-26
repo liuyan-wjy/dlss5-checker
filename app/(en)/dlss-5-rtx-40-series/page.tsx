@@ -38,7 +38,7 @@ const faqItems = [
   {
     question: "Will DLSS 5 be on RTX 40 series?",
     answer:
-      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of December 22, 2026 it is not available and has no public release date. All four live DLSS 5 games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) list RTX 50, RTX Spark, and GeForce NOW only. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
+      "NVIDIA has said RTX 40 support is planned after RTX 50 optimization, but as of December 22, 2026 it is not available and has no public release date. NVIDIA lists RTX 50, RTX Spark and GeForce NOW for NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet, and none of the other four live games supports RTX 40 either. RTX 40 cards still support current features such as Frame Generation, Super Resolution, Ray Reconstruction, and DLAA.",
   },
   {
     question: "Does RTX 4090 support DLSS 5?",

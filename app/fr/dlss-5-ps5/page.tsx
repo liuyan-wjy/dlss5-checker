@@ -124,7 +124,7 @@ const devices: DeviceRow[] = [
   {
     device: "PC Windows avec RTX 50 / RTX Spark",
     gpu: "NVIDIA GeForce RTX 50 / RTX Spark",
-    local: "Oui, dans les 4 jeux live",
+    local: "Oui, dans les 8 jeux live",
     badge: "border-green-500/30 bg-green-500/10 text-green-300",
     route:
       "Installez le pilote Game Ready officiel (621.24 WHQL ou plus récent) puis activez Neural Rendering dans les options du jeu.",
@@ -152,7 +152,7 @@ const compareRows = [
   },
   {
     feature: "DLSS 5 Neural Rendering ?",
-    dlss5: "Oui (actif dans NBA 2K27, Hogwarts Legacy, War Thunder et Where Winds Meet)",
+    dlss5: "Oui (actif dans 8 jeux, dont NBA 2K27 et Hogwarts Legacy)",
     pssr: "Non — architecture matérielle AMD et technologie propriétaire Sony distincte",
     switch2: "Non — aucune annonce de Nintendo ni de NVIDIA",
   },
@@ -689,7 +689,7 @@ export default function FrenchDlss5Ps5Page() {
           >
             <div className="mb-1 font-semibold">Liste complète des jeux DLSS 5 (EN)</div>
             <p className="text-sm text-muted-foreground">
-              Suivi des 4 jeux actifs et des titres annoncés sans date de sortie.
+              Suivi des 8 jeux actifs et des titres annoncés sans date de sortie.
             </p>
           </Link>
           <Link

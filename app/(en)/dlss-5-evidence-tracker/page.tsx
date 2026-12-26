@@ -61,7 +61,7 @@ const evidenceRows: {
   {
     question: "Is DLSS 5 available to players today?",
     currentAnswer:
-      "Yes, in four games on RTX 50 desktop and laptop GPUs and RTX Spark: NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet.",
+      "Yes, in eight games on RTX 50 desktop and laptop GPUs and RTX Spark: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO.",
     evidence: "NVIDIA DLSS 5 launch article",
     sourceHref: NVIDIA_DLSS5,
     status: "Confirmed",
@@ -111,10 +111,10 @@ const evidenceRows: {
   {
     question: "Are the named games final launch support?",
     currentAnswer:
-      "NBA 2K27 and Hogwarts Legacy (live since November 5, 2026) are verified. War Thunder joined on November 12 and Where Winds Meet on November 23. NVIDIA's games list, updated December 10, marks only these four with 3D-Guided Neural Rendering. Other named games still need their own patch.",
+      "NBA 2K27 and Hogwarts Legacy (live since November 5, 2026) are verified. War Thunder joined on November 12 and Where Winds Meet on November 23. NVIDIA's games list, updated December 10, marks only these four with 3D-Guided Neural Rendering. The developers of Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO added DLSS 5 on their own, which makes eight. Other named games still need their own patch.",
     evidence: "NVIDIA RTX games list",
     sourceHref: "https://www.nvidia.com/en-us/geforce/news/nvidia-rtx-games-engines-apps/",
-    status: "Four verified games; others pending",
+    status: "Eight live games, four on NVIDIA's list; others pending",
     confidence: "High",
     whatWouldChangeIt: "Individual game patch notes confirming the exact mode, date, and supported GPU tiers.",
   },
@@ -177,7 +177,7 @@ const faqItems = [
   {
     question: "What is confirmed about DLSS 5 right now?",
     answer:
-      "DLSS 5 is live in four games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet) for RTX 50 desktop and laptop GPUs and RTX Spark. NVIDIA describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
+      "DLSS 5 is live in eight games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033 Redux, Metro: Last Light Redux, Assetto Corsa Rally and Assetto Corsa EVO) for RTX 50 desktop and laptop GPUs and RTX Spark. NVIDIA describes it as 3D-guided Neural Rendering focused on lighting, materials, and visual fidelity.",
   },
   {
     question: "Is RTX 40 confirmed for DLSS 5?",
@@ -274,7 +274,7 @@ export default function Dlss5EvidenceTrackerPage() {
           <h2 className="text-2xl font-bold mb-3">Is DLSS 5 confirmed?</h2>
           <p className="text-foreground/80 leading-relaxed">
             Yes. NVIDIA has launched DLSS 5 as a real-time neural rendering feature for
-            visual fidelity, and it is live in four games. What still needs tracking is the broader rollout:
+            visual fidelity, and it is live in eight games. What still needs tracking is the broader rollout:
             RTX 40 timing, other game patches, and per-game settings.
           </p>
         </section>

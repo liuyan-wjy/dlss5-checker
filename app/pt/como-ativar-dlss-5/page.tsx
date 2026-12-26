@@ -95,7 +95,7 @@ export default function ComoAtivarDlss5Page() {
         <p className="text-lg text-muted-foreground leading-relaxed">
           Baixe o driver pela NVIDIA e obtenha a integração do DLSS 5 pela atualização de um jogo compatível.
           Para usar o recurso oficialmente no próprio computador, você precisa hoje de uma RTX 50 de desktop ou notebook, ou de um notebook RTX Spark.
-          NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet já têm o recurso.
+          Oito jogos já têm o recurso, entre eles NBA 2K27, Hogwarts Legacy, War Thunder e Where Winds Meet.
           Não existe um instalador oficial universal que adicione
           Neural Rendering a qualquer jogo. Este site é um guia independente, não um distribuidor de drivers.
         </p>

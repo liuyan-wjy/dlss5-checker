@@ -7,8 +7,8 @@ import { OG_IMAGE_DE } from "@/lib/og-image";
 const PAGE_URL = "https://www.dlss5.net/de/dlss-5-grafikkarten";
 const TITLE = "DLSS 5: Welche Grafikkarten werden unterstützt? [2026]";
 const DESCRIPTION = "Welche Grafikkarten unterstützen DLSS 5? RTX 50 und RTX Spark sind bestätigt, RTX 40 ist geplant. Status und Unterschiede zu DLSS 4.5 im Überblick.";
-const CHECKED = "2026-11-24";
-const CHECKED_LABEL = "24. November 2026";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "26. Dezember 2026";
 
 const SOURCES = {
   launch: "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/",
@@ -167,7 +167,7 @@ const faqItems = [
   },
   {
     question: "Welche Spiele unterstützen DLSS 5?",
-    answer: "Aktuell NBA 2K27, seit dem 5. November 2026 Hogwarts Legacy seit dem 12. November War Thunder und seit dem 23. November Where Winds Meet. Weitere Titel wie Starfield und Resident Evil Requiem sind angekündigt, aber noch nicht verfügbar.",
+    answer: "Acht Spiele: NBA 2K27, Metro 2033 Redux und Metro: Last Light Redux (seit 22. Oktober), Hogwarts Legacy (seit 5. November), War Thunder (seit 12. November), Assetto Corsa Rally (seit 19. November), Where Winds Meet (seit 23. November) und Assetto Corsa EVO (seit 9. Dezember 2026). Weitere Titel wie Starfield und Resident Evil Requiem sind angekündigt, aber noch nicht verfügbar.",
   },
   {
     question: "Wie viele FPS kostet DLSS 5?",

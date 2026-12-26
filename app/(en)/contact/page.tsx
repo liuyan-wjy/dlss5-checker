@@ -92,7 +92,7 @@ export default function ContactPage() {
           <h2 className="text-lg font-semibold mb-2">Editorial Feedback</h2>
           <p className="text-muted-foreground text-sm">
             Send feedback when a page is confusing, overstates a launch claim, misses an
-            important caveat, or should link to a stronger source. DLSS 5 is available in four games on RTX 50 GPUs. We label other game updates and RTX 40 support as
+            important caveat, or should link to a stronger source. DLSS 5 is available in eight games on RTX 50 GPUs. We label other game updates and RTX 40 support as
             planned or pending until their own release documentation confirms availability.
           </p>
         </div>

@@ -8,8 +8,8 @@ const PAGE_URL = "https://www.dlss5.net/de/dlss-5-spiele";
 const TITLE = "DLSS 5 Spiele-Liste: Welche Games unterstützen DLSS 5? [2026]";
 const DESCRIPTION = "Alle DLSS-5-Spiele im Überblick: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet sind live auf RTX 50 und RTX Spark. Dazu alle angekündigten Titel.";
 const PUBLISHED = "2026-11-24";
-const CHECKED = "2026-12-22";
-const CHECKED_LABEL = "22. Dezember 2026";
+const CHECKED = "2026-12-26";
+const CHECKED_LABEL = "26. Dezember 2026";
 
 const SOURCES = {
   launch: "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/",
@@ -73,7 +73,8 @@ const liveGames = [
     since: "11./12. November 2026",
     driver: "621.14 WHQL oder neuer",
     hardware: "RTX 50 (Desktop & Laptop), RTX Spark, GeForce NOW Ultimate (seit 26. Nov.)",
-    setting: "Settings → Graphics → Display → Neural Rendering (Update Eagle's Shadow / Patch 2.61.0.42+)",
+    setting: "Settings → Graphics → Display → Neural Rendering (Taste F9 zum Umschalten)",
+    guideHref: "/games/war-thunder-dlss-5",
   },
   {
     name: "Where Winds Meet",
@@ -82,6 +83,30 @@ const liveGames = [
     hardware: "RTX 50 (Desktop & Laptop), RTX Spark, GeForce NOW Ultimate",
     setting: "PC-Update installieren, Neural Rendering im Grafikmenü aktivieren; optional mit Stilreglern anpassbar",
     guideHref: "/games/where-winds-meet-dlss-5",
+  },
+  {
+    name: "Metro 2033 Redux & Metro: Last Light Redux",
+    since: "22. Oktober 2026",
+    driver: "Kein Mindesttreiber veröffentlicht; am besten den neuesten nehmen",
+    hardware: "RTX 50. GeForce NOW mit DLSS 5 ist nicht bestätigt",
+    setting: "Video-Einstellungen: DLSS als Upscaler wählen, dann DLSS-NR einschalten",
+    source: { label: "TweakTown", href: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html" },
+  },
+  {
+    name: "Assetto Corsa Rally",
+    since: "19. November 2026",
+    driver: "Kein Mindesttreiber veröffentlicht; am besten den neuesten nehmen",
+    hardware: "RTX 50. GeForce NOW mit DLSS 5 ist nicht bestätigt",
+    setting: "In den Grafikeinstellungen; den genauen Menüpunkt nennt das Studio nicht",
+    source: { label: "FramesGames", href: "https://framesgames.com/dlss-5-assetto-corsa-rally/" },
+  },
+  {
+    name: "Assetto Corsa EVO",
+    since: "9. Dezember 2026",
+    driver: "Kein Mindesttreiber veröffentlicht; am besten den neuesten nehmen",
+    hardware: "RTX 50, laut Notebookcheck auch RTX Spark und GeForce NOW Ultimate",
+    setting: "Grafikeinstellungen → Abschnitt Neural Rendering mit sieben Optionen",
+    source: { label: "FramesGames", href: "https://framesgames.com/dlss-5-assetto-corsa-evo/" },
   },
 ];
 
@@ -102,7 +127,7 @@ const faqs = [
   {
     question: "Welche Spiele unterstützen DLSS 5 aktuell schon?",
     answer:
-      "Stand 22. Dezember 2026 laufen vier Spiele offiziell mit DLSS 5 Neural Rendering: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 11./12. November; aktualisiertes Modell am 25. Nov.) und Where Winds Meet (seit 23./24. November). Alle vier setzen lokal eine GeForce RTX 50 oder einen RTX-Spark-Laptop voraus.",
+      "Stand 26. Dezember 2026 laufen acht Spiele mit DLSS 5 Neural Rendering. NVIDIA führt vier davon: NBA 2K27 (seit 3. September), Hogwarts Legacy (seit 5. November), War Thunder (seit 11./12. November; aktualisiertes Modell am 25. Nov.) und Where Winds Meet (seit 23./24. November). Dazu kommen Metro 2033 Redux und Metro: Last Light Redux (22. Oktober), Assetto Corsa Rally (19. November) und Assetto Corsa EVO (9. Dezember). Lokal brauchst du dafür eine GeForce RTX 50; für die vier Spiele auf NVIDIAs Liste geht auch ein RTX-Spark-Laptop.",
   },
   {
     question: "Kann ich DLSS-5-Spiele auf einer RTX 40 oder RTX 30 mit Neural Rendering spielen?",
@@ -117,7 +142,7 @@ const faqs = [
   {
     question: "Gibt es DLSS-5-Spiele über die Cloud ohne RTX 50?",
     answer:
-      "Ja. Über GeForce NOW Ultimate auf NVIDIA-Servern der RTX-5080-Klasse lassen sich alle vier Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder (seit 26. Nov.) und Where Winds Meet — streamen. Voraussetzung sind das Ultimate-Abo, die PC-Lizenz des Spiels und ein unterstützter Server-Standort.",
+      "Ja. Über GeForce NOW Ultimate auf NVIDIA-Servern der RTX-5080-Klasse lassen sich vier der acht Live-Titel — NBA 2K27, Hogwarts Legacy, War Thunder (seit 26. Nov.) und Where Winds Meet — streamen. Voraussetzung sind das Ultimate-Abo, die PC-Lizenz des Spiels und ein unterstützter Server-Standort.",
   },
   {
     question: "Ersetzt DLSS 5 in diesen Spielen DLSS Super Resolution oder Multi Frame Generation?",
@@ -179,9 +204,10 @@ export default function GermanGamesPage() {
             DLSS 5 Spiele-Liste: Live-Titel und angekündigte Games
           </h1>
           <p className="text-lg leading-relaxed text-muted-foreground">
-            Nicht jedes von NVIDIA genannte Spiel unterstützt DLSS 5 bereits heute. Aktuell bieten vier
-            PC-Spiele echtes 3D-Guided Neural Rendering für GeForce RTX 50 und RTX Spark: NBA 2K27,
-            Hogwarts Legacy, War Thunder und seit dem 23./24. November 2026 auch Where Winds Meet.
+            Nicht jedes von NVIDIA genannte Spiel unterstützt DLSS 5 bereits heute. Aktuell bieten acht
+            PC-Spiele echtes 3D-Guided Neural Rendering für GeForce RTX 50. Vier davon führt NVIDIA selbst: NBA 2K27,
+            Hogwarts Legacy, War Thunder und Where Winds Meet. Bei vier weiteren haben es die Entwickler
+            selbst eingebaut.
           </p>
         </header>
 
@@ -189,14 +215,14 @@ export default function GermanGamesPage() {
           <div className="rounded-lg border border-green-500/30 bg-green-500/5 p-5">
             <h2 className="mb-2 font-bold text-green-400">Aktuell spielbar</h2>
             <p className="text-sm leading-relaxed text-foreground/85">
-              Vier Spiele sind live: NBA 2K27, Hogwarts Legacy, War Thunder und Where Winds Meet. Alle
-              nutzen inzwischen das schnellere Oktober-2026-Modell von NVIDIA.
+              Acht Spiele sind live: NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet, Metro 2033
+              Redux, Metro: Last Light Redux, Assetto Corsa Rally und Assetto Corsa EVO.
             </p>
           </div>
           <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/5 p-5">
             <h2 className="mb-2 font-bold text-yellow-400">Hardware-Grenze bleibt</h2>
             <p className="text-sm leading-relaxed text-foreground/85">
-              Lokal laufen alle vier Updates auf RTX-50-Grafikkarten und RTX-Spark-Laptops. RTX 40 ist
+              Lokal brauchst du für alle acht Spiele eine RTX-50-Grafikkarte. RTX 40 ist
               weiterhin ohne Termin geplant.{" "}
               <Link href="/de/dlss-5-grafikkarten" className="text-blue-400 hover:underline">
                 Komplette Grafikkarten-Liste prüfen
@@ -214,7 +240,7 @@ export default function GermanGamesPage() {
         </section>
 
         <section id="live-spiele" className="mb-10 space-y-4">
-          <h2 className="text-2xl font-bold">Diese 4 Spiele unterstützen DLSS 5 jetzt live</h2>
+          <h2 className="text-2xl font-bold">Diese 8 Spiele unterstützen DLSS 5 jetzt live</h2>
           <p className="leading-relaxed text-foreground/80">
             Seit dem Oktober-Update liefert NVIDIA für neue Spiele direkt das überarbeitete
             Neural-Rendering-Modell aus. Laut NVIDIA benötigt es rund die Hälfte der GPU-Rechenzeit des
@@ -245,6 +271,11 @@ export default function GermanGamesPage() {
                     <dd>{game.setting}</dd>
                   </div>
                 </dl>
+                {game.source && (
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Quelle: <a href={game.source.href} lang="en" className="text-blue-400 hover:underline">{game.source.label}</a>. Nicht auf NVIDIAs eigener DLSS-5-Liste.
+                  </p>
+                )}
                 {game.guideHref && (
                   <p className="mt-3 text-sm">
                     <Link href={game.guideHref} lang="en" className="text-blue-400 hover:underline">
@@ -307,7 +338,7 @@ export default function GermanGamesPage() {
             Viele Spieler verwechseln DLSS 4.5 (Super Resolution und Dynamic Multi Frame Generation) mit
             DLSS 5 Neural Rendering. Ein Spiel kann im Grafikmenü durchaus „NVIDIA DLSS“ anzeigen, ohne
             dass DLSS 5 integriert ist. Prüfe daher immer drei Punkte zusammen: erstens ob das Spiel oben
-            unter den vier Live-Titeln steht, zweitens ob der passende Game-Ready-Treiber installiert ist
+            unter den acht Live-Titeln steht, zweitens ob der passende Game-Ready-Treiber installiert ist
             und drittens ob deine Grafikkarte zur RTX-50- oder RTX-Spark-Familie gehört. Eine Schritt-für-Schritt-Prüfung
             findest du in unserem{" "}
             <Link href="/de/dlss-5-aktivieren" className="text-blue-400 hover:underline">
