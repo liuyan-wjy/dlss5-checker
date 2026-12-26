@@ -545,7 +545,7 @@ const gameGuides: Record<Dlss5GameGuideKey, GameGuide> = {
     nextProof:
       "For local PC play, confirm four things together: an RTX 50 or RTX Spark GPU, NVIDIA Game Ready Driver 621.24 WHQL or newer, the November 23/24 Where Winds Meet client update, and the DLSS 5 Neural Rendering toggle visible inside the in-game graphics settings.",
     confirmed: [
-      "Where Winds Meet became the fourth live DLSS 5 game on November 23, 2026 (November 24 UTC+8), following NBA 2K27, Hogwarts Legacy, and War Thunder.",
+      "Where Winds Meet got DLSS 5 on November 23, 2026 (November 24 UTC+8). It is one of four games on NVIDIA's own DLSS 5 list, with NBA 2K27, Hogwarts Legacy, and War Thunder.",
       "Both NVIDIA's November 11 driver release and Where Winds Meet's official November 23 announcement name GeForce Game Ready Driver 621.24 WHQL.",
       "Confirmed local hardware is GeForce RTX 50 Series desktop and laptop GPUs and RTX Spark systems; RTX 40 is still not included.",
       "The update ships with NVIDIA's faster October 2026 Neural Rendering model (NVIDIA cites ~118M parameters, 24% smaller size, ~20% less 4K VRAM, and roughly half the GPU cost of the September launch model).",

@@ -315,7 +315,7 @@ export default function Dlss5EvidenceTrackerPage() {
               {" "}<a href={NVIDIA_OCTOBER_UPDATE} className="text-blue-400 hover:underline">October update ↗</a>
             </li>
             <li className="rounded-lg border border-border p-4">
-              <strong>November 5, 2026: Second live game.</strong> Hogwarts Legacy got DLSS 5
+              <strong>November 5, 2026: Hogwarts Legacy goes live.</strong> Hogwarts Legacy got DLSS 5
               on RTX 50, RTX Spark, and GeForce NOW Ultimate with driver 621.14. NVIDIA also
               dated War Thunder (mid-November) and Where Winds Meet (November 23). RTX 40 is
               still not included.
@@ -323,13 +323,13 @@ export default function Dlss5EvidenceTrackerPage() {
               {" "}<Link href="/games/hogwarts-legacy-dlss-5" className="text-blue-400 hover:underline">Hogwarts Legacy guide</Link>
             </li>
             <li className="rounded-lg border border-border p-4">
-              <strong>November 12, 2026: Third live game.</strong> War Thunder added DLSS 5
+              <strong>November 12, 2026: War Thunder goes live.</strong> War Thunder added DLSS 5
               with its Eagle&apos;s Shadow major update, on RTX 50 and RTX Spark. RTX 40 is still
               not included.
               {" "}<a href="https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/" className="text-blue-400 hover:underline">NVIDIA War Thunder article ↗</a>
             </li>
             <li className="rounded-lg border border-border p-4">
-              <strong>November 23, 2026: Fourth live game.</strong> Where Winds Meet added DLSS 5 (November 24
+              <strong>November 23, 2026: Where Winds Meet goes live.</strong> Where Winds Meet added DLSS 5 (November 24
               outside North America) with driver 621.24.
               {" "}<Link href="/games/where-winds-meet-dlss-5" className="text-blue-400 hover:underline">Where Winds Meet guide</Link>
             </li>

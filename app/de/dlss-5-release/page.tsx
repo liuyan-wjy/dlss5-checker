@@ -227,7 +227,7 @@ const timelineRows = [
     date: "5. November 2026",
     event: "Hogwarts Legacy startet",
     detail:
-      "Zweites offizielles DLSS-5-Spiel auf RTX 50, RTX Spark und GeForce NOW Ultimate (Treiber 621.14, Tastenkürzel Shift+Alt+B).",
+      "DLSS 5 startet auf RTX 50, RTX Spark und GeForce NOW Ultimate (Treiber 621.14, Tastenkürzel Shift+Alt+B).",
     sourceLabel: "NVIDIA November-Artikel",
     href: SOURCES.nvidiaNovember,
   },
