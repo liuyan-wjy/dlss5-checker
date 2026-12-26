@@ -533,7 +533,7 @@ export default function FrenchSetupGuidePage() {
                 className="rounded-xl border border-white/10 bg-white/[0.025] p-4"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <Link href={row.href} lang="en" className="font-bold text-blue-400 hover:underline">
+                  <Link href={row.href} lang="en" className="inline-flex min-h-11 items-center font-bold text-blue-400 hover:underline">
                     {row.game} →
                   </Link>
                   <span className="font-mono text-xs font-semibold text-emerald-300">{row.hotkey}</span>
@@ -678,7 +678,7 @@ export default function FrenchSetupGuidePage() {
                 key={item.question}
                 className="group rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3.5"
               >
-                <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground sm:text-base">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground sm:text-base">
                   <span>{item.question}</span>
                   <ChevronDown
                     className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150 group-open:rotate-180"
