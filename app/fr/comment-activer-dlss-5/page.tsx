@@ -86,7 +86,7 @@ const LIVE_GAMES_FR = [
     date: "11–12 nov. 2026 (modèle maj 25 nov.)",
     driver: "621.14 WHQL+",
     menu: "Settings → Graphics → Display → Neural Rendering",
-    hotkey: "Interrupteur menu",
+    hotkey: "F9",
     gfn: "Oui (GFN Ultimate, 26 nov.)",
   },
   {

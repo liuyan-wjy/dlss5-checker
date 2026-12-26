@@ -32,7 +32,7 @@ const REVIEWED = "2026-12-19";
 const jogos = [
   { jogo: "NBA 2K27", href: "/games/nba-2k27-dlss-5", desde: "3 de setembro de 2026", menu: "Features → Video Settings → DLSS Neural Rendering", atalho: "F9", driver: "616.64 WHQL ou mais novo" },
   { jogo: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", desde: "5 de novembro de 2026", menu: "Game Settings → Display Settings → Upscale Type: NVIDIA DLSS → Neural Rendering", atalho: "Shift+Alt+B", driver: "621.14 WHQL ou mais novo" },
-  { jogo: "War Thunder", desde: "11–12 de novembro de 2026", menu: "Settings → Graphics → Display → Neural Rendering (Eagle's Shadow)", atalho: "Interruptor no menu (atalho não documentado)", driver: "621.14 WHQL ou mais novo" },
+  { jogo: "War Thunder", desde: "11–12 de novembro de 2026", menu: "Settings → Graphics → Display → Neural Rendering (Eagle's Shadow)", atalho: "F9", driver: "621.14 WHQL ou mais novo" },
   { jogo: "Where Winds Meet", desde: "23 de novembro de 2026 (24 fora da América do Norte)", menu: "Atualize o jogo e ative Neural Rendering nas opções gráficas", atalho: "Não documentado", driver: "621.24 WHQL ou mais novo" },
 ];
 
@@ -41,7 +41,7 @@ const problemas = [
   { sintoma: "Aparece, mas está cinza (desabilitada) numa RTX 50", solucao: "Em alguns jogos o Neural Rendering é uma subopção do DLSS: primeiro escolha NVIDIA DLSS como upscaler (no Hogwarts Legacy, Upscale Type). Depois atualize o driver e reinicie o jogo." },
   { sintoma: "Cinza num notebook gamer", solucao: "O jogo pode estar rodando no vídeo integrado. Em Configurações do Windows → Sistema → Tela → Gráficos, defina o jogo como Alto desempenho, ou ative o modo de GPU dedicada do notebook, e abra o jogo de novo." },
   { sintoma: "Ligou, mas o FPS caiu", solucao: "É esperado: o Neural Rendering consome GPU. Mantenha-o ligado e baixe o Super Resolution para Equilibrado ou Desempenho, ou ative a geração de quadros se a sua placa tiver." },
-  { sintoma: "Rostos ou materiais parecem estranhos", solucao: "Compare a mesma cena com o atalho do jogo (F9 no NBA 2K27, Shift+Alt+B no Hogwarts Legacy). O efeito é opcional e desligá-lo não muda as outras opções de DLSS." },
+  { sintoma: "Rostos ou materiais parecem estranhos", solucao: "Compare a mesma cena com o atalho do jogo (F9 no NBA 2K27 e no War Thunder, Shift+Alt+B no Hogwarts Legacy). O efeito é opcional e desligá-lo não muda as outras opções de DLSS." },
 ];
 
 const faqItems = [

@@ -126,7 +126,7 @@ const reviewerNotes = [
 const toggles = [
   { game: "NBA 2K27", how: "Press F9 during play or in a replay.", href: "/games/nba-2k27-dlss-5#how-to-enable" },
   { game: "Hogwarts Legacy", how: "Press Shift+Alt+B once Upscale Type is NVIDIA DLSS.", href: "/games/hogwarts-legacy-dlss-5#how-to-enable" },
-  { game: "War Thunder", how: "Settings → Graphics → Display → Neural Rendering. No documented hotkey.", href: "/dlss-5-games" },
+  { game: "War Thunder", how: "Press F9 once Neural Rendering is on under Settings → Graphics → Display.", href: "/games/war-thunder-dlss-5#turn-on" },
   { game: "Where Winds Meet", how: "Neural Rendering toggle, plus Tone, Structure and Character sliders.", href: "/games/where-winds-meet-dlss-5#how-to-enable" },
 ];
 

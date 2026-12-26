@@ -61,7 +61,7 @@ const steps = [
 const gameRows = [
   { game: "NBA 2K27", menu: "Features → Video Settings → DLSS Neural Rendering", hotkey: "F9", driver: "616.64 WHQL oder neuer" },
   { game: "Hogwarts Legacy", menu: "Game Settings → Display Settings → Upscale Type: NVIDIA DLSS → Neural Rendering", hotkey: "Shift+Alt+B", driver: "621.14 WHQL oder neuer" },
-  { game: "War Thunder", menu: "Settings → Graphics → Display → Neural Rendering (Update Eagle's Shadow)", hotkey: "Schalter im Menü (Tastenkürzel nicht dokumentiert)", driver: "621.14 WHQL oder neuer" },
+  { game: "War Thunder", menu: "Settings → Graphics → Display → Neural Rendering (Update Eagle's Shadow)", hotkey: "F9", driver: "621.14 WHQL oder neuer" },
   { game: "Where Winds Meet", menu: "Update vom 23./24. Nov. laden, DLSS 5 Neural Rendering im Grafikmenü aktivieren", hotkey: "Optionaler Schalter & Regler im Menü", driver: "621.24 WHQL oder neuer" },
 ];
 
