@@ -263,7 +263,7 @@ const hardwareColumns = ["RTX 50", "RTX Spark", "GeForce NOW", "RTX 40"] as cons
 const liveGames: Array<{ title: string; href?: string; support: Support[] }> = [
   { title: "NBA 2K27", href: "/games/nba-2k27-dlss-5", support: ["yes", "yes", "yes", "no"] },
   { title: "Hogwarts Legacy", href: "/games/hogwarts-legacy-dlss-5", support: ["yes", "yes", "yes", "no"] },
-  { title: "War Thunder", support: ["yes", "yes", "yes", "no"] },
+  { title: "War Thunder", href: "/games/war-thunder-dlss-5", support: ["yes", "yes", "yes", "no"] },
   { title: "Where Winds Meet", href: "/games/where-winds-meet-dlss-5", support: ["yes", "yes", "yes", "no"] },
 ];
 
@@ -293,10 +293,10 @@ const setupCards = [
   {
     title: "War Thunder",
     path: "Settings → Graphics → Display → Neural Rendering",
-    toggle: "In-game graphics toggle (Eagle's Shadow / patch 2.61.0.42+ updated model)",
+    toggle: "F9 compares on and off",
     driver: "Driver 621.14 or newer",
-    href: NVIDIA_WAR_THUNDER,
-    linkLabel: "NVIDIA War Thunder article",
+    href: "/games/war-thunder-dlss-5#turn-on",
+    linkLabel: "War Thunder setup guide",
   },
   {
     title: "Where Winds Meet",

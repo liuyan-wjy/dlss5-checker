@@ -35,6 +35,8 @@ const newRoutes = [
   "games/cyberpunk-2077-dlss-5",
   "dlss-5-comparison",
   "mfg-unlocker",
+  "games/war-thunder-dlss-5",
+  "dlss-5-mobile",
   "dlss-5-rtx-50-series",
   "dlss-5-price",
   "dlss-5-rtx-30-series",
@@ -691,7 +693,7 @@ for (const [route, html] of generatedPages.map((html, i) => [i, html])) {
           : /<html[^>]*lang="es"/.test(html)
             ? "es"
             : "en";
-  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png", "og/cyberpunk-2077-dlss-5.png", "og/dlss-5-comparison.png", "og/mfg-unlocker.png"];
+  const pageImages = ["og/hogwarts-legacy-dlss-5.png", "og/where-winds-meet-dlss-5.png", "og/cyberpunk-2077-dlss-5.png", "og/dlss-5-comparison.png", "og/mfg-unlocker.png", "og/war-thunder-dlss-5.png", "og/dlss-5-mobile.png"];
   assert.ok(
     html.includes(`<meta property="og:image" content="https://www.dlss5.net/og/dlss5-checker-${imageLanguage}.png"`) ||
       (imageLanguage === "en" && pageImages.some((image) => html.includes(`<meta property="og:image" content="https://www.dlss5.net/${image}"`))),
@@ -1095,7 +1097,7 @@ const releaseDateHtml = readRoute("dlss-5-release-date");
 assert.match(visibleText(releaseDateHtml), /Last checked December 22, 2026/, "Release date page must reflect December 22 review date");
 assert.ok(releaseDateHtml.includes("https://blogs.nvidia.com/blog/geforce-now-thursday-community-war-thunder-reward/"), "Release date page must cite NVIDIA Nov 26 GFN Thursday post");
 const enDownloadText = visibleText(readRoute("dlss-5-download"));
-assert.match(enDownloadText, /Settings → Graphics → Display → Neural Rendering[\s\S]*In-game toggle \(no documented hotkey\)[\s\S]*621\.14 WHQL or newer/, "Download page must list War Thunder menu, toggle clarity, and 621.14 driver");
+assert.match(enDownloadText, /Settings → Graphics → Display → Neural Rendering[\s\S]*F9[\s\S]*621\.14 WHQL or newer/, "Download page must list War Thunder menu, toggle clarity, and 621.14 driver");
 assert.doesNotMatch(frSetupText, /Guide officiel vérifié/, "FR setup badge must clearly state independent guide");
 assert.match(frSetupHtml, /Voir la RTX 5060 Ti sur Amazon\.fr[\s\S]*Voir la RTX 5070 Laptop GPU sur Amazon\.fr[\s\S]*Voir la RTX 5070 sur Amazon\.fr/, "FR setup page must render ordered Amazon.fr upgrade links");
 assert.match(frSetupHtml, /Voir les offres GeForce NOW Ultimate/, "FR setup page must render French GeForce NOW Ultimate link");
@@ -1140,6 +1142,17 @@ for (const sourceRoute of ["dlss-5-games", "dlss-5-mods", "dlss-4-5-ray-reconstr
   assert.match(readRoute(sourceRoute), /href="\/games\/cyberpunk-2077-dlss-5"/, `${sourceRoute} must link to the Cyberpunk page`);
 }
 // MFG Unlocker: only the project's home page may be linked, and the anti-cheat warning must come before the guide.
+const warThunderHtml = readRoute("games/war-thunder-dlss-5");
+assert.equal((warThunderHtml.match(/role="slider"/g) || []).length, 2, "War Thunder guide must show two on/off pairs");
+assert.match(visibleText(warThunderHtml), /92[\s\S]*60 FPS/, "War Thunder guide must show rendered FPS");
+checkFaq(warThunderHtml, "games/war-thunder-dlss-5");
+const mobileHtml = readRoute("dlss-5-mobile");
+assert.match(visibleText(mobileHtml), /There is no DLSS 5 app for phones, and any DLSS 5 APK is fake/, "mobile page must answer the APK question first");
+assert.doesNotMatch(mobileHtml, /href="[^"]*\.apk/, "mobile page must never link an APK");
+checkFaq(mobileHtml, "dlss-5-mobile");
+for (const [target, sources] of [["games/war-thunder-dlss-5", ["dlss-5-games", "dlss-5-download", "dlss-5-price", "guides"]], ["dlss-5-mobile", ["dlss-5-download", "dlss-5-ps5", "guides", "games/war-thunder-dlss-5"]]]) {
+  for (const source of sources) assert.ok(readRoute(source).includes(`href="/${target}"`), `${source} must link to /${target}`);
+}
 const mfgUnlockerHtml = readRoute("mfg-unlocker");
 const mfgUnlockerText = visibleText(mfgUnlockerHtml);
 const mfgUnlockerGithubLinks = [...mfgUnlockerHtml.matchAll(/href="(https?:\/\/(?:[\w-]+\.)*(?:github\.com|githubusercontent\.com)[^"]*)"/g)].map((match) => match[1]);
@@ -1152,7 +1165,7 @@ assert.match(mfgUnlockerText, /RTX 4090\s*42\.6\s*45\.8\s*37\.2/, "MFG Unlocker 
 for (const sourceRoute of ["dlss-5-mods", "dlss-5-rtx-40-series", "dlss-5-rtx-30-series", "dlss-frame-generation-vs-multi-frame-generation", "guides"]) {
   assert.match(readRoute(sourceRoute), /href="\/mfg-unlocker"/, `${sourceRoute} must link to the MFG Unlocker page`);
 }
-for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cyberpunk-2077-dlss-5", cyberpunkHtml], ["mfg-unlocker", mfgUnlockerHtml]]) {
+for (const [route, html] of [["dlss-5-comparison", comparisonHtml], ["games/cyberpunk-2077-dlss-5", cyberpunkHtml], ["mfg-unlocker", mfgUnlockerHtml], ["games/war-thunder-dlss-5", warThunderHtml], ["dlss-5-mobile", mobileHtml]]) {
   const title = decodeHtml(metadataValue(html, /<title>([^<]+)<\/title>/, `${route} title`));
   const description = decodeHtml(metadataValue(html, /<meta name="description" content="([^"]+)"/, `${route} description`));
   assert.ok(title.length <= 60, `${route} title must fit in 60 characters (got ${title.length})`);

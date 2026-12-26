@@ -157,7 +157,7 @@ const DESKTOP_PRICE_ROWS: GpuPriceRow[] = [
 const LIVE_GAMES_COST = [
   {
     game: "War Thunder",
-    href: "/dlss-5-games",
+    href: "/games/war-thunder-dlss-5",
     priceType: "Free-to-Play ($0)",
     badge: "border-emerald-500/35 bg-emerald-500/12 text-emerald-300",
     gfnNote: "Live on RTX 50 / RTX Spark since Nov 11–12, 2026 (Eagle's Shadow; updated model Nov 25) and on GeForce NOW Ultimate since Nov 26, 2026 (driver 621.14+).",

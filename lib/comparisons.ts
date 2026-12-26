@@ -93,3 +93,42 @@ export const WHERE_WINDS_MEET_COMPARISONS: ComparisonSliderProps[] = [
     },
   },
 ];
+
+export const WAR_THUNDER_COMPARISONS: ComparisonSliderProps[] = [
+  {
+    beforeSrc: "/images/comparisons/war-thunder/scene1-off.webp",
+    afterSrc: "/images/comparisons/war-thunder/scene1-on.webp",
+    beforeAlt: "War Thunder tank under a camouflage net on a muddy road in overcast weather with DLSS 5 Off",
+    afterAlt: "War Thunder tank under a camouflage net on a muddy road in overcast weather with DLSS 5 On",
+    width: 1440,
+    height: 810,
+    caption: "Tank on a muddy road: compare the wet ruts in the mud, the shadow under the hull and the depth in the camouflage net.",
+    attribution: {
+      capturedBy: "NVIDIA GeForce News",
+      sourceLabel: "NVIDIA GeForce News (official press comparison)",
+      sourceHref: NVIDIA_HOGWARTS_LAUNCH,
+      date: "November 5, 2026",
+      gpu: "GeForce RTX 50 Series",
+      copyrightNotice:
+        "© 2026 NVIDIA Corporation and Gaijin Entertainment. Official press comparison shown unmodified for editorial reference. NVIDIA, GeForce, and RTX are trademarks of NVIDIA Corporation.",
+    },
+  },
+  {
+    beforeSrc: "/images/comparisons/war-thunder/scene2-off.webp",
+    afterSrc: "/images/comparisons/war-thunder/scene2-on.webp",
+    beforeAlt: "War Thunder destroyer firing at dusk on a dark sea with DLSS 5 Off",
+    afterAlt: "War Thunder destroyer firing at dusk on a dark sea with DLSS 5 On",
+    width: 1440,
+    height: 810,
+    caption: "Destroyer at sea: compare the hull's reflection in the water, the light on the waves and the shading around the deck guns. The change is smaller here.",
+    attribution: {
+      capturedBy: "NVIDIA GeForce News",
+      sourceLabel: "NVIDIA GeForce News (official press comparison)",
+      sourceHref: NVIDIA_HOGWARTS_LAUNCH,
+      date: "November 5, 2026",
+      gpu: "GeForce RTX 50 Series",
+      copyrightNotice:
+        "© 2026 NVIDIA Corporation and Gaijin Entertainment. Official press comparison shown unmodified for editorial reference. NVIDIA, GeForce, and RTX are trademarks of NVIDIA Corporation.",
+    },
+  },
+];

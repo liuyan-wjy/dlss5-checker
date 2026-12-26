@@ -77,3 +77,17 @@ export const OG_IMAGE_MFG_UNLOCKER = {
   height: 630,
   alt: "MFG Unlocker by GPU: RTX 50 has official Multi Frame Generation up to 6X, RTX 40 has official 2X and the mod adds 3X to 6X, RTX 30 and RTX 20 get 2X to 6X only with the mod. Not for games with anti-cheat.",
 };
+
+export const OG_IMAGE_WAR_THUNDER = {
+  url: "/og/war-thunder-dlss-5.png",
+  width: 1200,
+  height: 630,
+  alt: "War Thunder with DLSS 5 off and on: a tank on a muddy road. RTX 5070 at 1080p falls from 92 to 60 FPS.",
+};
+
+export const OG_IMAGE_MOBILE = {
+  url: "/og/dlss-5-mobile.png",
+  width: 1200,
+  height: 630,
+  alt: "DLSS 5 on mobile: no APK and no iPhone app exist. Streaming DLSS 5 games with GeForce NOW Ultimate works.",
+};

@@ -1042,6 +1042,10 @@ export default function Dlss5GameGuide({ gameKey }: { gameKey: Dlss5GameGuideKey
               <p className="text-sm text-muted-foreground">Live since November 5: Display Settings path, Shift+Alt+B toggle, and published RTX 5090 FPS cost.</p>
             </Link>
           )}
+          <Link href="/games/war-thunder-dlss-5" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
+            <div className="mb-1 font-semibold">War Thunder DLSS 5 guide</div>
+            <p className="text-sm text-muted-foreground">Free to play: where the setting is, on/off images, and FPS from RTX 5060 Ti to RTX 5090.</p>
+          </Link>
           {gameKey !== "nba-2k27" && (
             <Link href="/games/nba-2k27-dlss-5" className="rounded-lg border border-border p-4 transition-colors hover:border-blue-400">
               <div className="mb-1 font-semibold">NBA 2K27 DLSS 5 guide</div>

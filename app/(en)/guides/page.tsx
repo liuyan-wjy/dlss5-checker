@@ -31,6 +31,7 @@ const guideGroups = [
       { href: "/dlss-5-download", title: "DLSS 5 download and setup", description: "Official driver and game updates, requirements, and what to check when the option is missing." },
       { href: "/dlss-5-amd", title: "DLSS 5 on AMD", description: "Local support, GeForce NOW requirements, and the limits of community mods." },
       { href: "/dlss-5-ps5", title: "DLSS 5 on PS5, Switch 2, Mac and phones", description: "Why consoles cannot run it and how GeForce NOW streams DLSS 5 games to any device." },
+      { href: "/dlss-5-mobile", title: "DLSS 5 on Android and iPhone", description: "Why every DLSS 5 APK is fake, and how to stream DLSS 5 games to a phone." },
       { href: "/dlss-5-mods", title: "Unofficial DLSS 5 mods and their risks", description: "What community tools do on cards NVIDIA does not support." },
       { href: "/mfg-unlocker", title: "MFG Unlocker explained", description: "What the frame generation mod adds on RTX 40, 30 and 20 cards, and where it is unsafe." },
       { href: "/dlss-4-5-dynamic-mfg-settings", title: "DLSS 4.5 Dynamic MFG settings", description: "NVIDIA App settings for RTX 50, frame-rate targets, and when to use 2X instead." },
@@ -151,6 +152,11 @@ const guideGroups = [
         href: "/games/hogwarts-legacy-dlss-5",
         title: "Hogwarts Legacy DLSS 5",
         description: "Live since November 5: Display Settings path, Shift+Alt+B toggle, driver 621.14, and tested FPS cost.",
+      },
+      {
+        href: "/games/war-thunder-dlss-5",
+        title: "War Thunder DLSS 5",
+        description: "Where to turn it on, on/off images, real FPS by RTX 50 card, and when to leave it off.",
       },
       {
         href: "/games/where-winds-meet-dlss-5",

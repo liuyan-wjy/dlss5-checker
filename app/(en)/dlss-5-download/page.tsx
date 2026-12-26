@@ -27,10 +27,11 @@ export const metadata: Metadata = {
 };
 
 
-const REVIEWED = "2026-12-19";
+const REVIEWED = "2026-12-26";
 const NVIDIA_HOGWARTS = "https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/";
 const NVIDIA_WAR_THUNDER = "https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/";
 const WT_EAGLES_SHADOW = "https://warthunder.com/en/game/changelog/current/1915";
+const GAMEGPU_WT = "https://en.gamegpu.com/test-gpu/action-fps-tps/war-thunder-benchmarki-videokart-geforce-rtx-50-s-dlss-5";
 const NVIDIA_621_24 = "https://www.nvidia.com/en-us/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/";
 
 const gameSettings = [
@@ -52,9 +53,10 @@ const gameSettings = [
   },
   {
     game: "War Thunder",
-    since: "November 11–12, 2026",
+    href: "/games/war-thunder-dlss-5",
+    since: "November 11, 2026",
     path: "Settings → Graphics → Display → Neural Rendering",
-    toggle: "In-game toggle (no documented hotkey)",
+    toggle: "F9",
     driver: "621.14 WHQL or newer",
   },
   {
@@ -67,9 +69,47 @@ const gameSettings = [
   },
 ];
 
+/** Shipped by their developers, but missing from NVIDIA's own DLSS 5 game list on December 26, 2026. */
+const developerGames = [
+  {
+    game: "Metro 2033 Redux and Metro: Last Light Redux",
+    since: "October 22, 2026",
+    path: "Video settings: set the upscaler to DLSS, then turn on DLSS-NR",
+    source: "https://www.tweaktown.com/news/114252/metro-2033-redux-adds-official-dlss-5-support-as-part-of-its-next-gen-update/index.html",
+    sourceLabel: "TweakTown",
+  },
+  {
+    game: "Assetto Corsa Rally",
+    since: "November 19, 2026",
+    path: "Graphics settings. The studio's notes confirm the feature but not the exact menu",
+    source: "https://framesgames.com/dlss-5-assetto-corsa-rally/",
+    sourceLabel: "FramesGames",
+  },
+  {
+    game: "Assetto Corsa EVO",
+    since: "December 9, 2026",
+    path: "Graphics settings → Neural Rendering section, with seven adjustable options",
+    source: "https://framesgames.com/dlss-5-assetto-corsa-evo/",
+    sourceLabel: "FramesGames",
+  },
+];
+
+const startingPoints = [
+  { have: "RTX 50 PC or laptop", answer: "You can use it now", text: "Update the driver and the game, then follow the four steps below.", href: "#setup-steps", link: "See the steps", tone: "border-green-500/40 bg-green-500/5" },
+  { have: "RTX 40", answer: "Planned, no date", text: "NVIDIA has promised support. Until then, stream it or use DLSS 4.5.", href: "/dlss-5-rtx-40-series", link: "RTX 40 status", tone: "border-orange-500/40 bg-orange-500/5" },
+  { have: "RTX 30, RTX 20, GTX, AMD or Intel", answer: "Only by streaming", text: "GeForce NOW Ultimate runs the game on an NVIDIA server for you.", href: "#other-gpus", link: "Your options", tone: "border-blue-400/40 bg-blue-400/5" },
+  { have: "Phone, tablet or Mac", answer: "Only by streaming", text: "There is no app or APK. GeForce NOW plays the PC version on your screen.", href: "/dlss-5-mobile", link: "DLSS 5 on mobile", tone: "border-blue-400/40 bg-blue-400/5" },
+];
+
+const workingChecks = [
+  { t: "Stand still and toggle it", d: "Use the game's shortcut, or change the setting in the menu, while looking at the same spot. Wet ground, metal, skin and shadows under objects change first." },
+  { t: "Watch the frame rate", d: "Turn Frame Generation off and look at the FPS counter. A clear drop when you switch Neural Rendering on means it is running. No change at all means it is not." },
+  { t: "Do not go by the DLSS version", d: "A menu that says DLSS 4.5 or shows Quality and Performance modes is about upscaling. DLSS 5 has its own switch, usually called Neural Rendering or DLSS-NR." },
+];
+
 const setupSteps = [
   { n: "1", t: "Check the GPU", d: "RTX 50 desktop or laptop, or an RTX Spark laptop." },
-  { n: "2", t: "Update the driver", d: "NVIDIA App or nvidia.com. 621.24 WHQL was current on November 18." },
+  { n: "2", t: "Update the driver", d: "NVIDIA App or nvidia.com. 621.47 WHQL was the newest we found on December 22." },
   { n: "3", t: "Update the game", d: "Through Steam, Epic or the store you bought it from." },
   { n: "4", t: "Turn it on in-game", d: "The option is in the game's graphics menu, not in the NVIDIA App." },
 ];
@@ -89,11 +129,11 @@ const troubleshooting = [
   },
   {
     issue: "It turned on, but the frame rate dropped",
-    fix: "That is expected: Neural Rendering costs GPU time. Keep it on and lower Super Resolution to Balanced or Performance, or enable Frame Generation if your card supports it.",
+    fix: "That is expected: Neural Rendering costs GPU time. Lowering the DLSS mode helps less than you expect, because DLSS 5 works on the full-size picture after upscaling. Lower the output resolution first, for example from 4K to 1440p. Then add Frame Generation if you want a smoother picture.",
   },
   {
     issue: "Faces or materials look wrong to you",
-    fix: "Toggle it with the game's hotkey (F9 in NBA 2K27, Shift+Alt+B in Hogwarts Legacy) in the same scene. It is optional; turning it off does not affect your other DLSS settings.",
+    fix: "Toggle it with the game's hotkey (F9 in NBA 2K27 and War Thunder, Shift+Alt+B in Hogwarts Legacy) in the same scene. It is optional; turning it off does not affect your other DLSS settings.",
   },
   {
     issue: "You have an RTX 40, RTX 30 or AMD card",
@@ -159,7 +199,8 @@ export default function Dlss5DownloadPage() {
         <p className="text-lg text-muted-foreground leading-relaxed">
           Get the driver from NVIDIA and the DLSS 5 integration through a supported game.
           For official local use, you currently need an RTX 50 desktop or laptop GPU or an RTX Spark laptop.
-          NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet have it now.
+          NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet have it now, and so do four
+          games NVIDIA does not list: two Metro Redux games, Assetto Corsa Rally and Assetto Corsa EVO.
           There is no universal official installer that adds Neural Rendering to every game.
           This is an independent setup guide, not a download host.
         </p>
@@ -171,7 +212,21 @@ export default function Dlss5DownloadPage() {
         </p>
       </header>
 
-      <figure className="mb-10" aria-labelledby="setup-flow-caption">
+      <section className="mb-10" aria-labelledby="start-heading">
+        <h2 id="start-heading" className="mb-3 text-2xl font-bold">How to get DLSS 5 on what you own</h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {startingPoints.map((item) => (
+            <li key={item.have} className={`rounded-xl border p-4 ${item.tone}`}>
+              <p className="text-sm text-muted-foreground">{item.have}</p>
+              <p className="mt-0.5 text-lg font-semibold">{item.answer}</p>
+              <p className="mt-1 leading-relaxed text-foreground/80">{item.text}</p>
+              <Link href={item.href} className="mt-1 inline-flex min-h-11 items-center text-blue-400 hover:underline">{item.link}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <figure id="setup-steps" className="mb-10 scroll-mt-24" aria-labelledby="setup-flow-caption">
         <figcaption id="setup-flow-caption" className="mb-3 text-lg font-bold">DLSS 5 setup in four steps</figcaption>
         <ol className="grid gap-3 sm:grid-cols-4">
           {setupSteps.map((step) => (
@@ -187,10 +242,11 @@ export default function Dlss5DownloadPage() {
       <section id="game-settings" className="mb-10 scroll-mt-24">
         <h2 className="text-2xl font-bold mb-3">Where to turn on DLSS 5 in each game</h2>
         <p className="mb-4 leading-relaxed text-foreground/80">
-          Every game names and places the setting differently. These are the live games as of December 19, 2026,
-          taken from NVIDIA&apos;s <a href={NVIDIA_HOGWARTS} className="text-blue-400 hover:underline">Hogwarts Legacy</a> and{" "}
+          Every game names and places the setting differently. These four are on
+          NVIDIA&apos;s own DLSS 5 list, checked December 26, 2026. The paths come from NVIDIA&apos;s <a href={NVIDIA_HOGWARTS} className="text-blue-400 hover:underline">Hogwarts Legacy</a> and{" "}
           <a href={NVIDIA_WAR_THUNDER} className="text-blue-400 hover:underline">War Thunder</a> articles,{" "}
-          <a href={WT_EAGLES_SHADOW} className="text-blue-400 hover:underline">Gaijin&apos;s Eagle&apos;s Shadow changelog</a>, and each publisher&apos;s instructions.
+          <a href={WT_EAGLES_SHADOW} className="text-blue-400 hover:underline">Gaijin&apos;s Eagle&apos;s Shadow changelog</a>, and each publisher&apos;s instructions. The F9 shortcut in War Thunder is from{" "}
+          <a href={GAMEGPU_WT} className="text-blue-400 hover:underline">GameGPU&apos;s test</a>.
         </p>
         <div className="space-y-3">
           {gameSettings.map((g) => (
@@ -209,9 +265,38 @@ export default function Dlss5DownloadPage() {
             </div>
           ))}
         </div>
+        <h3 className="mb-2 mt-7 text-xl font-semibold">More games that already have the setting</h3>
+        <p className="mb-4 leading-relaxed text-foreground/80">
+          Their developers added DLSS 5 without a place on NVIDIA&apos;s list. You need an RTX 50 card here too. We found no
+          published minimum driver, so install the newest one.
+        </p>
+        <div className="space-y-3">
+          {developerGames.map((g) => (
+            <div key={g.game} className="rounded-lg border border-border p-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 className="font-semibold">{g.game}</h4>
+                <span className="text-xs text-muted-foreground">{g.since}</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed">{g.path}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Source: <a href={g.source} className="text-blue-400 hover:underline">{g.sourceLabel}</a></p>
+            </div>
+          ))}
+        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           The full list of announced games is on the <Link href="/dlss-5-games" className="text-blue-400 hover:underline">DLSS 5 games tracker</Link>.
         </p>
+      </section>
+
+      <section id="is-it-on" className="mb-10 scroll-mt-24">
+        <h2 className="mb-3 text-2xl font-bold">How to tell if DLSS 5 is really on</h2>
+        <ol className="grid gap-3 sm:grid-cols-3">
+          {workingChecks.map((check, index) => (
+            <li key={check.t} className="rounded-lg border border-border p-4">
+              <h3 className="font-semibold">{index + 1}. {check.t}</h3>
+              <p className="mt-1 leading-relaxed text-foreground/80">{check.d}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <VideoEmbed
@@ -234,7 +319,7 @@ export default function Dlss5DownloadPage() {
           <a href="https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/" className="text-blue-400 hover:underline">release instructions</a>.
           Treat that number as a launch reference, not a claim that it remains the newest driver.
           Hogwarts Legacy and War Thunder need 621.14 WHQL, and Where Winds Meet needs{" "}
-          <a href={NVIDIA_621_24} className="text-blue-400 hover:underline">621.24 WHQL</a>. The newest one we found on December 22, 2026 is 621.47 WHQL (December 1), and it works for all four games.
+          <a href={NVIDIA_621_24} className="text-blue-400 hover:underline">621.24 WHQL</a>. The newest one we found on December 22, 2026 is 621.47 WHQL (December 1), and it is newer than all four of these minimums.
           Check the current driver notes for your GPU before installing an older package from a search result.
         </p>
         <p>
@@ -285,7 +370,7 @@ export default function Dlss5DownloadPage() {
       </section>
 
       <section className="mb-10 space-y-4 leading-relaxed text-foreground/80">
-        <h2 className="text-2xl font-bold text-foreground">What about older GPUs, cloud play and mods?</h2>
+        <h2 id="other-gpus" className="scroll-mt-24 text-2xl font-bold text-foreground">What about older GPUs, cloud play and mods?</h2>
         <p>
           The <a href="https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/" className="text-blue-400 hover:underline">NVIDIA FAQ</a> describes
           a future RTX 40 expansion. A download cannot turn that plan into current official support.
@@ -338,8 +423,8 @@ export default function Dlss5DownloadPage() {
           </li>
           <li>
             <strong>&quot;Update your driver and DLSS 5 appears in every game.&quot;</strong> The
-            driver is only one of three requirements. As of December 19, 2026, NBA 2K27,
-            Hogwarts Legacy, War Thunder and Where Winds Meet are the only live games.
+            driver is only one of three requirements. The game needs its own DLSS 5 update, and
+            only the games listed above have one as of December 26, 2026.
           </li>
         </ul>
         <p>
@@ -370,13 +455,14 @@ export default function Dlss5DownloadPage() {
       <section id="other-devices" className="mb-10 scroll-mt-24 space-y-4 leading-relaxed text-foreground/80">
         <h2 className="text-2xl font-bold text-foreground">DLSS 5 on Android, PS5, Mac or as an APK?</h2>
         <p>
-          A large share of DLSS 5 download searches come from phones, and some ask for an APK. There is no DLSS 5
+          There is no DLSS 5
           app for Android or iPhone, and no version for PS5, Xbox or Mac: DLSS runs on NVIDIA RTX GPUs inside PC games.
           Treat any DLSS 5 APK, &quot;mobile DLSS 5&quot; or console installer as unofficial at best and malware at worst.
         </p>
         <p>
           What does work on those devices is streaming. GeForce NOW Ultimate runs supported games on cloud RTX 5080
-          servers and sends the picture to a phone, tablet, Mac, Chromebook, TV or handheld. Our{" "}
+          servers and sends the picture to a phone, tablet, Mac, Chromebook, TV or handheld. For a phone, see{" "}
+          <Link href="/dlss-5-mobile" className="text-blue-400 hover:underline">how to play DLSS 5 games on Android and iPhone</Link>. Our{" "}
           <Link href="/dlss-5-ps5" className="text-blue-400 hover:underline">DLSS 5 on PS5, Mac and phones guide</Link> explains
           each device and the limits, and our{" "}
           <Link href="/dlss-5-price" className="text-blue-400 hover:underline">

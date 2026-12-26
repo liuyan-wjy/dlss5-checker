@@ -275,7 +275,8 @@ export default function Dlss5Ps5Page() {
           <p>
             Streaming adds some input delay compared with a local PC, and image quality depends on your bandwidth.
             DLSS 5 changes lighting and materials, so a compressed stream on a small phone screen shows less of the
-            difference than a large monitor does.
+            difference than a large monitor does. For Android and iPhone steps, data use and fake APK warnings, read{" "}
+            <Link href="/dlss-5-mobile" className="text-blue-400 hover:underline">DLSS 5 on mobile</Link>.
           </p>
           <UpgradeOptionsCard
             gpu={{ id: "rtx-5070", name: "NVIDIA GeForce RTX 5070", dlss5_support: "unsupported" }}
